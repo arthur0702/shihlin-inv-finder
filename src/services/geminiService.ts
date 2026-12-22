@@ -1,4 +1,33 @@
 const API_KEY_STORAGE_KEY = 'shihlin_inv_gemini_api_key';
+const MODEL_STORAGE_KEY = 'shihlin_inv_gemini_model';
+
+// 2026-12-22 查官方停用時程：3.6 Flash 為穩定版、未公告停用日；2.5 Flash 已於 2026-12-01 停用
+// https://ai.google.dev/gemini-api/docs/deprecations
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
+
+// 思考 token 也算在這個上限內，太低會讓回答被截斷或變成空白
+const MAX_OUTPUT_TOKENS = 8192;
+const TRUNCATED_MESSAGE = '回答過長被截斷，請縮小問題範圍';
+
+export function getStoredGeminiModel(): string {
+  try {
+    return localStorage.getItem(MODEL_STORAGE_KEY) || DEFAULT_GEMINI_MODEL;
+  } catch {
+    return DEFAULT_GEMINI_MODEL;
+  }
+}
+
+/** 儲存模型名稱並回傳實際採用的值；空白或等於預設值時不寫入，日後預設值更新才能跟著換 */
+export function saveStoredGeminiModel(model: string): string {
+  const value = model.trim().replace(/^models\//, '') || DEFAULT_GEMINI_MODEL;
+  try {
+    if (value === DEFAULT_GEMINI_MODEL) localStorage.removeItem(MODEL_STORAGE_KEY);
+    else localStorage.setItem(MODEL_STORAGE_KEY, value);
+  } catch {
+    // ignore storage errors
+  }
+  return value;
+}
 
 export function getStoredGeminiKey(): string {
   try {
@@ -23,12 +52,13 @@ export function saveStoredGeminiKey(key: string): void {
 
 export async function askGeminiWithContext(params: {
   apiKey: string;
+  model: string;
   series: string;
   manualVersion: string;
   question: string;
   contextText: string;
 }): Promise<string> {
-  const { apiKey, series, manualVersion, question, contextText } = params;
+  const { apiKey, model, series, manualVersion, question, contextText } = params;
 
   const systemPrompt = `你是士林電機 (Shihlin Electric) 變頻器現場調機 FAE 專家助手。
 請嚴格遵守以下規則回答現場工程師的問題：
@@ -45,13 +75,16 @@ ${contextText}
 【工程師提問】
 ${question}`;
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(
-    apiKey.trim()
-  )}`;
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+    model
+  )}:generateContent`;
 
   const res = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'x-goog-api-key': apiKey.trim(),
+    },
     body: JSON.stringify({
       systemInstruction: {
         parts: [{ text: systemPrompt }],
@@ -64,7 +97,7 @@ ${question}`;
       ],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 1500,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
       },
     }),
   });
@@ -74,18 +107,31 @@ ${question}`;
     if (res.status === 400 || res.status === 403) {
       throw new Error(`Gemini API 金鑰無效或權限不足 (HTTP ${res.status})，請檢查右上角設定。`);
     }
+    if (res.status === 404) {
+      throw new Error(`找不到模型「${model}」(HTTP 404)，請到右上角設定更換模型名稱。`);
+    }
     throw new Error(`Gemini API 呼叫失敗 (HTTP ${res.status}) ${errBody.slice(0, 120)}`);
   }
 
   const json = (await res.json()) as {
     candidates?: Array<{
-      content?: { parts?: Array<{ text?: string }> };
+      content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+      finishReason?: string;
     }>;
   };
 
-  const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+  const candidate = json.candidates?.[0];
+  const text = (candidate?.content?.parts ?? [])
+    .filter((part) => !part.thought)
+    .map((part) => part.text ?? '')
+    .join('')
+    .trim();
+  const truncated = candidate?.finishReason === 'MAX_TOKENS';
+
   if (!text) {
-    throw new Error('Gemini API 未回傳有效內容，請稍後再試。');
+    throw new Error(
+      truncated ? `${TRUNCATED_MESSAGE}。` : 'Gemini API 未回傳有效內容，請稍後再試。'
+    );
   }
-  return text;
+  return truncated ? `${text}\n\n【注意】${TRUNCATED_MESSAGE}。` : text;
 }

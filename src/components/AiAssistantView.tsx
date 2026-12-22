@@ -7,6 +7,7 @@ import { askGeminiWithContext } from '../services/geminiService';
 interface AiAssistantViewProps {
   data: InverterManualData;
   apiKey: string;
+  model: string;
   isOnline: boolean;
   onOpenSettings: () => void;
 }
@@ -21,6 +22,7 @@ const SAMPLE_QUESTIONS = [
 export function AiAssistantView({
   data,
   apiKey,
+  model,
   isOnline,
   onOpenSettings,
 }: AiAssistantViewProps) {
@@ -51,6 +53,7 @@ export function AiAssistantView({
 
       const reply = await askGeminiWithContext({
         apiKey,
+        model,
         series: data.series,
         manualVersion: data.manual_version,
         question: q,
@@ -78,7 +81,7 @@ export function AiAssistantView({
           <code className="rounded bg-slate-200 px-1.5 py-0.5 text-xs dark:bg-slate-800">
             localStorage
           </code>
-          ，不會上傳至任何第三方伺服器。
+          ，提問時會直接送到 Google Gemini API，不經過其他伺服器。
         </p>
         <button
           type="button"

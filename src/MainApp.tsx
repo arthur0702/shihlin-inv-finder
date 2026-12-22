@@ -25,7 +25,12 @@ import {
 } from './types/inverter';
 import { loadSeriesData, prefetchAllSeries } from './services/dataLoader';
 import { searchAlarms, searchParameters } from './services/searchEngine';
-import { getStoredGeminiKey, saveStoredGeminiKey } from './services/geminiService';
+import {
+  getStoredGeminiKey,
+  getStoredGeminiModel,
+  saveStoredGeminiKey,
+  saveStoredGeminiModel,
+} from './services/geminiService';
 import { ParameterCard } from './components/ParameterCard';
 import { AlarmCard } from './components/AlarmCard';
 import { IoTerminalView } from './components/IoTerminalsPanel';
@@ -71,6 +76,7 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const [apiKey, setApiKey] = useState<string>(() => getStoredGeminiKey());
+  const [geminiModel, setGeminiModel] = useState<string>(() => getStoredGeminiModel());
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Sync dark mode class on <html>
@@ -324,6 +330,7 @@ export function App() {
               <AiAssistantView
                 data={manualData}
                 apiKey={apiKey}
+                model={geminiModel}
                 isOnline={isOnline}
                 onOpenSettings={() => setSettingsOpen(true)}
               />
@@ -553,7 +560,9 @@ export function App() {
       <SettingsModal
         isOpen={settingsOpen}
         apiKey={apiKey}
+        model={geminiModel}
         onSaveKey={handleSaveKey}
+        onSaveModel={(m) => setGeminiModel(saveStoredGeminiModel(m))}
         onClose={() => setSettingsOpen(false)}
       />
     </div>

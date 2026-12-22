@@ -1,26 +1,33 @@
 import { useState } from 'react';
+import { DEFAULT_GEMINI_MODEL } from '../services/geminiService';
 import { Eye, EyeOff, KeyRound, ShieldCheck, Trash2, X } from 'lucide-react';
 
 interface SettingsModalProps {
   isOpen: boolean;
   apiKey: string;
+  model: string;
   onSaveKey: (key: string) => void;
+  onSaveModel: (model: string) => void;
   onClose: () => void;
 }
 
 export function SettingsModal({
   isOpen,
   apiKey,
+  model,
   onSaveKey,
+  onSaveModel,
   onClose,
 }: SettingsModalProps) {
   const [draft, setDraft] = useState(apiKey);
+  const [modelDraft, setModelDraft] = useState(model);
   const [showKey, setShowKey] = useState(false);
 
   if (!isOpen) return null;
 
   const handleSave = () => {
     onSaveKey(draft.trim());
+    onSaveModel(modelDraft);
     onClose();
   };
 
@@ -56,9 +63,10 @@ export function SettingsModal({
           <div className="flex items-start gap-2.5 rounded-xl bg-emerald-500/10 p-3 text-xs leading-relaxed text-emerald-700 dark:text-emerald-300">
             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              <strong>安全聲明：</strong>金鑰僅存於您的裝置瀏覽器{' '}
-              <code className="rounded bg-emerald-500/20 px-1">localStorage</code>{' '}
-              中，不會傳送至本應用程式以外的伺服器。離線快速查詢無需設定任何金鑰。
+              <strong>安全聲明：</strong>
+              金鑰只存在這台裝置的瀏覽器中，提問時會直接送到 Google Gemini API，不經過其他伺服器。注意：同一個{' '}
+              <code className="rounded bg-emerald-500/20 px-1">arthur0702.github.io</code>{' '}
+              網域下的其他網頁也能讀取這把金鑰，建議使用專用金鑰並設定用量上限。離線快速查詢無需設定任何金鑰。
             </span>
           </div>
 
@@ -83,6 +91,28 @@ export function SettingsModal({
                 {showKey ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="gemini-model"
+              className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-200"
+            >
+              模型名稱
+            </label>
+            <input
+              id="gemini-model"
+              type="text"
+              value={modelDraft}
+              onChange={(e) => setModelDraft(e.target.value)}
+              placeholder={DEFAULT_GEMINI_MODEL}
+              autoCapitalize="none"
+              spellCheck={false}
+              className="min-h-[46px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 font-mono text-sm text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+            />
+            <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+              留空則使用預設值 {DEFAULT_GEMINI_MODEL}
+            </p>
           </div>
         </div>
 
