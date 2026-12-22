@@ -153,12 +153,19 @@ export function searchTerminals(
   });
 }
 
-export interface CrossCompareRow {
-  key: string;
-  tag?: string;
-  label: string;
+export type PairMatchMethod = 'tag' | 'code';
+
+export interface ParameterPair {
   sourceParam?: ParameterItem;
   targetParam?: ParameterItem;
+  tag?: string;
+  /** 只有兩邊都配到時才有值：tag = 標籤相同；code = 依群組代碼、P 編號與名稱推定 */
+  matchedBy?: PairMatchMethod;
+}
+
+export interface CrossCompareRow extends ParameterPair {
+  key: string;
+  label: string;
 }
 
 export interface CrossTagPreset {
@@ -167,7 +174,7 @@ export interface CrossTagPreset {
 }
 
 export const CROSS_COMPARE_PRESETS: CrossTagPreset[] = [
-  { label: '全部對照 (依標籤)', keywords: [] },
+  { label: '全部對照', keywords: [] },
   { label: '加減速時間', keywords: ['accel_time', 'decel_time', '加速', '減速'] },
   { label: '頻率上下限 / 基底', keywords: ['max_freq', 'min_freq', 'base_freq', '上限頻率', '下限頻率', '基底頻率'] },
   { label: '通訊站號 / 鮑率', keywords: ['comm', 'rs485', 'baud', 'station', '通訊', '鮑率', '站號'] },
@@ -178,7 +185,63 @@ export const CROSS_COMPARE_PRESETS: CrossTagPreset[] = [
 ];
 
 /**
- * 跨系列比對：優先以 cross_ref_tag 配對，再搭配關鍵字過濾
+ * 群組代碼 + P 編號 + 名稱（去空白）組成的比對鍵；缺任一項就不推定，避免誤配
+ */
+function codeNameKey(p: ParameterItem): string | null {
+  const group = p.code.match(/\b\d{2}-\d{2}\b/)?.[0];
+  const pCode = extractNormalizedPCodes(p.code)[0];
+  const name = p.name.replace(/\s+/g, '');
+  return group && pCode && name ? `${group}|${pCode}|${name}` : null;
+}
+
+/**
+ * 跨系列參數配對：先比 cross_ref_tag，剩下的再比「群組代碼 + P 編號 + 名稱」。
+ * 每個參數最多出現在一組配對，沒配到的會以單邊列出。
+ */
+export function pairParameters(
+  source: Pick<InverterManualData, 'parameters'>,
+  target: Pick<InverterManualData, 'parameters'>
+): ParameterPair[] {
+  const matches = new Map<ParameterItem, { param: ParameterItem; by: PairMatchMethod }>();
+  const usedTargets = new Set<ParameterItem>();
+
+  const matchBy = (by: PairMatchMethod, keyOf: (p: ParameterItem) => string | null | undefined) => {
+    const available = new Map<string, ParameterItem>();
+    for (const t of target.parameters) {
+      const key = keyOf(t);
+      if (key && !usedTargets.has(t) && !available.has(key)) available.set(key, t);
+    }
+    for (const s of source.parameters) {
+      const key = keyOf(s);
+      if (!key || matches.has(s)) continue;
+      const t = available.get(key);
+      if (!t) continue;
+      available.delete(key);
+      matches.set(s, { param: t, by });
+      usedTargets.add(t);
+    }
+  };
+
+  matchBy('tag', (p) => p.cross_ref_tag);
+  matchBy('code', codeNameKey);
+
+  const pairs: ParameterPair[] = source.parameters.map((s) => {
+    const m = matches.get(s);
+    return {
+      sourceParam: s,
+      targetParam: m?.param,
+      tag: s.cross_ref_tag ?? m?.param.cross_ref_tag,
+      matchedBy: m?.by,
+    };
+  });
+  for (const t of target.parameters) {
+    if (!usedTargets.has(t)) pairs.push({ targetParam: t, tag: t.cross_ref_tag });
+  }
+  return pairs;
+}
+
+/**
+ * 跨系列比對：以 pairParameters 配對，再搭配關鍵字過濾；兩邊都有的排在前面
  */
 export function buildCrossSeriesComparison(
   source: InverterManualData,
@@ -186,36 +249,12 @@ export function buildCrossSeriesComparison(
   query: string,
   presetKeywords: string[] = []
 ): CrossCompareRow[] {
-  const targetByTag = new Map<string, ParameterItem>();
-  for (const p of target.parameters) {
-    if (p.cross_ref_tag && !targetByTag.has(p.cross_ref_tag)) {
-      targetByTag.set(p.cross_ref_tag, p);
-    }
-  }
+  const rows: CrossCompareRow[] = pairParameters(source, target).map((pair) => ({
+    ...pair,
+    key: `${pair.sourceParam?.code ?? ''}|${pair.targetParam?.code ?? ''}`,
+    label: pair.sourceParam?.name || pair.targetParam?.name || '',
+  }));
 
-  const sourceByTag = new Map<string, ParameterItem>();
-  for (const p of source.parameters) {
-    if (p.cross_ref_tag && !sourceByTag.has(p.cross_ref_tag)) {
-      sourceByTag.set(p.cross_ref_tag, p);
-    }
-  }
-
-  const allTags = new Set<string>([...sourceByTag.keys(), ...targetByTag.keys()]);
-  const rows: CrossCompareRow[] = [];
-
-  for (const tag of allTags) {
-    const sp = sourceByTag.get(tag);
-    const tp = targetByTag.get(tag);
-    rows.push({
-      key: `tag:${tag}`,
-      tag,
-      label: sp?.name || tp?.name || tag,
-      sourceParam: sp,
-      targetParam: tp,
-    });
-  }
-
-  // 若使用者有輸入關鍵字，除了 tag 配對外，也納入名稱直接命中的參數
   const tokens = splitTokens(query);
   const activeKeywords = tokens.length > 0 ? tokens : presetKeywords.map((k) => k.toLowerCase());
 
@@ -226,7 +265,7 @@ export function buildCrossSeriesComparison(
       const bBoth = b.sourceParam && b.targetParam ? 1 : 0;
       return bBoth - aBoth;
     });
-    return rows.slice(0, 120);
+    return rows;
   }
 
   const isPresetMode = tokens.length === 0 && presetKeywords.length > 0;
