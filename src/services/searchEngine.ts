@@ -1,0 +1,302 @@
+import type {
+  AlarmItem,
+  InverterManualData,
+  NormalizedTerminal,
+  ParameterItem,
+} from '../types/inverter';
+
+function normalizeText(str: string): string {
+  return str.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+function splitTokens(query: string): string[] {
+  return normalizeText(query)
+    .split(/[\s,、;]+/)
+    .filter(Boolean);
+}
+
+/**
+ * 模糊搜尋參數：支援同時比對參數編號、名稱、分類、說明、I/O端子與 cross_ref_tag
+ */
+export function searchParameters(
+  parameters: ParameterItem[],
+  query: string,
+  selectedCategory: string
+): ParameterItem[] {
+  const byCategory =
+    selectedCategory && selectedCategory !== 'ALL'
+      ? parameters.filter((p) => p.category === selectedCategory)
+      : parameters;
+
+  const tokens = splitTokens(query);
+  if (tokens.length === 0) return byCategory;
+
+  const scored: { item: ParameterItem; score: number }[] = [];
+
+  for (const p of byCategory) {
+    const codeNorm = normalizeText(p.code);
+    const nameNorm = normalizeText(p.name);
+    const descNorm = normalizeText(p.description);
+    const tagNorm = normalizeText(p.cross_ref_tag || '');
+    const ioNorm = normalizeText(p.io_terminals.join(' '));
+    const catNorm = normalizeText(p.category);
+    const fullText = `${codeNorm} ${nameNorm} ${descNorm} ${tagNorm} ${ioNorm} ${catNorm}`;
+
+    const allMatch = tokens.every((t) => fullText.includes(t));
+    if (!allMatch) continue;
+
+    let score = 0;
+    for (const t of tokens) {
+      if (codeNorm === t || codeNorm.startsWith(t)) score += 100;
+      else if (codeNorm.includes(t)) score += 60;
+      if (nameNorm.includes(t)) score += 40;
+      if (tagNorm.includes(t)) score += 25;
+      if (ioNorm.includes(t)) score += 20;
+      if (descNorm.includes(t)) score += 10;
+    }
+    scored.push({ item: p, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map((s) => s.item);
+}
+
+/**
+ * 搜尋異常代碼與警告訊息
+ */
+export function searchAlarms(alarms: AlarmItem[], query: string): AlarmItem[] {
+  const tokens = splitTokens(query);
+  if (tokens.length === 0) return alarms;
+
+  const scored: { item: AlarmItem; score: number }[] = [];
+  for (const a of alarms) {
+    const codeNorm = normalizeText(a.code);
+    const nameNorm = normalizeText(a.name);
+    const causeNorm = normalizeText(a.cause);
+    const solNorm = normalizeText(a.solution);
+    const fullText = `${codeNorm} ${nameNorm} ${causeNorm} ${solNorm}`;
+
+    if (!tokens.every((t) => fullText.includes(t))) continue;
+
+    let score = 0;
+    for (const t of tokens) {
+      if (codeNorm === t || codeNorm.startsWith(t)) score += 100;
+      else if (codeNorm.includes(t)) score += 60;
+      if (nameNorm.includes(t)) score += 40;
+      if (causeNorm.includes(t)) score += 15;
+      if (solNorm.includes(t)) score += 10;
+    }
+    scored.push({ item: a, score });
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.map((s) => s.item);
+}
+
+/**
+ * 搜尋 I/O 端子與相關參數
+ */
+export function searchTerminals(
+  terminals: NormalizedTerminal[],
+  query: string
+): NormalizedTerminal[] {
+  const tokens = splitTokens(query);
+  if (tokens.length === 0) return terminals;
+
+  return terminals.filter((t) => {
+    const text = normalizeText(
+      `${t.group} ${t.terminal} ${t.defaultFunction || ''} ${t.description} ${t.specs || ''} ${(t.relatedParams || []).join(' ')}`
+    );
+    return tokens.every((tk) => text.includes(tk));
+  });
+}
+
+export interface CrossCompareRow {
+  key: string;
+  tag?: string;
+  label: string;
+  sourceParam?: ParameterItem;
+  targetParam?: ParameterItem;
+}
+
+export interface CrossTagPreset {
+  label: string;
+  keywords: string[];
+}
+
+export const CROSS_COMPARE_PRESETS: CrossTagPreset[] = [
+  { label: '全部對照 (依標籤)', keywords: [] },
+  { label: '加減速時間', keywords: ['accel_time', 'decel_time', '加速', '減速'] },
+  { label: '頻率上下限 / 基底', keywords: ['max_freq', 'min_freq', 'base_freq', '上限頻率', '下限頻率', '基底頻率'] },
+  { label: '通訊站號 / 鮑率', keywords: ['comm', 'rs485', 'baud', 'station', '通訊', '鮑率', '站號'] },
+  { label: '啟動 / 頻率指令來源', keywords: ['operation_mode', 'run_source', 'freq_source', '運轉模式', '指令來源'] },
+  { label: '馬達銘牌 / 電子積熱', keywords: ['motor', 'thermal', 'rated_current', '馬達', '電子積熱', '額定電流'] },
+  { label: '多段速設定', keywords: ['multi_speed', '多段速'] },
+  { label: '轉矩補償 / V/F', keywords: ['torque_boost', 'vf', '轉矩補償'] },
+];
+
+/**
+ * 跨系列比對：優先以 cross_ref_tag 配對，再搭配關鍵字過濾
+ */
+export function buildCrossSeriesComparison(
+  source: InverterManualData,
+  target: InverterManualData,
+  query: string,
+  presetKeywords: string[] = []
+): CrossCompareRow[] {
+  const targetByTag = new Map<string, ParameterItem>();
+  for (const p of target.parameters) {
+    if (p.cross_ref_tag && !targetByTag.has(p.cross_ref_tag)) {
+      targetByTag.set(p.cross_ref_tag, p);
+    }
+  }
+
+  const sourceByTag = new Map<string, ParameterItem>();
+  for (const p of source.parameters) {
+    if (p.cross_ref_tag && !sourceByTag.has(p.cross_ref_tag)) {
+      sourceByTag.set(p.cross_ref_tag, p);
+    }
+  }
+
+  const allTags = new Set<string>([...sourceByTag.keys(), ...targetByTag.keys()]);
+  const rows: CrossCompareRow[] = [];
+
+  for (const tag of allTags) {
+    const sp = sourceByTag.get(tag);
+    const tp = targetByTag.get(tag);
+    rows.push({
+      key: `tag:${tag}`,
+      tag,
+      label: sp?.name || tp?.name || tag,
+      sourceParam: sp,
+      targetParam: tp,
+    });
+  }
+
+  // 若使用者有輸入關鍵字，除了 tag 配對外，也納入名稱直接命中的參數
+  const tokens = splitTokens(query);
+  const activeKeywords = tokens.length > 0 ? tokens : presetKeywords.map((k) => k.toLowerCase());
+
+  if (activeKeywords.length === 0) {
+    // 預設優先顯示兩邊都有的共同標籤
+    rows.sort((a, b) => {
+      const aBoth = a.sourceParam && a.targetParam ? 1 : 0;
+      const bBoth = b.sourceParam && b.targetParam ? 1 : 0;
+      return bBoth - aBoth;
+    });
+    return rows.slice(0, 120);
+  }
+
+  const isPresetMode = tokens.length === 0 && presetKeywords.length > 0;
+  const matcher = (row: CrossCompareRow) => {
+    const text = normalizeText(
+      `${row.tag || ''} ${row.label} ${row.sourceParam?.code || ''} ${row.sourceParam?.name || ''} ${row.sourceParam?.description || ''} ${row.targetParam?.code || ''} ${row.targetParam?.name || ''} ${row.targetParam?.description || ''}`
+    );
+    return isPresetMode
+      ? activeKeywords.some((k) => text.includes(k))
+      : activeKeywords.every((k) => text.includes(k));
+  };
+
+  const matched = rows.filter(matcher);
+  matched.sort((a, b) => {
+    const aBoth = a.sourceParam && a.targetParam ? 1 : 0;
+    const bBoth = b.sourceParam && b.targetParam ? 1 : 0;
+    return bBoth - aBoth;
+  });
+  return matched;
+}
+
+/**
+ * 為 AI 模式檢索最相關的本機手冊 Context，避免幻覺
+ */
+export function retrieveContextForAI(
+  data: InverterManualData,
+  question: string
+): {
+  contextText: string;
+  matchedParams: ParameterItem[];
+  matchedAlarms: AlarmItem[];
+} {
+  // 拆出中文雙字詞與英文/數字關鍵字以提升自然語言召回率
+  const raw = question.trim();
+  const asciiTokens = raw.toLowerCase().match(/[a-z0-9._-]+/g) || [];
+  const cjkSegments = raw.match(/[\u4e00-\u9fff]+/g) || [];
+  const cjkBigrams: string[] = [];
+  for (const seg of cjkSegments) {
+    if (seg.length <= 2) {
+      cjkBigrams.push(seg);
+    } else {
+      for (let i = 0; i < seg.length - 1; i++) {
+        cjkBigrams.push(seg.slice(i, i + 2));
+      }
+    }
+  }
+  const terms = Array.from(new Set([...asciiTokens, ...cjkBigrams])).filter(
+    (t) => t.length >= 2 && !['怎麼', '如何', '什麼', '請問', '設定', '可以', '這個', '那個', '為何', '為什麼'].includes(t)
+  );
+
+  const paramScores = data.parameters
+    .map((p) => {
+      const hay = normalizeText(
+        `${p.code} ${p.name} ${p.category} ${p.description} ${p.cross_ref_tag || ''} ${p.io_terminals.join(' ')}`
+      );
+      let score = 0;
+      for (const t of terms) {
+        if (normalizeText(p.code).includes(t)) score += 10;
+        if (normalizeText(p.name).includes(t)) score += 6;
+        if (hay.includes(t)) score += 2;
+      }
+      return { item: p, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 18)
+    .map((x) => x.item);
+
+  const alarmScores = data.alarms
+    .map((a) => {
+      const hay = normalizeText(`${a.code} ${a.name} ${a.cause} ${a.solution}`);
+      let score = 0;
+      for (const t of terms) {
+        if (normalizeText(a.code).includes(t)) score += 12;
+        if (hay.includes(t)) score += 3;
+      }
+      return { item: a, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 8)
+    .map((x) => x.item);
+
+  const lines: string[] = [
+    `變頻器系列：${data.series}`,
+    `手冊版本：${data.manual_version}`,
+    '',
+    '【相關參數資料】',
+  ];
+
+  if (paramScores.length === 0) {
+    lines.push('（無直接命中之參數）');
+  } else {
+    for (const p of paramScores) {
+      lines.push(
+        `- 參數編號: ${p.code} | 名稱: ${p.name} | 分類: ${p.category} | 預設值: ${p.default_value} | 範圍: ${p.range} | 關聯參數: ${p.related_params.join(', ') || '無'} | 說明: ${p.description}`
+      );
+    }
+  }
+
+  if (alarmScores.length > 0) {
+    lines.push('', '【相關異常/警告代碼】');
+    for (const a of alarmScores) {
+      lines.push(
+        `- 代碼: ${a.code} (${a.name}) | 原因: ${a.cause} | 對策: ${a.solution}`
+      );
+    }
+  }
+
+  return {
+    contextText: lines.join('\n'),
+    matchedParams: paramScores,
+    matchedAlarms: alarmScores,
+  };
+}
