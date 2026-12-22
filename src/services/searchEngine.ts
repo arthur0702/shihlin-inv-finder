@@ -53,6 +53,13 @@ export function searchParameters(
   const tokens = splitTokens(query);
   if (tokens.length === 0) return byCategory;
 
+  const queryNorm = normalizeText(query);
+  // P 編號與群組代碼只做精確比對，避免 P.1 命中 P.10、P.18
+  const terms = tokens.map((text) => ({
+    text,
+    pCode: normalizePCodeToken(text),
+    isGroupCode: /^\d{2}-\d{2}$/.test(text),
+  }));
   const scored: { item: ParameterItem; score: number }[] = [];
 
   for (const p of byCategory) {
@@ -66,40 +73,36 @@ export function searchParameters(
     const descPCodes = extractNormalizedPCodes(p.description);
     const fullText = `${codeNorm} ${nameNorm} ${descNorm} ${tagNorm} ${ioNorm} ${catNorm}`;
 
-    const allMatch = tokens.every((t) => {
-      if (fullText.includes(t)) return true;
-      const canonicalP = normalizePCodeToken(t);
-      if (canonicalP && (codePCodes.includes(canonicalP) || descPCodes.includes(canonicalP))) {
-        return true;
-      }
-      return false;
+    const allMatch = terms.every(({ text, pCode, isGroupCode }) => {
+      if (pCode) return codePCodes.includes(pCode) || descPCodes.includes(pCode);
+      if (isGroupCode) return codeNorm.includes(text);
+      return fullText.includes(text);
     });
     if (!allMatch) continue;
 
     let score = 0;
-    for (const t of tokens) {
-      const canonicalP = normalizePCodeToken(t);
-      if (canonicalP && codePCodes.includes(canonicalP)) {
-        score += 1000;
-      } else if (codeNorm === t) {
-        score += 900;
-      } else if (codeNorm.startsWith(t)) {
-        score += 500;
-      } else if (codeNorm.includes(t)) {
-        score += 100;
-      }
+    if (nameNorm === queryNorm) score += 800;
+    else if (nameNorm.startsWith(queryNorm)) score += 200;
 
-      if (nameNorm.includes(t)) score += 40;
-      if (tagNorm.includes(t)) score += 25;
-      if (ioNorm.includes(t)) score += 20;
-      if (descNorm.includes(t) || (canonicalP && descPCodes.includes(canonicalP))) {
-        score += 10;
+    for (const { text, pCode } of terms) {
+      if (pCode) {
+        if (codePCodes.includes(pCode)) score += 1000;
+        if (descPCodes.includes(pCode)) score += 10;
+        continue;
       }
+      if (codeNorm === text) score += 900;
+      else if (codeNorm.startsWith(text)) score += 500;
+      else if (codeNorm.includes(text)) score += 100;
+
+      if (nameNorm.includes(text)) score += 40;
+      if (tagNorm.includes(text)) score += 25;
+      if (ioNorm.includes(text)) score += 20;
+      if (descNorm.includes(text)) score += 10;
     }
     scored.push({ item: p, score });
   }
 
-  scored.sort((a, b) => b.score - a.score);
+  scored.sort((a, b) => b.score - a.score || a.item.name.length - b.item.name.length);
   return scored.map((s) => s.item);
 }
 

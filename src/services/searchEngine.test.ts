@@ -26,6 +26,12 @@ describe('T3 參數搜尋', () => {
     for (const q of ['P.1', 'p.01', 'pr.1']) expect(codes(q)).toEqual(base);
     expect(base[0]).toBe('01-00 (P.1)');
   });
+  it('P 編號不做部分比對', () => {
+    const hits = searchParameters(se3.parameters, 'P.1', 'ALL');
+    for (const p of hits) {
+      expect(`${p.code} ${p.description}`).toMatch(/(?<![A-Za-z0-9])pr?\.?0*1(?!\d)/i);
+    }
+  });
   it('名稱完全相同的排第一', () => {
     expect(codes('加速時間')[0]).toBe('01-06 (P.7)');
   });
