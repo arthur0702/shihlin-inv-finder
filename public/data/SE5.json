@@ -4235,6 +4235,743 @@
       "cross_ref_tag": "regen_brake_duty"
     },
     {
+      "code": "06-07 (P.263)",
+      "name": "降載波/降額保護設定",
+      "category": "保護功能",
+      "default_value": "10",
+      "range": "X0, X1, 0X, 1X",
+      "description": "X0:定載波頻率，並依照設定載波限制負載電流；X1:定額定電流，並依照負載電流及溫度限制載波(IGBT模組約80°C時自動降低載波，降至約70°C時恢復到00-11(P.72)設定值)；0X:低頻降額保護無效；1X:低頻(8Hz以下)降額保護有效，輸出頻率越低降額幅度越大。",
+      "io_terminals": [],
+      "related_params": [
+        "00-11"
+      ],
+      "cross_ref_tag": "derating_protect_mode"
+    },
+    {
+      "code": "06-08 (P.155)",
+      "name": "過轉矩檢出準位",
+      "category": "保護功能",
+      "default_value": "0.0%",
+      "range": "0, 0.1~200%",
+      "description": "0:過轉矩不檢測；0.1~200%:過轉矩偵測準位。輸出電流超過此準位且持續超過06-09(P.156)時間時，依06-10(P.260)動作。",
+      "io_terminals": [
+        "SO",
+        "SE",
+        "A",
+        "B",
+        "C"
+      ],
+      "related_params": [
+        "06-09",
+        "06-10",
+        "03-10",
+        "03-11"
+      ],
+      "cross_ref_tag": "over_torque_level"
+    },
+    {
+      "code": "06-09 (P.156)",
+      "name": "過轉矩檢出時間",
+      "category": "保護功能",
+      "default_value": "1.0s",
+      "range": "0.1~60.0s",
+      "description": "輸出電流超過06-08(P.155)過轉矩檢出準位後，判定為過轉矩的持續時間。",
+      "io_terminals": [],
+      "related_params": [
+        "06-08",
+        "06-10"
+      ],
+      "cross_ref_tag": "over_torque_time"
+    },
+    {
+      "code": "06-10 (P.260)",
+      "name": "過轉矩檢出動作選擇",
+      "category": "保護功能",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:過轉矩檢出後不報OL2異警，繼續運行；1:過轉矩檢出後報OL2異警，並停止運轉。",
+      "io_terminals": [
+        "SO",
+        "SE",
+        "A",
+        "B",
+        "C"
+      ],
+      "related_params": [
+        "06-08",
+        "06-09",
+        "03-10",
+        "03-11"
+      ],
+      "cross_ref_tag": "over_torque_action"
+    },
+    {
+      "code": "06-11 (P.160)",
+      "name": "再啟動時失速準位",
+      "category": "保護功能",
+      "default_value": "100.0%",
+      "range": "0~150.0%",
+      "description": "再啟動時的失速防止動作準位；再啟動過程中輸出電流高於此設定時，變頻器處於電流失速狀態。",
+      "io_terminals": [],
+      "related_params": [
+        "06-01"
+      ],
+      "cross_ref_tag": "restart_stall_level"
+    },
+    {
+      "code": "06-12 (P.245)",
+      "name": "冷卻風扇工作方式",
+      "category": "保護功能",
+      "default_value": "0",
+      "range": "0~3",
+      "description": "0:運轉時風扇ON，停車30秒後風扇OFF；1:上電後風扇一直ON，斷電風扇OFF；2:運轉時散熱片溫度大於60°C風扇ON、小於40°C風扇OFF，停車時風扇OFF；3:散熱片溫度大於60°C風扇ON，小於40°C風扇OFF。",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "cooling_fan_mode"
+    },
+    {
+      "code": "06-13 (P.281)",
+      "name": "輸入缺相保護選擇",
+      "category": "保護功能",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:無輸入欠相保護功能；1:輸入電源缺相或三相失衡時，面板顯示IPF異警，變頻器停止輸出(A、B框架無IPF功能)。",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "input_phase_loss_protect"
+    },
+    {
+      "code": "06-14 (P.287)",
+      "name": "SCP 短路保護/低電壓異警保護功能",
+      "category": "保護功能",
+      "default_value": "11",
+      "range": "X0, X1, 0X, 1X",
+      "description": "X0:無輸出側短路保護功能；X1:輸出側短路時面板顯示SCP異警，變頻器停止輸出；0X:無低電壓異警保護功能；1X:輸入電壓暫態中斷至面板顯示LV、面板未熄滅前電壓又恢復時，面板顯示Lv0異警，變頻器停止輸出。",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "scp_uv_protect"
+    },
+    {
+      "code": "06-15 (P.533)",
+      "name": "PTC 保護處理方式",
+      "category": "保護功能",
+      "default_value": "0",
+      "range": "0~3",
+      "description": "0:警告並繼續運行；1:異警且減速停車；2:異警且自由停車；3:無警告。PT100輸入電壓大於02-56(P.593)準位2時，也依此設定動作。",
+      "io_terminals": [
+        "2-5",
+        "4-5"
+      ],
+      "related_params": [
+        "06-16",
+        "02-56"
+      ],
+      "cross_ref_tag": "ptc_fault_action"
+    },
+    {
+      "code": "06-16 (P.534)",
+      "name": "PTC 準位百分比",
+      "category": "保護功能",
+      "default_value": "0.0%",
+      "range": "0, 0.1%~100.0%",
+      "description": "0:無PTC異警；0.1%~100.0%:PTC功能之動作準位，100%對應到類比輸入最大值。需將02-00(P.500)或02-01(P.501)設為11(正溫度係數熱敏電阻PTC輸入值)。",
+      "io_terminals": [
+        "2-5",
+        "4-5"
+      ],
+      "related_params": [
+        "06-15",
+        "02-00",
+        "02-01"
+      ],
+      "cross_ref_tag": "ptc_level_pct"
+    },
+    {
+      "code": "06-17 (P.261)",
+      "name": "維護提醒功能",
+      "category": "保護功能",
+      "default_value": "0",
+      "range": "0, 1~9998day",
+      "description": "0:無維護提醒功能；1~9998day:變頻器運行天數達到設定值時輸出維護提醒信號，需將03-10(P.40)或03-11(P.85)設為18。",
+      "io_terminals": [
+        "SO",
+        "SE",
+        "A",
+        "B",
+        "C"
+      ],
+      "related_params": [
+        "03-10",
+        "03-11"
+      ],
+      "cross_ref_tag": "maintenance_reminder_days"
+    },
+    {
+      "code": "06-18 (P.280)",
+      "name": "啟動時短路檢測",
+      "category": "保護功能",
+      "default_value": "10",
+      "range": "XXX0~XXX1, XX0X~XX2X, X0XX~X1XX, 0XXX~1XXX",
+      "description": "XXX0:啟動時不檢測對地漏電流；XXX1:啟動時檢測對地漏電流；XX0X:啟動時不檢測相間短路；XX1X:啟動時僅在非高速模式VF控制時檢測相間短路；XX2X:啟動時所有模式均檢測相間短路；X0XX:對地漏電流檢測僅上電第一次運轉執行；X1XX:對地漏電流檢測每次運轉均執行；0XXX:相間短路檢測僅上電第一次運轉執行；1XXX:相間短路檢測每次運轉均執行。檢測到對地短路電流超過額定電流50%時停止輸出並報GF異警。",
+      "io_terminals": [],
+      "related_params": [
+        "06-19"
+      ],
+      "cross_ref_tag": "ground_fault_start_check"
+    },
+    {
+      "code": "06-19 (P.282)",
+      "name": "運行中對地漏電流檢測準位",
+      "category": "保護功能",
+      "default_value": "50.0%",
+      "range": "0~100.0%",
+      "description": "運行中檢測到輸出對地短路電流且超過此設定值對應電流時，變頻器停止輸出並報GF異警(22K及其以下機種)。",
+      "io_terminals": [],
+      "related_params": [
+        "06-18"
+      ],
+      "cross_ref_tag": "ground_fault_run_level"
+    },
+    {
+      "code": "06-20 (P.262)",
+      "name": "輸出缺相保護選擇",
+      "category": "保護功能",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:無輸出缺相保護功能；1:輸出缺相時面板顯示LF異警，變頻器停止輸出。",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "output_phase_loss_protect"
+    },
+    {
+      "code": "06-21 (P.705)",
+      "name": "低電壓保護準位",
+      "category": "保護功能",
+      "default_value": "220V機種:155V；440V機種:310V",
+      "range": "220V機種:155~220V；440V機種:310~440V",
+      "description": "輸入電壓過低使直流P/N電壓低於此設定時，變頻器進入低電壓保護狀態，停止輸出且自由停車。",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "under_voltage_level"
+    },
+    {
+      "code": "06-22 (P.706)",
+      "name": "回生制動動作準位",
+      "category": "保護功能",
+      "default_value": "220V機種:360V；440V機種:720V",
+      "range": "220V機種:205~400V；440V機種:410~800V",
+      "description": "直流P/N電壓高於此設定值時，回生制動(剎車電阻)開始動作。",
+      "io_terminals": [
+        "+/P",
+        "PR"
+      ],
+      "related_params": [
+        "06-05",
+        "06-06"
+      ],
+      "cross_ref_tag": "regen_brake_voltage_level"
+    },
+    {
+      "code": "06-23 (P.707)",
+      "name": "電壓失速動作準位",
+      "category": "保護功能",
+      "default_value": "220V機種:380V；440V機種:760V",
+      "range": "220V機種:205~400V；440V機種:410~800V",
+      "description": "設定電壓失速動作判別準位。當變頻器輸出電壓高於此設定時，變頻器處於電壓失速狀態。",
+      "io_terminals": [],
+      "related_params": [
+        "06-22"
+      ],
+      "cross_ref_tag": "over_voltage_stall_level"
+    },
+    {
+      "code": "06-27 (P.292)",
+      "name": "變頻器運行時間（分鐘）",
+      "category": "保護功能",
+      "default_value": "0 min",
+      "range": "0~1439min",
+      "description": "變頻器累積運行的分鐘數；執行00-02=3(P.998=1)或斷電都不會改變，設為0可清除累積時間。",
+      "io_terminals": [],
+      "related_params": [
+        "06-28"
+      ],
+      "cross_ref_tag": "run_time_min"
+    },
+    {
+      "code": "06-28 (P.293)",
+      "name": "變頻器運行時間（天）",
+      "category": "保護功能",
+      "default_value": "0 day",
+      "range": "0~9999day",
+      "description": "變頻器累積運行天數；執行00-02=3(P.998=1)或斷電都不會改變，設為0可清除累積天數。",
+      "io_terminals": [],
+      "related_params": [
+        "06-27"
+      ],
+      "cross_ref_tag": "run_time_days"
+    },
+    {
+      "code": "06-29 (P.296)",
+      "name": "變頻器上電時間（分鐘）",
+      "category": "保護功能",
+      "default_value": "0 min",
+      "range": "0~1439min",
+      "description": "記錄變頻器累計的上電時間(分鐘)。",
+      "io_terminals": [],
+      "related_params": [
+        "06-30"
+      ],
+      "cross_ref_tag": "power_on_time_min"
+    },
+    {
+      "code": "06-30 (P.297)",
+      "name": "變頻器上電時間（天）",
+      "category": "保護功能",
+      "default_value": "0 day",
+      "range": "0~9999day",
+      "description": "記錄變頻器累計的上電時間(天)。",
+      "io_terminals": [],
+      "related_params": [
+        "06-29"
+      ],
+      "cross_ref_tag": "power_on_time_days"
+    },
+    {
+      "code": "06-31 (P.298)",
+      "name": "輸出電力(低 16 位)",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "有兩位小數，唯讀可被寫0。輸出電力值=06-32(P.299)×2^16+06-31(P.298)，單位為KWH。",
+      "io_terminals": [],
+      "related_params": [
+        "06-32"
+      ],
+      "cross_ref_tag": "output_energy_low"
+    },
+    {
+      "code": "06-32 (P.299)",
+      "name": "輸出電力(高 16 位)",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "唯讀，可被寫0。輸出電力值=06-32(P.299)×2^16+06-31(P.298)，單位為KWH。",
+      "io_terminals": [],
+      "related_params": [
+        "06-31"
+      ],
+      "cross_ref_tag": "output_energy_high"
+    },
+    {
+      "code": "06-40 (P.288)",
+      "name": "異警代碼查詢",
+      "category": "保護功能",
+      "default_value": "1",
+      "range": "0~12",
+      "description": "設定值1~12對應由06-41(P.289)顯示異警E1~E12的異常碼。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41",
+        "06-42",
+        "06-43"
+      ],
+      "cross_ref_tag": "alarm_query_index"
+    },
+    {
+      "code": "06-41 (P.289)",
+      "name": "異警代碼顯示",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "顯示06-40(P.288)所選第幾次異警的異常碼。異常碼對照 00:無異常；16:OC1；17:OC2；18:OC3；19:OC0；32:OV1；33:OV2；34:OV3；35:OV0；36:Lv0；48:THT；49:THN；50:NTC；64:EEP；66:PID；82:IPF；84:LF；85:HDC；86:ADE；97:OLS；98:OL2；99:OMD；117:EF；118:STO1；119:STO2；120:STO；122:STO3；128:GF；129:AEr；144:OHT；145:YDE；160:OPT；161:PUE；162:CbE；179:SCP；192:CPU；193:CPR；195:EbE1；208:PG0；209:PG1；210:PG2；211:PG3；212:bEb；213:PTC；214:dv4；215:dv3；216:dv1；217:dv2；219:OS；220:OPE。",
+      "io_terminals": [],
+      "related_params": [
+        "06-40"
+      ],
+      "cross_ref_tag": "alarm_query_code"
+    },
+    {
+      "code": "06-42 (P.290)",
+      "name": "異警資訊查詢",
+      "category": "保護功能",
+      "default_value": "0",
+      "range": "0~10",
+      "description": "選擇06-43(P.291)顯示第06-40(P.288)個異警發生時的資訊。1:頻率；2:電流；3:輸出電壓；4:溫升累積率；5:(+/P)-(-/N)電壓；6:變頻器已運轉的時間；7:變頻器的運行狀態字；8:年月；9:日時；10:分秒。選配使用PU502時，8、9、10無效。",
+      "io_terminals": [],
+      "related_params": [
+        "06-40",
+        "06-43"
+      ],
+      "cross_ref_tag": "alarm_info_query_type"
+    },
+    {
+      "code": "06-43 (P.291)",
+      "name": "異警資訊顯示",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "顯示第06-40(P.288)個異警發生時的資訊，內容由06-42(P.290)選擇；06-40與06-42都為0時顯示0。",
+      "io_terminals": [],
+      "related_params": [
+        "06-40",
+        "06-42"
+      ],
+      "cross_ref_tag": "alarm_info_display"
+    },
+    {
+      "code": "06-44 (P.740)",
+      "name": "第一次(最近一次)異警記錄 E1",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41",
+        "06-56"
+      ],
+      "cross_ref_tag": "alarm_history_1"
+    },
+    {
+      "code": "06-45 (P.741)",
+      "name": "第二次異警記錄 E2",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第二次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41",
+        "06-70"
+      ],
+      "cross_ref_tag": "alarm_history_2"
+    },
+    {
+      "code": "06-46 (P.742)",
+      "name": "第三次異警記錄 E3",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第三次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_3"
+    },
+    {
+      "code": "06-47 (P.743)",
+      "name": "第四次異警記錄 E4",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第四次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_4"
+    },
+    {
+      "code": "06-48 (P.744)",
+      "name": "第五次異警記錄 E5",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第五次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_5"
+    },
+    {
+      "code": "06-49 (P.745)",
+      "name": "第六次異警記錄 E6",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第六次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_6"
+    },
+    {
+      "code": "06-50 (P.746)",
+      "name": "第七次異警記錄 E7",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第七次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_7"
+    },
+    {
+      "code": "06-51 (P.747)",
+      "name": "第八次異警記錄 E8",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第八次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_8"
+    },
+    {
+      "code": "06-52 (P.748)",
+      "name": "第九次異警記錄 E9",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第九次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_9"
+    },
+    {
+      "code": "06-53 (P.749)",
+      "name": "第十次異警記錄 E10",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第十次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_10"
+    },
+    {
+      "code": "06-54 (P.750)",
+      "name": "第十一次異警記錄 E11",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第十一次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_11"
+    },
+    {
+      "code": "06-55 (P.751)",
+      "name": "第十二次異警記錄 E12",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第十二次異警的異常碼，對照表見06-41(P.289)；執行00-02=1(P.996=1)會清除異警記錄。",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_history_12"
+    },
+    {
+      "code": "06-56 (P.752)",
+      "name": "E1 異警時的輸出頻率",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的輸出頻率。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_freq"
+    },
+    {
+      "code": "06-57 (P.753)",
+      "name": "E1 異警時的輸出電流",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的輸出電流。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_current"
+    },
+    {
+      "code": "06-58 (P.754)",
+      "name": "E1 異警時的輸出電壓",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的輸出電壓。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_voltage"
+    },
+    {
+      "code": "06-59 (P.755)",
+      "name": "E1 異警時的溫升累計率",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的溫升累計率。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_temp_accum"
+    },
+    {
+      "code": "06-60 (P.756)",
+      "name": "E1 異警時的PN 電壓",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的PN電壓。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_dc_voltage"
+    },
+    {
+      "code": "06-61 (P.757)",
+      "name": "E1 異警時變頻器的已運轉時間",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時變頻器的已運轉時間。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_run_time"
+    },
+    {
+      "code": "06-62 (P.758)",
+      "name": "E1 異警時變頻器的運行狀態字",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時變頻器的運行狀態字。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_status_word"
+    },
+    {
+      "code": "06-63 (P.759)",
+      "name": "E1 異警時的年月",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的年月（使用PU502時無效）。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_year_month"
+    },
+    {
+      "code": "06-64 (P.760)",
+      "name": "E1 異警時的日時",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的日時（使用PU502時無效）。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_day_hour"
+    },
+    {
+      "code": "06-65 (P.761)",
+      "name": "E1 異警時的分秒",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "最近一次異警E1發生時的分秒（使用PU502時無效）。",
+      "io_terminals": [],
+      "related_params": [
+        "06-44"
+      ],
+      "cross_ref_tag": "alarm_e1_min_sec"
+    },
+    {
+      "code": "06-70 (P.766)",
+      "name": "E2 異警時的輸出頻率",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第二次異警E2發生時的輸出頻率。",
+      "io_terminals": [],
+      "related_params": [
+        "06-45"
+      ],
+      "cross_ref_tag": "alarm_e2_freq"
+    },
+    {
+      "code": "06-71 (P.767)",
+      "name": "E2 異警時的輸出電流",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第二次異警E2發生時的輸出電流。",
+      "io_terminals": [],
+      "related_params": [
+        "06-45"
+      ],
+      "cross_ref_tag": "alarm_e2_current"
+    },
+    {
+      "code": "06-72 (P.768)",
+      "name": "E2 異警時的輸出電壓",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第二次異警E2發生時的輸出電壓。",
+      "io_terminals": [],
+      "related_params": [
+        "06-45"
+      ],
+      "cross_ref_tag": "alarm_e2_voltage"
+    },
+    {
+      "code": "06-73 (P.769)",
+      "name": "E2 異警時的溫升累計率",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第二次異警E2發生時的溫升累計率。",
+      "io_terminals": [],
+      "related_params": [
+        "06-45"
+      ],
+      "cross_ref_tag": "alarm_e2_temp_accum"
+    },
+    {
+      "code": "06-74 (P.770)",
+      "name": "E2 異警時的PN 電壓",
+      "category": "保護功能",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "第二次異警E2發生時的PN電壓。",
+      "io_terminals": [],
+      "related_params": [
+        "06-45"
+      ],
+      "cross_ref_tag": "alarm_e2_dc_voltage"
+    },
+    {
       "code": "06-75 (P.771)",
       "name": "E2 異警時變頻器的已運轉時間",
       "category": "保護功能",
@@ -5105,6 +5842,482 @@
         "07-57"
       ],
       "cross_ref_tag": "eth_gw_2"
+    },
+    {
+      "code": "07-56 (P.841)",
+      "name": "預設網關 3",
+      "category": "通訊設定",
+      "default_value": "2",
+      "range": "0~255",
+      "description": "使用EP302通訊擴展卡時的預設網關第3段，詳見EP302 EtherNet通訊擴展卡說明書。",
+      "io_terminals": [],
+      "related_params": [
+        "07-54",
+        "07-55",
+        "07-57"
+      ],
+      "cross_ref_tag": "eth_gw_3"
+    },
+    {
+      "code": "07-57 (P.842)",
+      "name": "預設網關 4",
+      "category": "通訊設定",
+      "default_value": "100",
+      "range": "0~255",
+      "description": "使用EP302通訊擴展卡時的預設網關第4段，詳見EP302 EtherNet通訊擴展卡說明書。",
+      "io_terminals": [],
+      "related_params": [
+        "07-54",
+        "07-55",
+        "07-56"
+      ],
+      "cross_ref_tag": "eth_gw_4"
+    },
+    {
+      "code": "08-00 (P.170)",
+      "name": "PID 功能選擇",
+      "category": "PID 參數組 08",
+      "default_value": "0",
+      "range": "0, 0X~5X, X1~X3",
+      "description": "0:不選擇PID功能；0X:參數08-03(P.225)設定目標值；1X:2-5端子輸入作為目標來源；2X:4-5端子輸入作為目標來源；3X:保留；4X:M3輸入端子作為目標來源；5X:多段速輸入端子作為目標來源；X1:2-5端子輸入作為回饋來源；X2:4-5端子輸入作為回饋來源；X3:保留。",
+      "io_terminals": [
+        "2-5",
+        "4-5",
+        "M3"
+      ],
+      "related_params": [
+        "08-01",
+        "08-03",
+        "02-00",
+        "02-01"
+      ],
+      "cross_ref_tag": "pid_mode_source"
+    },
+    {
+      "code": "08-01 (P.171)",
+      "name": "PID 回饋控制方式",
+      "category": "PID 參數組 08",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:PID負作用；1:PID正作用。",
+      "io_terminals": [],
+      "related_params": [
+        "08-00"
+      ],
+      "cross_ref_tag": "pid_action_dir"
+    },
+    {
+      "code": "08-02 (P.241)",
+      "name": "PID 採樣週期",
+      "category": "PID 參數組 08",
+      "default_value": "20ms",
+      "range": "0~6000ms",
+      "description": "對回饋量的採樣週期，在每個採樣週期內調節器運算一次。採樣週期越大反應越慢。",
+      "io_terminals": [],
+      "related_params": [
+        "08-00"
+      ],
+      "cross_ref_tag": "pid_sample_time"
+    },
+    {
+      "code": "08-03 (P.225)",
+      "name": "PID 目標值面板給定量",
+      "category": "PID 參數組 08",
+      "default_value": "20.0%",
+      "range": "0~08-43(P.251)",
+      "description": "當08-00(P.170)的十位為0、個位不為0時，目標值由此參數設定。",
+      "io_terminals": [],
+      "related_params": [
+        "08-00",
+        "08-43"
+      ],
+      "cross_ref_tag": "pid_target_panel"
+    },
+    {
+      "code": "08-04 (P.172)",
+      "name": "比例增益",
+      "category": "PID 參數組 08",
+      "default_value": "20.0%",
+      "range": "0.1%~1000.0%",
+      "description": "此增益決定比例控制器對回饋誤差量的回應程度，增益越大時回應越快，但過大將會產生震盪。",
+      "io_terminals": [],
+      "related_params": [
+        "08-05",
+        "08-06"
+      ],
+      "cross_ref_tag": "pid_kp_1"
+    },
+    {
+      "code": "08-05 (P.173)",
+      "name": "積分時間",
+      "category": "PID 參數組 08",
+      "default_value": "1.00s",
+      "range": "0~60.00s",
+      "description": "設定積分控制器的積分時間。積分增益太大時積分作用太弱，難以消除穩態誤差；偏小時系統震盪次數增加；太小時系統可能不穩定。",
+      "io_terminals": [],
+      "related_params": [
+        "08-04",
+        "08-06"
+      ],
+      "cross_ref_tag": "pid_ti_1"
+    },
+    {
+      "code": "08-06 (P.174)",
+      "name": "微分時間",
+      "category": "PID 參數組 08",
+      "default_value": "0ms",
+      "range": "0~10000ms",
+      "description": "此增益決定微分控制器對誤差量變化量的回應程度。適當的微分時間可減小過衝量，使震盪很快衰減並穩定；但太大時本身即可引起系統震盪。",
+      "io_terminals": [],
+      "related_params": [
+        "08-04",
+        "08-05"
+      ],
+      "cross_ref_tag": "pid_td_1"
+    },
+    {
+      "code": "08-07 (P.175)",
+      "name": "異常偏差",
+      "category": "PID 參數組 08",
+      "default_value": "0.0%",
+      "range": "0~200.0%",
+      "description": "輸出頻率到達01-03(P.3)×08-14(P.182)時，PID負作用且回饋值<目標值×此設定，或PID正作用且回饋值>目標值×此設定，持續超過08-08(P.176)時間即認為PID異常，依08-09(P.177)處理。",
+      "io_terminals": [],
+      "related_params": [
+        "08-08",
+        "08-09",
+        "08-14",
+        "01-03"
+      ],
+      "cross_ref_tag": "pid_err_dev_level"
+    },
+    {
+      "code": "08-08 (P.176)",
+      "name": "異常持續時間",
+      "category": "PID 參數組 08",
+      "default_value": "30.0s",
+      "range": "0~600.0s",
+      "description": "PID異常偏差狀態持續超過此時間即認為PID異常，依08-09(P.177)處理。",
+      "io_terminals": [],
+      "related_params": [
+        "08-07",
+        "08-09"
+      ],
+      "cross_ref_tag": "pid_err_dev_time"
+    },
+    {
+      "code": "08-09 (P.177)",
+      "name": "異常處理方式",
+      "category": "PID 參數組 08",
+      "default_value": "0",
+      "range": "X0~X2, 0X~2X",
+      "description": "X0:PID異常偏差時自由停車；X1:PID異常偏差時減速停車；X2:PID異常偏差時報警並繼續運轉；0X:FUP/FDN信號有效時自由停車；1X:FUP/FDN信號有效時減速停車；2X:FUP/FDN信號有效時報警並繼續運轉。",
+      "io_terminals": [],
+      "related_params": [
+        "08-07",
+        "08-08",
+        "08-51",
+        "08-52"
+      ],
+      "cross_ref_tag": "pid_err_action"
+    },
+    {
+      "code": "08-10 (P.178)",
+      "name": "睡眠偵測偏差量",
+      "category": "PID 參數組 08",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "設為0時無PID睡眠偵測功能，08-11(P.179)、08-12(P.180)、08-13(P.181)、08-15(P.183)設定值無效；不為0時開啟PID睡眠功能。",
+      "io_terminals": [],
+      "related_params": [
+        "08-11",
+        "08-12",
+        "08-13",
+        "08-15",
+        "08-55"
+      ],
+      "cross_ref_tag": "pid_sleep_dev"
+    },
+    {
+      "code": "08-11 (P.179)",
+      "name": "睡眠偵測持續時間",
+      "category": "PID 參數組 08",
+      "default_value": "1.0s",
+      "range": "0~255.0s",
+      "description": "回饋值滿足睡眠偵測條件並持續此時間後，變頻器逐步減小輸出頻率。",
+      "io_terminals": [],
+      "related_params": [
+        "08-10",
+        "08-13",
+        "08-15",
+        "08-56"
+      ],
+      "cross_ref_tag": "pid_sleep_time"
+    },
+    {
+      "code": "08-12 (P.180)",
+      "name": "甦醒準位",
+      "category": "PID 參數組 08",
+      "default_value": "90.0%",
+      "range": "0~200.0%",
+      "description": "PID負作用且回饋值低於甦醒準位，或PID正作用且回饋值高於甦醒準位時，輸出頻率重新由PID控制。",
+      "io_terminals": [],
+      "related_params": [
+        "08-10",
+        "08-13"
+      ],
+      "cross_ref_tag": "pid_wakeup_level"
+    },
+    {
+      "code": "08-13 (P.181)",
+      "name": "停機準位",
+      "category": "PID 參數組 08",
+      "default_value": "40.00Hz",
+      "range": "0~120.00Hz",
+      "description": "睡眠過程中輸出頻率低於此準位時，變頻器減速停機。",
+      "io_terminals": [],
+      "related_params": [
+        "08-10",
+        "08-12",
+        "08-15"
+      ],
+      "cross_ref_tag": "pid_sleep_stop_freq"
+    },
+    {
+      "code": "08-14 (P.182)",
+      "name": "積分上限",
+      "category": "PID 參數組 08",
+      "default_value": "100.0%",
+      "range": "0~1000.0%",
+      "description": "誤差值隨著積分時間累積，需限制誤差累積上限。若是頻率則積分上限=01-03(P.3)×08-14(P.182)。",
+      "io_terminals": [],
+      "related_params": [
+        "01-03",
+        "08-05"
+      ],
+      "cross_ref_tag": "pid_i_limit"
+    },
+    {
+      "code": "08-15 (P.183)",
+      "name": "穩定時減速步長",
+      "category": "PID 參數組 08",
+      "default_value": "0.50Hz",
+      "range": "0~10.00Hz",
+      "description": "當壓力回授滿足停機偵測偏差值且到達停機偵測時間所設定的秒數，變頻器以此步長採取減低頻率的動作。",
+      "io_terminals": [],
+      "related_params": [
+        "08-10",
+        "08-11",
+        "08-56"
+      ],
+      "cross_ref_tag": "pid_sleep_decel_step"
+    },
+    {
+      "code": "08-20 (P.641)",
+      "name": "比例增益 P2",
+      "category": "PID 參數組 08",
+      "default_value": "20.0%",
+      "range": "0.1%~1000.0%",
+      "description": "第二組PID比例增益。此增益決定比例控制器對回饋誤差量的回應程度，增益越大時回應越快，但過大將會產生震盪。(手冊5.9.3註明本組參數只與閉環張力模式有關)",
+      "io_terminals": [],
+      "related_params": [
+        "08-04",
+        "08-23"
+      ],
+      "cross_ref_tag": "pid_kp_2"
+    },
+    {
+      "code": "08-21 (P.642)",
+      "name": "積分時間 I2",
+      "category": "PID 參數組 08",
+      "default_value": "1.00s",
+      "range": "0~60.00s",
+      "description": "第二組PID積分時間。設定積分控制器的積分時間。積分增益太大時積分作用太弱，難以消除穩態誤差；偏小時系統震盪次數增加；太小時系統可能不穩定。(手冊5.9.3註明本組參數只與閉環張力模式有關)",
+      "io_terminals": [],
+      "related_params": [
+        "08-05",
+        "08-23"
+      ],
+      "cross_ref_tag": "pid_ti_2"
+    },
+    {
+      "code": "08-22 (P.643)",
+      "name": "微分時間 D2",
+      "category": "PID 參數組 08",
+      "default_value": "0ms",
+      "range": "0~10000ms",
+      "description": "第二組PID微分時間。此增益決定微分控制器對誤差量變化量的回應程度。適當的微分時間可減小過衝量，使震盪很快衰減並穩定；但太大時本身即可引起系統震盪。(手冊5.9.3註明本組參數只與閉環張力模式有關)",
+      "io_terminals": [],
+      "related_params": [
+        "08-06",
+        "08-23"
+      ],
+      "cross_ref_tag": "pid_td_2"
+    },
+    {
+      "code": "08-23 (P.644)",
+      "name": "PID 參數自動調整",
+      "category": "PID 參數組 08",
+      "default_value": "0",
+      "range": "0~3",
+      "description": "0:根據回饋偏差量調節(搭配08-33~08-35)；1:根據卷徑調節(空卷用第一組，滿卷用第二組)；2:根據運行頻率調節(零速用第一組，最大頻率用第二組)；3:根據線速度調節(零速用第一組，最大線速度用第二組)。中間值時PID參數連續變化。",
+      "io_terminals": [],
+      "related_params": [
+        "08-20",
+        "08-21",
+        "08-22",
+        "08-33",
+        "08-34",
+        "08-35"
+      ],
+      "cross_ref_tag": "pid_auto_adjust_basis"
+    },
+    {
+      "code": "08-24 (P.711)",
+      "name": "PID 目標量濾波時間",
+      "category": "PID 參數組 08",
+      "default_value": "0.00s",
+      "range": "0~650.00s",
+      "description": "設定PID目標量的低通濾波時間常數，可降低目標量突變對系統造成的不利影響。",
+      "io_terminals": [],
+      "related_params": [
+        "08-25",
+        "08-26"
+      ],
+      "cross_ref_tag": "pid_ref_filter"
+    },
+    {
+      "code": "08-25 (P.712)",
+      "name": "PID 回饋量濾波時間",
+      "category": "PID 參數組 08",
+      "default_value": "0.00s",
+      "range": "0~60.00s",
+      "description": "設定PID回饋量的低通濾波時間常數，可降低回饋量被干擾的影響，但會使閉環系統回應性能下降。",
+      "io_terminals": [],
+      "related_params": [
+        "08-24",
+        "08-26"
+      ],
+      "cross_ref_tag": "pid_fb_filter"
+    },
+    {
+      "code": "08-26 (P.713)",
+      "name": "PID 輸出量濾波時間",
+      "category": "PID 參數組 08",
+      "default_value": "0.00s",
+      "range": "0~60.00s",
+      "description": "設定PID輸出量的低通濾波時間常數，可降低輸出頻率的突變，但會使閉環系統回應性能下降。",
+      "io_terminals": [],
+      "related_params": [
+        "08-24",
+        "08-25"
+      ],
+      "cross_ref_tag": "pid_out_filter"
+    },
+    {
+      "code": "08-27 (P.714)",
+      "name": "PID 偏差控制極限",
+      "category": "PID 參數組 08",
+      "default_value": "0.00%",
+      "range": "0~100.00%",
+      "description": "當目標量與回饋量的偏差小於此設定時，PID停止調節動作，輸出頻率保持不變。",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pid_err_deadband"
+    },
+    {
+      "code": "08-28 (P.715)",
+      "name": "積分分離屬性",
+      "category": "PID 參數組 08",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "設定積分分離功能是否有效。0:積分不分離；1:積分分離(偏差大於08-29(P.716)時，PID只有比例和微分動作)。",
+      "io_terminals": [],
+      "related_params": [
+        "08-29"
+      ],
+      "cross_ref_tag": "pid_i_sep_enable"
+    },
+    {
+      "code": "08-29 (P.716)",
+      "name": "積分分離點",
+      "category": "PID 參數組 08",
+      "default_value": "50.00%",
+      "range": "0~100.00%",
+      "description": "設定積分分離功能動作時的目標量與回饋量的偏差。",
+      "io_terminals": [],
+      "related_params": [
+        "08-28"
+      ],
+      "cross_ref_tag": "pid_i_sep_point"
+    },
+    {
+      "code": "08-30 (P.717)",
+      "name": "PID 微分限幅",
+      "category": "PID 參數組 08",
+      "default_value": "0.10%",
+      "range": "0~100.00%",
+      "description": "設定PID微分限幅值，即PID微分輸出的範圍。",
+      "io_terminals": [],
+      "related_params": [
+        "08-06"
+      ],
+      "cross_ref_tag": "pid_d_limit"
+    },
+    {
+      "code": "08-31 (P.718)",
+      "name": "PID 輸出正向偏差極限",
+      "category": "PID 參數組 08",
+      "default_value": "100.00%",
+      "range": "0~100.00%",
+      "description": "用來設定PID兩次計算的輸出量之間的差值的極限，可抑制PID輸出變化過快。",
+      "io_terminals": [],
+      "related_params": [
+        "08-32"
+      ],
+      "cross_ref_tag": "pid_out_pos_limit"
+    },
+    {
+      "code": "08-32 (P.719)",
+      "name": "PID 輸出反向偏差極限",
+      "category": "PID 參數組 08",
+      "default_value": "100.00%",
+      "range": "0~100.00%",
+      "description": "用來設定PID兩次計算的輸出量之間的差值的極限，可抑制PID輸出變化過快。",
+      "io_terminals": [],
+      "related_params": [
+        "08-31"
+      ],
+      "cross_ref_tag": "pid_out_neg_limit"
+    },
+    {
+      "code": "08-33 (P.720)",
+      "name": "PID 參數切換動作選擇",
+      "category": "PID 參數組 08",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:不切換PID；1:根據偏差切換PID。",
+      "io_terminals": [],
+      "related_params": [
+        "08-34",
+        "08-35",
+        "08-23"
+      ],
+      "cross_ref_tag": "pid_switch_mode"
+    },
+    {
+      "code": "08-34 (P.721)",
+      "name": "PID 參數切換偏差下限",
+      "category": "PID 參數組 08",
+      "default_value": "20.00%",
+      "range": "0~100.00%",
+      "description": "偏差<08-34(P.721)時第一組PID參數作用；偏差>08-35(P.722)時第二組PID參數作用；在兩者之間時PID參數線性變化。",
+      "io_terminals": [],
+      "related_params": [
+        "08-33",
+        "08-35"
+      ],
+      "cross_ref_tag": "pid_switch_low"
     },
     {
       "code": "08-35 (P.722)",
