@@ -1,12 +1,12 @@
 const API_KEY_STORAGE_KEY = 'shihlin_inv_gemini_api_key';
 const MODEL_STORAGE_KEY = 'shihlin_inv_gemini_model';
 
-// 2026-12-22 查官方停用時程：3.6 Flash 為穩定版、未公告停用日；2.5 Flash 已於 2026-12-01 停用
+// 2026-12-22 查官方停用時程：gemini-4-hydrogen 為穩定版、未公告停用日，並已用真實金鑰確認可呼叫
 // https://ai.google.dev/gemini-api/docs/deprecations
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-4-hydrogen';
 
-// 思考 token 也算在這個上限內，太低會讓回答被截斷或變成空白
-const MAX_OUTPUT_TOKENS = 8192;
+// 思考 token 也算在這個上限內（gemini-4-hydrogen 預設思考程度為 high），太低會讓回答被截斷或變成空白
+const MAX_OUTPUT_TOKENS = 16384;
 const TRUNCATED_MESSAGE = '回答過長被截斷，請縮小問題範圍';
 
 export function getStoredGeminiModel(): string {
