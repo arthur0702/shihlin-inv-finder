@@ -1178,7 +1178,7 @@
       "category": "數位輸入輸出參數",
       "default_value": "3",
       "range": "0~40, 43~45",
-      "description": "預設3(RM)；功能碼同P.80",
+      "description": "預設3(RM)\n[P.80 說明] 預設2(RL)；支援STF(0),STR(1),RL(2),RM(3),RH(4),AU(5),OH(6),MRS(7),RT(8),EXJ(9),複合功能(10~27),RUN(28),STF/STR(29),RES(30),STOP(31),REX(32),PO(33),RES_E(34),MPO(35),TRI(36),GP_BP(37),CS(38),STF/STR+STOP(39),P_MRS(40),RUN_EN(43),PID_OFF(44),SEC_FRE(45)",
       "io_terminals": [
         "M1"
       ],
@@ -1194,7 +1194,7 @@
       "category": "數位輸入輸出參數",
       "default_value": "4",
       "range": "0~41, 43~45",
-      "description": "預設4(RH)；功能碼同P.80，另支援41:P_FRE脈衝給定頻率(僅M2有效)",
+      "description": "預設4(RH)\n[P.80 說明] 預設2(RL)；支援STF(0),STR(1),RL(2),RM(3),RH(4),AU(5),OH(6),MRS(7),RT(8),EXJ(9),複合功能(10~27),RUN(28),STF/STR(29),RES(30),STOP(31),REX(32),PO(33),RES_E(34),MPO(35),TRI(36),GP_BP(37),CS(38),STF/STR+STOP(39),P_MRS(40),RUN_EN(43),PID_OFF(44),SEC_FRE(45)\n另支援41:P_FRE脈衝給定頻率(僅M2有效)",
       "io_terminals": [
         "M2"
       ],
@@ -1210,7 +1210,7 @@
       "category": "數位輸入輸出參數",
       "default_value": "0",
       "range": "0~40, 43~45",
-      "description": "預設0(STF正轉)；功能碼同P.80",
+      "description": "預設0(STF正轉)\n[P.80 說明] 預設2(RL)；支援STF(0),STR(1),RL(2),RM(3),RH(4),AU(5),OH(6),MRS(7),RT(8),EXJ(9),複合功能(10~27),RUN(28),STF/STR(29),RES(30),STOP(31),REX(32),PO(33),RES_E(34),MPO(35),TRI(36),GP_BP(37),CS(38),STF/STR+STOP(39),P_MRS(40),RUN_EN(43),PID_OFF(44),SEC_FRE(45)",
       "io_terminals": [
         "STF"
       ],
@@ -1226,7 +1226,7 @@
       "category": "數位輸入輸出參數",
       "default_value": "1",
       "range": "0~40, 43~45",
-      "description": "預設1(STR反轉)；功能碼同P.80",
+      "description": "預設1(STR反轉)\n[P.80 說明] 預設2(RL)；支援STF(0),STR(1),RL(2),RM(3),RH(4),AU(5),OH(6),MRS(7),RT(8),EXJ(9),複合功能(10~27),RUN(28),STF/STR(29),RES(30),STOP(31),REX(32),PO(33),RES_E(34),MPO(35),TRI(36),GP_BP(37),CS(38),STF/STR+STOP(39),P_MRS(40),RUN_EN(43),PID_OFF(44),SEC_FRE(45)",
       "io_terminals": [
         "STR"
       ],
@@ -1242,7 +1242,7 @@
       "category": "數位輸入輸出參數",
       "default_value": "5",
       "range": "0~12, 17, 18, 41",
-      "description": "預設5(ALARM異警檢出)；功能碼同P.40",
+      "description": "預設5(ALARM異警檢出)\n[P.40 說明] 0:RUN；1:SU頻率到達；2:FU頻率檢出；3:OL過負載警報；4:OMD零電流檢出；5:ALARM異警檢出；6~8:PO1~PO3；9:BP變頻輸出；10:GP工頻輸出；11:OMD1零電流檢出；12:OL2過轉矩警報；17:RY運轉準備完成；18:維護提醒；41:PID回饋斷線警報",
       "io_terminals": [
         "A",
         "B",
@@ -1260,7 +1260,7 @@
       "category": "數位輸入輸出參數",
       "default_value": "30",
       "range": "0~40, 43~45",
-      "description": "預設30(RES外部Reset)；功能碼同P.80",
+      "description": "預設30(RES外部Reset)\n[P.80 說明] 預設2(RL)；支援STF(0),STR(1),RL(2),RM(3),RH(4),AU(5),OH(6),MRS(7),RT(8),EXJ(9),複合功能(10~27),RUN(28),STF/STR(29),RES(30),STOP(31),REX(32),PO(33),RES_E(34),MPO(35),TRI(36),GP_BP(37),CS(38),STF/STR+STOP(39),P_MRS(40),RUN_EN(43),PID_OFF(44),SEC_FRE(45)",
       "io_terminals": [
         "RES"
       ],

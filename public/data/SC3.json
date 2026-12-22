@@ -2,356 +2,4118 @@
   "series": "SC3",
   "manual_version": "V1.15-01_20250923_C.ERR",
   "parameters": [
-    {"code": "00-00 (P.90)", "name": "機種型號", "category": "系統參數組00", "default_value": "唯讀", "range": "唯讀", "description": "讀取輸入電壓與適用馬達容量代碼", "io_terminals": [], "related_params": [], "cross_ref_tag": "model_type"},
-    {"code": "00-01 (P.188)", "name": "變頻器程式版本", "category": "系統參數組00", "default_value": "唯讀", "range": "唯讀", "description": "顯示變頻器控制板軟體程式版本", "io_terminals": [], "related_params": [], "cross_ref_tag": "firmware_version"},
-    {"code": "00-02 (P.996~P.999)", "name": "參數恢復", "category": "系統參數組00", "default_value": "0", "range": "0~6", "description": "0:無功能；1:異警記錄清除；2:變頻器重置；3:參數還原預設值；4~6:部分參數還原預設值1~3", "io_terminals": [], "related_params": [], "cross_ref_tag": "param_reset"},
-    {"code": "00-03 (P.77)", "name": "參數寫保護選擇", "category": "系統參數組00", "default_value": "0", "range": "0~3", "description": "0:停止可寫；1:無法寫入；2:運行中可寫；3:密碼保護時無法讀取", "io_terminals": [], "related_params": ["00-04", "00-05"], "cross_ref_tag": "param_write_protect"},
-    {"code": "00-04 (P.294)", "name": "解密參數", "category": "系統參數組00", "default_value": "0", "range": "0~65535", "description": "寫入已註冊密碼後解除參數保護", "io_terminals": [], "related_params": ["00-03", "00-05"], "cross_ref_tag": "password_unlock"},
-    {"code": "00-05 (P.295)", "name": "設定密碼參數", "category": "系統參數組00", "default_value": "0", "range": "2~65535", "description": "註冊密碼用於保護參數設定", "io_terminals": [], "related_params": ["00-03", "00-04"], "cross_ref_tag": "password_set"},
-    {"code": "00-06 (P.110)", "name": "操作面板監視選擇", "category": "系統參數組00", "default_value": "2", "range": "X0~X5, 4X", "description": "設定啟動時操作面板自動進入之監視模式", "io_terminals": [], "related_params": ["08-43"], "cross_ref_tag": "keypad_monitor_select"},
-    {"code": "00-07 (P.161)", "name": "多功能顯示", "category": "系統參數組00", "default_value": "0", "range": "0~21", "description": "設定監視電壓檔顯示內容(輸出電壓/PN電壓/溫升/PID/頻率/電流/I/O狀態等)", "io_terminals": ["3", "5"], "related_params": [], "cross_ref_tag": "multi_function_display"},
-    {"code": "00-08 (P.37)", "name": "運轉速度顯示", "category": "系統參數組00", "default_value": "0.0", "range": "0, 0.1~5000.0 / 1~50000", "description": "60Hz時對應機械速度(0為顯示輸出頻率)", "io_terminals": [], "related_params": ["00-09"], "cross_ref_tag": "speed_display_scale"},
-    {"code": "00-09 (P.259)", "name": "運轉速度單位選擇", "category": "系統參數組00", "default_value": "1", "range": "0~1", "description": "0:單位1；1:單位0.1", "io_terminals": [], "related_params": ["00-08"], "cross_ref_tag": "display_decimal_place"},
-    {"code": "00-10 (P.59)", "name": "操作面板頻率設定選擇", "category": "系統參數組00", "default_value": "0", "range": "XXX0~XXX1, X0XX~X2XX, 0XXX~1XXX", "description": "飛梭旋鈕生效源、自動儲存時間與生效方式", "io_terminals": [], "related_params": [], "cross_ref_tag": "keypad_knob_lock"},
-    {"code": "00-11 (P.72)", "name": "載波頻率", "category": "系統參數組00", "default_value": "5 kHz", "range": "1~15 kHz (15K/18.5KF及以上輕載:1~10 kHz)", "description": "設定PWM載波頻率", "io_terminals": [], "related_params": ["00-12"], "cross_ref_tag": "carrier_freq"},
-    {"code": "00-12 (P.31)", "name": "Soft-PWM 動作選擇", "category": "系統參數組00", "default_value": "0", "range": "0~2", "description": "0:無動作；1:低載波Soft-PWM；2:高溫自動降載波", "io_terminals": [], "related_params": ["00-11", "00-21"], "cross_ref_tag": "soft_pwm"},
-    {"code": "00-13 (P.71)", "name": "空轉/直流制動", "category": "系統參數組00", "default_value": "1", "range": "0~1", "description": "0:空轉制動；1:直流制動", "io_terminals": [], "related_params": ["01-07"], "cross_ref_tag": "stop_mode"},
-    {"code": "00-14 (P.75)", "name": "停止功能選擇", "category": "系統參數組00", "default_value": "1", "range": "0~1", "description": "0:僅PU/H2有效；1:所有模式皆可停車", "io_terminals": [], "related_params": ["00-16"], "cross_ref_tag": "stop_key_enable"},
-    {"code": "00-15 (P.78)", "name": "正反轉防止選擇", "category": "系統參數組00", "default_value": "0", "range": "0~2", "description": "0:正反轉皆可；1:不可反轉；2:不可正轉", "io_terminals": [], "related_params": [], "cross_ref_tag": "reverse_prevent"},
-    {"code": "00-16 (P.79)", "name": "操作模式選擇", "category": "系統參數組00", "default_value": "0", "range": "0~8", "description": "0:PU/JOG/外部；1:PU/JOG；2:外部；3:通訊；4~8:混合模式1~5", "io_terminals": [], "related_params": ["00-17", "00-19"], "cross_ref_tag": "operation_mode"},
-    {"code": "00-17 (P.97)", "name": "第二目標頻率選擇", "category": "系統參數組00", "default_value": "0", "range": "0~2", "description": "0:操作面板；1:RS485；2:類比量", "io_terminals": [], "related_params": ["00-16", "03-00"], "cross_ref_tag": "freq_source_2"},
-    {"code": "00-19 (P.35)", "name": "通訊模式指令權選擇", "category": "系統參數組00", "default_value": "0", "range": "0~1", "description": "0:通訊給定；1:外部給定", "io_terminals": [], "related_params": ["00-16"], "cross_ref_tag": "comm_cmd_priority"},
-    {"code": "00-21 (P.300)", "name": "馬達控制方式選擇", "category": "系統參數組00", "default_value": "0", "range": "0, 2, 6", "description": "0:IM V/F；2:IM簡易向量；6:PM無感測向量", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "motor_control_method"},
-    {"code": "00-23 (P.186)", "name": "機種選擇功能", "category": "系統參數組00", "default_value": "1", "range": "0~1", "description": "0:輕載額定(ND)；1:重載額定(HD)(僅C/D框架有效)", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "duty_mode"},
-    {"code": "00-24 (P.189)", "name": "50Hz/60Hz 切換選擇", "category": "系統參數組00", "default_value": "0 / 1", "range": "0~1", "description": "0:60Hz系統；1:50Hz系統", "io_terminals": [], "related_params": ["00-02", "01-03", "01-09", "02-21", "05-03", "05-04", "05-06", "06-03", "08-14"], "cross_ref_tag": "freq_base_50_60"},
-    {"code": "00-25 (P.990)", "name": "參數模式設定", "category": "系統參數組00", "default_value": "0", "range": "0~1", "description": "0:分組模式；1:P參數模式", "io_terminals": [], "related_params": [], "cross_ref_tag": "param_display_mode"},
-    {"code": "01-00 (P.1)", "name": "上限頻率", "category": "基本參數組01", "default_value": "120.00Hz", "range": "0.00~01-02(P.18)Hz", "description": "設定輸出頻率上限", "io_terminals": [], "related_params": ["01-01", "01-02"], "cross_ref_tag": "max_freq"},
-    {"code": "01-01 (P.2)", "name": "下限頻率", "category": "基本參數組01", "default_value": "0.00Hz", "range": "0~120.00Hz", "description": "設定輸出頻率下限", "io_terminals": [], "related_params": ["01-00"], "cross_ref_tag": "min_freq"},
-    {"code": "01-02 (P.18)", "name": "高速上限頻率", "category": "基本參數組01", "default_value": "120.00Hz", "range": "01-00(P.1)~599.00Hz", "description": "120Hz以上運行上限", "io_terminals": [], "related_params": ["01-00"], "cross_ref_tag": "high_speed_max_freq"},
-    {"code": "01-03 (P.3)", "name": "基底頻率", "category": "基本參數組01", "default_value": "50/60Hz", "range": "0~599.00Hz", "description": "設定V/F基底頻率", "io_terminals": [], "related_params": ["00-24", "01-04"], "cross_ref_tag": "base_freq"},
-    {"code": "01-04 (P.19)", "name": "基底電壓", "category": "基本參數組01", "default_value": "99999", "range": "0~1000.0V, 99999", "description": "設定V/F基底電壓(99999隨輸入電壓變動)", "io_terminals": [], "related_params": ["01-03"], "cross_ref_tag": "base_voltage"},
-    {"code": "01-05 (P.29)", "name": "加減速曲線選擇", "category": "基本參數組01", "default_value": "0", "range": "0~3", "description": "0:線性；1~3:S字加減速曲線1~3", "io_terminals": [], "related_params": ["01-06", "01-07", "01-36"], "cross_ref_tag": "accel_decel_curve"},
-    {"code": "01-06 (P.7)", "name": "加速時間", "category": "基本參數組01", "default_value": "5.00s/10.00s/20.00s", "range": "0~360.00s / 0~3600.0s", "description": "0Hz加速至01-09所需時間", "io_terminals": [], "related_params": ["01-08", "01-09"], "cross_ref_tag": "accel_time"},
-    {"code": "01-07 (P.8)", "name": "減速時間", "category": "基本參數組01", "default_value": "5.00s/10.00s/30.00s", "range": "0~360.00s / 0~3600.0s", "description": "01-09減速至0Hz所需時間", "io_terminals": [], "related_params": ["01-08", "01-09"], "cross_ref_tag": "decel_time"},
-    {"code": "01-08 (P.21)", "name": "加減速時間單位", "category": "基本參數組01", "default_value": "0", "range": "0~1", "description": "0:0.01s；1:0.1s", "io_terminals": [], "related_params": ["01-06", "01-07"], "cross_ref_tag": "accel_decel_unit"},
-    {"code": "01-09 (P.20)", "name": "加減速基準頻率", "category": "基本參數組01", "default_value": "50/60Hz", "range": "1.00~599.00Hz", "description": "加減速時間計算基準頻率", "io_terminals": [], "related_params": ["00-24", "01-06", "01-07"], "cross_ref_tag": "accel_decel_ref_freq"},
-    {"code": "01-10 (P.0)", "name": "轉矩補償", "category": "基本參數組01", "default_value": "2.0%~6.0%", "range": "0~30.0%", "description": "V/F啟動電壓補償", "io_terminals": [], "related_params": ["01-24"], "cross_ref_tag": "torque_boost"},
-    {"code": "01-11 (P.13)", "name": "啟動頻率", "category": "基本參數組01", "default_value": "0.50Hz", "range": "0~60.00Hz", "description": "啟動信號ON時起始頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "start_freq"},
-    {"code": "01-12 (P.14)", "name": "適用負載選擇", "category": "基本參數組01", "default_value": "0", "range": "0~13", "description": "0:定轉矩；1:變轉矩；2~3:升降；4:多點折線；5~13:特殊折線", "io_terminals": [], "related_params": ["01-26", "01-35"], "cross_ref_tag": "vf_load_select"},
-    {"code": "01-13 (P.15)", "name": "JOG 頻率", "category": "基本參數組01", "default_value": "5.00Hz", "range": "0~599.00Hz", "description": "點動運行頻率", "io_terminals": [], "related_params": ["01-14"], "cross_ref_tag": "jog_freq"},
-    {"code": "01-14 (P.16)", "name": "JOG 加減速時間", "category": "基本參數組01", "default_value": "0.50s", "range": "0~360.00s / 0~3600.0s", "description": "點動運行加減速時間", "io_terminals": [], "related_params": ["01-08", "01-13"], "cross_ref_tag": "jog_accel_decel_time"},
-    {"code": "01-15 (P.28)", "name": "輸出頻率濾波時間", "category": "基本參數組01", "default_value": "0", "range": "0~31", "description": "輸出頻率濾波常數", "io_terminals": [], "related_params": [], "cross_ref_tag": "output_freq_filter"},
-    {"code": "01-16 (P.91)", "name": "回避頻率 1A", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "第1組回避頻率下限", "io_terminals": [], "related_params": ["01-17"], "cross_ref_tag": "jump_freq_1a"},
-    {"code": "01-17 (P.92)", "name": "回避頻率 1B", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "第1組回避頻率上限", "io_terminals": [], "related_params": ["01-16"], "cross_ref_tag": "jump_freq_1b"},
-    {"code": "01-18 (P.93)", "name": "回避頻率 2A", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "第2組回避頻率下限", "io_terminals": [], "related_params": ["01-19"], "cross_ref_tag": "jump_freq_2a"},
-    {"code": "01-19 (P.94)", "name": "回避頻率 2B", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "第2組回避頻率上限", "io_terminals": [], "related_params": ["01-18"], "cross_ref_tag": "jump_freq_2b"},
-    {"code": "01-20 (P.95)", "name": "回避頻率 3A", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "第3組回避頻率下限", "io_terminals": [], "related_params": ["01-21"], "cross_ref_tag": "jump_freq_3a"},
-    {"code": "01-21 (P.96)", "name": "回避頻率 3B", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "第3組回避頻率上限", "io_terminals": [], "related_params": ["01-20"], "cross_ref_tag": "jump_freq_3b"},
-    {"code": "01-22 (P.44)", "name": "第二加速時間", "category": "基本參數組01", "default_value": "99999", "range": "0~360.00s / 0~3600.0s, 99999", "description": "RT信號ON時第二加速時間", "io_terminals": [], "related_params": ["01-08", "01-23"], "cross_ref_tag": "accel_time_2"},
-    {"code": "01-23 (P.45)", "name": "第二減速時間", "category": "基本參數組01", "default_value": "99999", "range": "0~360.00s / 0~3600.0s, 99999", "description": "RT信號ON時第二減速時間", "io_terminals": [], "related_params": ["01-08", "01-22"], "cross_ref_tag": "decel_time_2"},
-    {"code": "01-24 (P.46)", "name": "第二轉矩補償", "category": "基本參數組01", "default_value": "99999", "range": "0~30.0%, 99999", "description": "RT信號ON時第二轉矩補償", "io_terminals": [], "related_params": ["01-10"], "cross_ref_tag": "torque_boost_2"},
-    {"code": "01-25 (P.47)", "name": "第二基底頻率", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "RT信號ON時第二基底頻率", "io_terminals": [], "related_params": ["01-03", "01-22"], "cross_ref_tag": "base_freq_2"},
-    {"code": "01-26 (P.98)", "name": "中間頻率一", "category": "基本參數組01", "default_value": "3.00Hz", "range": "0~599.00Hz", "description": "多點V/F折線第1點頻率", "io_terminals": [], "related_params": ["01-12", "01-27"], "cross_ref_tag": "vf_mid_freq_1"},
-    {"code": "01-27 (P.99)", "name": "中間電壓一", "category": "基本參數組01", "default_value": "10.0%", "range": "0~100.0%", "description": "多點V/F折線第1點電壓", "io_terminals": [], "related_params": ["01-12", "01-26"], "cross_ref_tag": "vf_mid_volt_1"},
-    {"code": "01-28 (P.162)", "name": "中間頻率二", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多點V/F折線第2點頻率", "io_terminals": [], "related_params": ["01-12", "01-29"], "cross_ref_tag": "vf_mid_freq_2"},
-    {"code": "01-29 (P.163)", "name": "中間電壓二", "category": "基本參數組01", "default_value": "0.0%", "range": "0~100.0%", "description": "多點V/F折線第2點電壓", "io_terminals": [], "related_params": ["01-12", "01-28"], "cross_ref_tag": "vf_mid_volt_2"},
-    {"code": "01-30 (P.164)", "name": "中間頻率三", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多點V/F折線第3點頻率", "io_terminals": [], "related_params": ["01-12", "01-31"], "cross_ref_tag": "vf_mid_freq_3"},
-    {"code": "01-31 (P.165)", "name": "中間電壓三", "category": "基本參數組01", "default_value": "0.0%", "range": "0~100.0%", "description": "多點V/F折線第3點電壓", "io_terminals": [], "related_params": ["01-12", "01-30"], "cross_ref_tag": "vf_mid_volt_3"},
-    {"code": "01-32 (P.166)", "name": "中間頻率四", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多點V/F折線第4點頻率", "io_terminals": [], "related_params": ["01-12", "01-33"], "cross_ref_tag": "vf_mid_freq_4"},
-    {"code": "01-33 (P.167)", "name": "中間電壓四", "category": "基本參數組01", "default_value": "0.0%", "range": "0~100.0%", "description": "多點V/F折線第4點電壓", "io_terminals": [], "related_params": ["01-12", "01-32"], "cross_ref_tag": "vf_mid_volt_4"},
-    {"code": "01-34 (P.168)", "name": "中間頻率五", "category": "基本參數組01", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多點V/F折線第5點頻率", "io_terminals": [], "related_params": ["01-12", "01-35"], "cross_ref_tag": "vf_mid_freq_5"},
-    {"code": "01-35 (P.169)", "name": "中間電壓五", "category": "基本參數組01", "default_value": "0.0%", "range": "0~100.0%", "description": "多點V/F折線第5點電壓", "io_terminals": [], "related_params": ["01-12", "01-34"], "cross_ref_tag": "vf_mid_volt_5"},
-    {"code": "01-36 (P.255)", "name": "加速開始S字時間", "category": "基本參數組01", "default_value": "0.20s", "range": "0~25.00s / 0~250.0s", "description": "S字加減速曲線3加速開始時間", "io_terminals": [], "related_params": ["01-05", "01-08", "01-37"], "cross_ref_tag": "s_curve_accel_start"},
-    {"code": "01-37 (P.256)", "name": "加速結束S字時間", "category": "基本參數組01", "default_value": "99999", "range": "0~25.00s / 0~250.0s, 99999", "description": "S字加減速曲線3加速結束時間", "io_terminals": [], "related_params": ["01-05", "01-08", "01-36"], "cross_ref_tag": "s_curve_accel_end"},
-    {"code": "01-38 (P.257)", "name": "減速開始S字時間", "category": "基本參數組01", "default_value": "99999", "range": "0~25.00s / 0~250.0s, 99999", "description": "S字加減速曲線3減速開始時間", "io_terminals": [], "related_params": ["01-05", "01-08", "01-39"], "cross_ref_tag": "s_curve_decel_start"},
-    {"code": "01-39 (P.258)", "name": "減速結束S字時間", "category": "基本參數組01", "default_value": "99999", "range": "0~25.00s / 0~250.0s, 99999", "description": "S字加減速曲線3減速結束時間", "io_terminals": [], "related_params": ["01-05", "01-08", "01-38"], "cross_ref_tag": "s_curve_decel_end"},
-    {"code": "01-40 (P.219)", "name": "遙控頻率加減速時間選擇", "category": "基本參數組01", "default_value": "0", "range": "0~1", "description": "0:當前加減速時間；1:第二加減速時間", "io_terminals": [], "related_params": ["01-06", "01-07", "01-22", "01-23"], "cross_ref_tag": "remote_accel_decel_select"},
-    {"code": "02-06 (P.185)", "name": "比例聯動增益", "category": "模擬輸入輸出參數組02", "default_value": "0%", "range": "0~100%", "description": "外部模擬信號對設定頻率倍增益調整", "io_terminals": ["3", "5"], "related_params": ["02-07"], "cross_ref_tag": "ratio_link_gain"},
-    {"code": "02-07 (P.240)", "name": "輔助頻率選擇", "category": "模擬輸入輸出參數組02", "default_value": "0", "range": "0, 2, 4, 6", "description": "0:無；2:主頻+輔頻(3-5)；4:主頻-輔頻(3-5)；6:比例聯動", "io_terminals": ["3", "5"], "related_params": ["02-06"], "cross_ref_tag": "aux_freq_select"},
-    {"code": "02-10 (P.60)", "name": "3-5 濾波時間", "category": "模擬輸入輸出參數組02", "default_value": "31ms", "range": "0~2000ms", "description": "3-5端子輸入濾波時間", "io_terminals": ["3", "5"], "related_params": [], "cross_ref_tag": "ai_3_5_filter"},
-    {"code": "02-20 (P.17)", "name": "3-5 輸入信號選擇", "category": "模擬輸入輸出參數組02", "default_value": "1", "range": "0~2", "description": "0:4~20mA；1:0~10V；2:0~5V(配合AVI/ACI開關)", "io_terminals": ["3", "5"], "related_params": ["02-21"], "cross_ref_tag": "ai_3_5_signal_type"},
-    {"code": "02-21 (P.39)", "name": "3-5 最高操作頻率", "category": "模擬輸入輸出參數組02", "default_value": "50/60Hz", "range": "1.00~599.00Hz", "description": "3-5最大信號對應最高操作頻率", "io_terminals": ["3", "5"], "related_params": ["00-24", "02-20"], "cross_ref_tag": "ai_3_5_max_freq"},
-    {"code": "02-24 (P.184)", "name": "3-5 斷線選擇", "category": "模擬輸入輸出參數組02", "default_value": "0", "range": "0~3", "description": "0:無；1:減速報警；2:立即停車報AErr；3:維持頻率報警", "io_terminals": ["3", "5"], "related_params": ["02-20"], "cross_ref_tag": "ai_3_5_loss_action"},
-    {"code": "02-25 (P.198)", "name": "3-5 最小輸入電流/電壓", "category": "模擬輸入輸出參數組02", "default_value": "0.00V", "range": "0~20.00 mA/V", "description": "3-5最小輸入值", "io_terminals": ["3", "5"], "related_params": ["02-26", "02-27", "02-28"], "cross_ref_tag": "ai_3_5_min_val"},
-    {"code": "02-26 (P.199)", "name": "3-5 最大輸入電流/電壓", "category": "模擬輸入輸出參數組02", "default_value": "10.00V", "range": "0~20.00 mA/V", "description": "3-5最大輸入值", "io_terminals": ["3", "5"], "related_params": ["02-25", "02-27", "02-28"], "cross_ref_tag": "ai_3_5_max_val"},
-    {"code": "02-27 (P.196)", "name": "3-5 最小輸入電流/電壓對應百分比", "category": "模擬輸入輸出參數組02", "default_value": "0.0%", "range": "0%~100.0%", "description": "3-5最小輸入對應百分比", "io_terminals": ["3", "5"], "related_params": ["02-25", "02-61"], "cross_ref_tag": "ai_3_5_min_pct"},
-    {"code": "02-28 (P.197)", "name": "3-5 最大輸入電流/電壓對應百分比", "category": "模擬輸入輸出參數組02", "default_value": "100.0%", "range": "0%~100.0%", "description": "3-5最大輸入對應百分比", "io_terminals": ["3", "5"], "related_params": ["02-26", "02-61"], "cross_ref_tag": "ai_3_5_max_pct"},
-    {"code": "02-52 (P.56)", "name": "變頻器額定電流顯示基準", "category": "模擬輸入輸出參數組02", "default_value": "按機種", "range": "0~500.00A", "description": "輸出電流顯示基準", "io_terminals": [], "related_params": [], "cross_ref_tag": "ao_current_ref"},
-    {"code": "02-61 (P.141)", "name": "3-5 電流/電壓輸入對應百分比正負選擇", "category": "模擬輸入輸出參數組02", "default_value": "0", "range": "0~11", "description": "設定02-27與02-28對應百分比正負", "io_terminals": ["3", "5"], "related_params": ["02-27", "02-28"], "cross_ref_tag": "ai_3_5_sign_select"},
-    {"code": "03-00 (P.83)", "name": "STF 功能選擇", "category": "數位輸入輸出參數組03", "default_value": "0", "range": "0~93", "description": "STF端子多功能分配", "io_terminals": ["STF"], "related_params": ["03-14"], "cross_ref_tag": "di_stf_func"},
-    {"code": "03-01 (P.84)", "name": "STR 功能選擇", "category": "數位輸入輸出參數組03", "default_value": "1", "range": "同03-00(P.83)", "description": "STR端子多功能分配", "io_terminals": ["STR"], "related_params": ["03-00", "03-14"], "cross_ref_tag": "di_str_func"},
-    {"code": "03-03 (P.80)", "name": "M0 功能選擇", "category": "數位輸入輸出參數組03", "default_value": "2", "range": "同03-00(P.83)", "description": "M0端子多功能分配", "io_terminals": ["M0"], "related_params": ["03-00", "03-14"], "cross_ref_tag": "di_m0_func"},
-    {"code": "03-04 (P.81)", "name": "M1 功能選擇", "category": "數位輸入輸出參數組03", "default_value": "3", "range": "同03-00(P.83)", "description": "M1端子多功能分配", "io_terminals": ["M1"], "related_params": ["03-00", "03-14"], "cross_ref_tag": "di_m1_func"},
-    {"code": "03-11 (P.85)", "name": "A-C 功能選擇", "category": "數位輸入輸出參數組03", "default_value": "5", "range": "0~42", "description": "繼電器A-C多功能輸出分配", "io_terminals": ["A", "C"], "related_params": ["03-15", "03-16"], "cross_ref_tag": "do_rly1_func"},
-    {"code": "03-14 (P.87)", "name": "多功能數位輸入端子輸入正反邏輯", "category": "數位輸入輸出參數組03", "default_value": "0", "range": "0~15", "description": "STF/STR/M0/M1正反邏輯", "io_terminals": ["STF", "STR", "M0", "M1"], "related_params": [], "cross_ref_tag": "di_logic"},
-    {"code": "03-15 (P.88)", "name": "多功能數位輸出端子正反邏輯", "category": "數位輸入輸出參數組03", "default_value": "0", "range": "0, 2", "description": "A-C輸出正反邏輯", "io_terminals": ["A", "C"], "related_params": ["03-11"], "cross_ref_tag": "do_logic"},
-    {"code": "03-16 (P.120)", "name": "輸出信號延遲時間", "category": "數位輸入輸出參數組03", "default_value": "0.0s", "range": "0~3600.0s", "description": "輸出信號延遲確認時間", "io_terminals": ["A", "C"], "related_params": ["03-11"], "cross_ref_tag": "do_delay_time"},
-    {"code": "03-17 (P.157)", "name": "數位輸入端子濾波時間", "category": "數位輸入輸出參數組03", "default_value": "4", "range": "0~2000", "description": "輸入濾波時間(實際延遲=設定值×2ms)", "io_terminals": ["STF", "STR", "M0", "M1"], "related_params": [], "cross_ref_tag": "di_filter_time"},
-    {"code": "03-18 (P.158)", "name": "數位輸入端子上電使能", "category": "數位輸入輸出參數組03", "default_value": "0", "range": "0~1", "description": "0:上電前短接即啟動；1:需重新短接", "io_terminals": [], "related_params": [], "cross_ref_tag": "di_power_on_run"},
-    {"code": "03-20 (P.41)", "name": "輸出頻率檢出範圍", "category": "數位輸入輸出參數組03", "default_value": "10.0%", "range": "0~100.0%", "description": "SU到達檢出範圍", "io_terminals": [], "related_params": ["03-11"], "cross_ref_tag": "freq_reach_band"},
-    {"code": "03-21 (P.42)", "name": "正轉輸出頻率檢出", "category": "數位輸入輸出參數組03", "default_value": "6.00Hz", "range": "0~599.00Hz", "description": "正轉FU檢出頻率", "io_terminals": [], "related_params": ["03-11", "03-22"], "cross_ref_tag": "freq_detect_fwd"},
-    {"code": "03-22 (P.43)", "name": "反轉輸出頻率檢出", "category": "數位輸入輸出參數組03", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "反轉FU檢出頻率", "io_terminals": [], "related_params": ["03-21"], "cross_ref_tag": "freq_detect_rev"},
-    {"code": "03-23 (P.62)", "name": "零電流檢出準位", "category": "數位輸入輸出參數組03", "default_value": "5.0%", "range": "0~200.0%, 99999", "description": "OMD零電流檢出準位", "io_terminals": [], "related_params": ["03-11", "03-24"], "cross_ref_tag": "zero_current_detect_level"},
-    {"code": "03-24 (P.63)", "name": "零電流檢出時間", "category": "數位輸入輸出參數組03", "default_value": "0.50s", "range": "0.05~100.00s, 99999", "description": "OMD零電流檢出時間", "io_terminals": [], "related_params": ["03-23"], "cross_ref_tag": "zero_current_detect_time"},
-    {"code": "04-00 (P.4)", "name": "第 1 速（高速）", "category": "多段速參數組04", "default_value": "60.00Hz", "range": "0~599.00Hz", "description": "多段速第1速(RH)", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_1"},
-    {"code": "04-01 (P.5)", "name": "第 2 速（中速）", "category": "多段速參數組04", "default_value": "30.00Hz", "range": "0~599.00Hz", "description": "多段速第2速(RM)", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_2"},
-    {"code": "04-02 (P.6)", "name": "第 3 速（低速）", "category": "多段速參數組04", "default_value": "10.00Hz", "range": "0~599.00Hz", "description": "多段速第3速(RL)", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_3"},
-    {"code": "04-03 (P.24)", "name": "第 4 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第4速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_4"},
-    {"code": "04-04 (P.25)", "name": "第 5 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第5速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_5"},
-    {"code": "04-05 (P.26)", "name": "第 6 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第6速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_6"},
-    {"code": "04-06 (P.27)", "name": "第 7 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第7速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_7"},
-    {"code": "04-07 (P.142)", "name": "第 8 速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz, 99999", "description": "多段速第8速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_8"},
-    {"code": "04-08 (P.143)", "name": "第 9 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第9速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_9"},
-    {"code": "04-09 (P.144)", "name": "第 10 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第10速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_10"},
-    {"code": "04-10 (P.145)", "name": "第 11 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第11速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_11"},
-    {"code": "04-11 (P.146)", "name": "第 12 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第12速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_12"},
-    {"code": "04-12 (P.147)", "name": "第 13 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第13速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_13"},
-    {"code": "04-13 (P.148)", "name": "第 14 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第14速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_14"},
-    {"code": "04-14 (P.149)", "name": "第 15 速", "category": "多段速參數組04", "default_value": "99999", "range": "0~599.00Hz, 99999", "description": "多段速第15速", "io_terminals": [], "related_params": [], "cross_ref_tag": "multi_speed_15"},
-    {"code": "04-15 (P.100)", "name": "分秒選擇", "category": "多段速參數組04", "default_value": "1", "range": "0~1", "description": "0:分；1:秒", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_time_unit"},
-    {"code": "04-16 (P.121)", "name": "每段速的運轉方向", "category": "多段速參數組04", "default_value": "0", "range": "0~255", "description": "8bit二進位設定第1~8段速方向", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_dir"},
-    {"code": "04-17 (P.122)", "name": "迴圈選擇", "category": "多段速參數組04", "default_value": "0", "range": "0~8", "description": "0:不迴圈；1~8:起始段速", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_loop"},
-    {"code": "04-18 (P.123)", "name": "加減速時間選擇", "category": "多段速參數組04", "default_value": "0", "range": "0~1", "description": "0:01-06/01-07；1:04-35~04-42", "io_terminals": [], "related_params": ["01-06", "01-07"], "cross_ref_tag": "prog_run_accel_select"},
-    {"code": "04-19 (P.131)", "name": "程式運行模式第1段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第1段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_1"},
-    {"code": "04-20 (P.132)", "name": "程式運行模式第2段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第2段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_2"},
-    {"code": "04-21 (P.133)", "name": "程式運行模式第3段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第3段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_3"},
-    {"code": "04-22 (P.134)", "name": "程式運行模式第4段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第4段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_4"},
-    {"code": "04-23 (P.135)", "name": "程式運行模式第5段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第5段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_5"},
-    {"code": "04-24 (P.136)", "name": "程式運行模式第6段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第6段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_6"},
-    {"code": "04-25 (P.137)", "name": "程式運行模式第7段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第7段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_7"},
-    {"code": "04-26 (P.138)", "name": "程式運行模式第8段速", "category": "多段速參數組04", "default_value": "0.00Hz", "range": "0~599.00Hz", "description": "程式運行第8段速頻率", "io_terminals": [], "related_params": [], "cross_ref_tag": "prog_run_freq_8"},
-    {"code": "04-27 (P.101)", "name": "程式運行模式第1段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第1段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_1"},
-    {"code": "04-28 (P.102)", "name": "程式運行模式第2段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第2段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_2"},
-    {"code": "04-29 (P.103)", "name": "程式運行模式第3段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第3段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_3"},
-    {"code": "04-30 (P.104)", "name": "程式運行模式第4段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第4段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_4"},
-    {"code": "04-31 (P.105)", "name": "程式運行模式第5段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第5段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_5"},
-    {"code": "04-32 (P.106)", "name": "程式運行模式第6段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第6段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_6"},
-    {"code": "04-33 (P.107)", "name": "程式運行模式第7段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第7段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_7"},
-    {"code": "04-34 (P.108)", "name": "程式運行模式第8段速運行時間", "category": "多段速參數組04", "default_value": "0.0s", "range": "0~6000.0s", "description": "程式運行第8段速運行時間", "io_terminals": [], "related_params": ["04-15"], "cross_ref_tag": "prog_run_time_8"},
-    {"code": "04-35 (P.111)", "name": "程式運行模式第1段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第1段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_1"},
-    {"code": "04-36 (P.112)", "name": "程式運行模式第2段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第2段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_2"},
-    {"code": "04-37 (P.113)", "name": "程式運行模式第3段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第3段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_3"},
-    {"code": "04-38 (P.114)", "name": "程式運行模式第4段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第4段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_4"},
-    {"code": "04-39 (P.115)", "name": "程式運行模式第5段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第5段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_5"},
-    {"code": "04-40 (P.116)", "name": "程式運行模式第6段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第6段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_6"},
-    {"code": "04-41 (P.117)", "name": "程式運行模式第7段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第7段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_7"},
-    {"code": "04-42 (P.118)", "name": "程式運行模式第8段速加減速時間", "category": "多段速參數組04", "default_value": "0.00s", "range": "0~600.00s / 0~6000.0s", "description": "程式運行第8段速加減速時間", "io_terminals": [], "related_params": ["01-08", "04-18"], "cross_ref_tag": "prog_run_accel_8"},
-    {"code": "05-00 (P.301)", "name": "馬達參數自動量測", "category": "馬達參數組05", "default_value": "0", "range": "0~3, 8", "description": "0:無；1:IM動態；2:IM靜態；3:IM線上；8:PM量測", "io_terminals": [], "related_params": ["00-21", "05-01", "05-06"], "cross_ref_tag": "motor_autotune"},
-    {"code": "05-01 (P.302)", "name": "馬達額定功率", "category": "馬達參數組05", "default_value": "0.00kW", "range": "0~160.00kW", "description": "馬達銘牌額定功率", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "motor_rated_power"},
-    {"code": "05-02 (P.303)", "name": "馬達極數", "category": "馬達參數組05", "default_value": "4", "range": "0~256", "description": "馬達極數", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "motor_poles"},
-    {"code": "05-03 (P.304)", "name": "馬達額定電壓", "category": "馬達參數組05", "default_value": "380V/440V; 220V", "range": "0~510V", "description": "馬達銘牌額定電壓", "io_terminals": [], "related_params": ["00-24", "05-00"], "cross_ref_tag": "motor_rated_voltage"},
-    {"code": "05-04 (P.305)", "name": "馬達額定頻率", "category": "馬達參數組05", "default_value": "50/60Hz", "range": "0~599.00Hz", "description": "馬達銘牌額定頻率", "io_terminals": [], "related_params": ["00-24", "05-00"], "cross_ref_tag": "motor_rated_freq"},
-    {"code": "05-05 (P.306)", "name": "馬達額定電流", "category": "馬達參數組05", "default_value": "按機種", "range": "0~500.00A", "description": "馬達銘牌額定電流", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "motor_rated_current"},
-    {"code": "05-06 (P.307)", "name": "馬達額定轉速", "category": "馬達參數組05", "default_value": "1410/1710r/min", "range": "0~65000r/min", "description": "馬達銘牌額定轉速", "io_terminals": [], "related_params": ["00-24", "05-00"], "cross_ref_tag": "motor_rated_rpm"},
-    {"code": "05-07 (P.308)", "name": "IM 馬達勵磁電流", "category": "馬達參數組05", "default_value": "按機種", "range": "0~500.00A", "description": "IM空載勵磁電流", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "motor_excitation_current"},
-    {"code": "05-08 (P.309)", "name": "IM 馬達定子電阻", "category": "馬達參數組05", "default_value": "按機種", "range": "0~99.98Ω", "description": "IM定子電阻", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "im_stator_res"},
-    {"code": "05-12 (P.313)", "name": "PM 馬達定子電阻", "category": "馬達參數組05", "default_value": "按機種", "range": "0~65000mΩ", "description": "PM定子電阻", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "pm_stator_res"},
-    {"code": "05-13 (P.314)", "name": "PM 馬達 d 軸電感", "category": "馬達參數組05", "default_value": "按機種", "range": "0~650.00mH", "description": "PM d軸電感", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "pm_d_inductance"},
-    {"code": "05-14 (P.315)", "name": "PM 馬達 q 軸電感", "category": "馬達參數組05", "default_value": "按機種", "range": "0~650.00mH", "description": "PM q軸電感", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "pm_q_inductance"},
-    {"code": "05-15 (P.316)", "name": "PM 馬達反電勢係數", "category": "馬達參數組05", "default_value": "按機種", "range": "0~6500.0V/krpm", "description": "PM反電勢係數", "io_terminals": [], "related_params": ["05-00"], "cross_ref_tag": "pm_back_emf"},
-    {"code": "06-00 (P.9)", "name": "電子熱動電驛容量", "category": "保護參數組06", "default_value": "0.00A", "range": "0~500.00A", "description": "馬達過熱保護電流設定(0為無效)", "io_terminals": [], "related_params": [], "cross_ref_tag": "electronic_thermal_relay"},
-    {"code": "06-01 (P.22)", "name": "失速防止動作準位", "category": "保護參數組06", "default_value": "150.0%", "range": "0~250.0%", "description": "電流失速防止準位", "io_terminals": [], "related_params": ["06-02", "06-03"], "cross_ref_tag": "stall_prevent_level"},
-    {"code": "06-02 (P.23)", "name": "準位降低補正係數", "category": "保護參數組06", "default_value": "99999", "range": "0~200.0%, 99999", "description": "失速防止準位補正", "io_terminals": [], "related_params": ["06-01", "06-03"], "cross_ref_tag": "stall_prevent_corr_factor"},
-    {"code": "06-03 (P.66)", "name": "失速防止遞減頻率", "category": "保護參數組06", "default_value": "50/60Hz", "range": "0~599.00Hz", "description": "失速防止準位遞減基準頻率", "io_terminals": [], "related_params": ["00-24", "06-01", "06-02"], "cross_ref_tag": "stall_prevent_reduce_freq"},
-    {"code": "06-05 (P.30)", "name": "回生制動功能選擇", "category": "保護參數組06", "default_value": "0", "range": "0~1", "description": "0:固定3%；1:依06-06", "io_terminals": [], "related_params": ["06-06"], "cross_ref_tag": "regen_brake_select"},
-    {"code": "06-06 (P.70)", "name": "特殊回生制動率", "category": "保護參數組06", "default_value": "0.0%", "range": "0~100.0%", "description": "回生制動使用率", "io_terminals": [], "related_params": ["06-05"], "cross_ref_tag": "regen_brake_duty"},
-    {"code": "06-08 (P.155)", "name": "過轉矩檢出準位", "category": "保護參數組06", "default_value": "0.0%", "range": "0~200.0%", "description": "過轉矩檢出準位", "io_terminals": [], "related_params": ["06-09", "06-10"], "cross_ref_tag": "over_torque_level"},
-    {"code": "06-09 (P.156)", "name": "過轉矩檢出時間", "category": "保護參數組06", "default_value": "1.0s", "range": "0~60.0s", "description": "過轉矩檢出確認時間", "io_terminals": [], "related_params": ["06-08", "06-10"], "cross_ref_tag": "over_torque_time"},
-    {"code": "06-10 (P.260)", "name": "過轉矩檢出動作選擇", "category": "保護參數組06", "default_value": "1", "range": "0~1", "description": "0:不報OL2續行；1:報OL2停車", "io_terminals": [], "related_params": ["06-08", "06-09"], "cross_ref_tag": "over_torque_action"},
-    {"code": "06-12 (P.245)", "name": "冷卻風扇工作方式", "category": "保護參數組06", "default_value": "1", "range": "0~3", "description": "0:RUN ON停30s OFF；1:送電ON；2~3:溫控", "io_terminals": [], "related_params": [], "cross_ref_tag": "cooling_fan_mode"},
-    {"code": "06-13 (P.281)", "name": "輸入欠相保護選擇", "category": "保護參數組06", "default_value": "0", "range": "0~1", "description": "0:無；1:輸入缺相報IPF", "io_terminals": [], "related_params": [], "cross_ref_tag": "input_phase_loss_protect"},
-    {"code": "06-17 (P.261)", "name": "維護提醒功能", "category": "保護參數組06", "default_value": "0", "range": "0~9998day", "description": "維護提醒天數", "io_terminals": [], "related_params": ["03-11"], "cross_ref_tag": "maintenance_reminder_days"},
-    {"code": "06-18 (P.280)", "name": "啟動時對地漏電流檢測", "category": "保護參數組06", "default_value": "0", "range": "XX0~XX1, 0X1~1X1", "description": "啟動GF檢測設定", "io_terminals": [], "related_params": ["06-19"], "cross_ref_tag": "ground_fault_start_check"},
-    {"code": "06-19 (P.282)", "name": "運行中 GF 檢測準位", "category": "保護參數組06", "default_value": "50%", "range": "0~100%", "description": "GF檢測準位", "io_terminals": [], "related_params": ["06-18"], "cross_ref_tag": "ground_fault_run_level"},
-    {"code": "06-20 (P.262)", "name": "輸出欠相保護選擇", "category": "保護參數組06", "default_value": "0", "range": "0~1", "description": "0:無；1:輸出缺相報LF", "io_terminals": [], "related_params": [], "cross_ref_tag": "output_phase_loss_protect"},
-    {"code": "06-27 (P.292)", "name": "變頻器運行時間（分鐘）", "category": "保護參數組06", "default_value": "0min", "range": "0~1439min", "description": "累計運行分鐘", "io_terminals": [], "related_params": ["06-28"], "cross_ref_tag": "run_time_min"},
-    {"code": "06-28 (P.293)", "name": "變頻器運行時間（天）", "category": "保護參數組06", "default_value": "0day", "range": "0~9999day", "description": "累計運行天數", "io_terminals": [], "related_params": ["06-27"], "cross_ref_tag": "run_time_days"},
-    {"code": "06-29 (P.296)", "name": "變頻器上電時間（分鐘）", "category": "保護參數組06", "default_value": "0min", "range": "0~1439min", "description": "累計上電分鐘", "io_terminals": [], "related_params": ["06-30"], "cross_ref_tag": "power_on_time_min"},
-    {"code": "06-30 (P.297)", "name": "變頻器上電時間（天）", "category": "保護參數組06", "default_value": "0day", "range": "0~9999day", "description": "累計上電天數", "io_terminals": [], "related_params": ["06-29"], "cross_ref_tag": "power_on_time_days"},
-    {"code": "06-40 (P.288)", "name": "異警代碼查詢", "category": "保護參數組06", "default_value": "0", "range": "0~12", "description": "查詢異警記錄編號E1~E12", "io_terminals": [], "related_params": ["06-41"], "cross_ref_tag": "alarm_query_index"},
-    {"code": "06-41 (P.289)", "name": "異警代碼顯示", "category": "保護參數組06", "default_value": "唯讀", "range": "唯讀", "description": "顯示異警異常碼", "io_terminals": [], "related_params": ["06-40"], "cross_ref_tag": "alarm_query_code"},
-    {"code": "06-42 (P.290)", "name": "異警資訊查詢", "category": "保護參數組06", "default_value": "0", "range": "0~12", "description": "查詢當前/前次異警狀態資訊", "io_terminals": [], "related_params": ["06-43"], "cross_ref_tag": "alarm_info_query_type"},
-    {"code": "06-43 (P.291)", "name": "異警資訊顯示", "category": "保護參數組06", "default_value": "唯讀", "range": "唯讀", "description": "顯示異警發生時狀態資訊", "io_terminals": [], "related_params": ["06-42"], "cross_ref_tag": "alarm_info_display"},
-    {"code": "06-84 (P.207)", "name": "火災模式", "category": "保護參數組06", "default_value": "0", "range": "XXX0~XXX2, 0XXX~2XXX", "description": "火災模式轉向與退出方式", "io_terminals": [], "related_params": ["06-85", "06-88"], "cross_ref_tag": "fire_mode_config"},
-    {"code": "06-85 (P.208)", "name": "火災模式設定頻率", "category": "保護參數組06", "default_value": "60.00Hz", "range": "0~599.00Hz", "description": "火災模式目標頻率", "io_terminals": [], "related_params": ["06-84"], "cross_ref_tag": "fire_mode_freq"},
-    {"code": "06-88 (P.209)", "name": "火災模式累計次數", "category": "保護參數組06", "default_value": "0", "range": "唯讀", "description": "進入火災模式累計次數", "io_terminals": [], "related_params": ["06-84"], "cross_ref_tag": "fire_mode_count"},
-    {"code": "07-00 (P.33)", "name": "通訊協議選擇", "category": "通訊參數組07", "default_value": "1", "range": "0~1", "description": "0:Modbus協議；1:士林協議", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "comm_protocol"},
-    {"code": "07-01 (P.36)", "name": "變頻器通訊站號", "category": "通訊參數組07", "default_value": "0", "range": "0~254", "description": "RS485站號(Modbus請設非0)", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "modbus_addr"},
-    {"code": "07-02 (P.32)", "name": "串行通訊串列傳輸速率", "category": "通訊參數組07", "default_value": "1", "range": "0~5", "description": "0:4800~5:115200bps", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "comm_baudrate"},
-    {"code": "07-03 (P.48)", "name": "數據長度", "category": "通訊參數組07", "default_value": "0", "range": "0~1", "description": "0:8bit；1:7bit(士林協議)", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "comm_data_len"},
-    {"code": "07-04 (P.49)", "name": "停止位長度", "category": "通訊參數組07", "default_value": "0", "range": "0~1", "description": "0:1bit；1:2bit(士林協議)", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "comm_stop_bits"},
-    {"code": "07-05 (P.50)", "name": "奇偶檢驗選擇", "category": "通訊參數組07", "default_value": "0", "range": "0~2", "description": "0:無；1:奇；2:偶(士林協議)", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "comm_parity"},
-    {"code": "07-06 (P.51)", "name": "CR/LF 選擇", "category": "通訊參數組07", "default_value": "1", "range": "1~2", "description": "1:僅CR；2:CR,LF(士林協議)", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "comm_crlf"},
-    {"code": "07-07 (P.154)", "name": "Modbus 通訊格式", "category": "通訊參數組07", "default_value": "4", "range": "0~6", "description": "0~2:ASCII；3~6:RTU", "io_terminals": ["RJ45", "DA+", "DB-"], "related_params": [], "cross_ref_tag": "modbus_format"},
-    {"code": "07-08 (P.52)", "name": "通訊異常容許次數", "category": "通訊參數組07", "default_value": "5", "range": "0~1000", "description": "超過且07-10=0時報OPT異警", "io_terminals": [], "related_params": ["07-10"], "cross_ref_tag": "comm_retry_count"},
-    {"code": "07-09 (P.53)", "name": "通訊間隔容許時間", "category": "通訊參數組07", "default_value": "99999", "range": "0~999.8s, 99999", "description": "通訊超時檢驗時間", "io_terminals": [], "related_params": ["07-10"], "cross_ref_tag": "comm_timeout"},
-    {"code": "07-10 (P.153)", "name": "通訊錯誤處理", "category": "通訊參數組07", "default_value": "0", "range": "0~1", "description": "0:報警並空轉停車；1:不報警續行", "io_terminals": [], "related_params": ["07-08", "07-09"], "cross_ref_tag": "comm_err_action"},
-    {"code": "07-11 (P.34)", "name": "通訊 EEPROM 寫入選擇", "category": "通訊參數組07", "default_value": "0", "range": "0~1", "description": "0:寫入RAM與EEPROM；1:僅寫入RAM", "io_terminals": [], "related_params": [], "cross_ref_tag": "comm_eeprom_write"},
-    {"code": "08-00 (P.170)", "name": "PID 功能選擇", "category": "PID 參數組08", "default_value": "0", "range": "0, 2, 3", "description": "0:無；2:目標08-03/回饋3-5；3:多段速目標/回饋3-5", "io_terminals": ["3", "5"], "related_params": ["08-03", "08-43"], "cross_ref_tag": "pid_mode_source"},
-    {"code": "08-01 (P.171)", "name": "PID 回饋控制方式", "category": "PID 參數組08", "default_value": "0", "range": "0~1", "description": "0:負作用；1:正作用", "io_terminals": [], "related_params": ["08-00"], "cross_ref_tag": "pid_action_dir"},
-    {"code": "08-03 (P.225)", "name": "PID 目標值面板給定量", "category": "PID 參數組08", "default_value": "20.0%", "range": "0~08-43(P.251)", "description": "面板設定PID目標值", "io_terminals": [], "related_params": ["08-00", "08-43"], "cross_ref_tag": "pid_target_panel"},
-    {"code": "08-04 (P.172)", "name": "比例增益", "category": "PID 參數組08", "default_value": "20", "range": "1~100", "description": "PID比例增益Kp", "io_terminals": [], "related_params": ["08-05", "08-06"], "cross_ref_tag": "pid_kp_1"},
-    {"code": "08-05 (P.173)", "name": "積分時間", "category": "PID 參數組08", "default_value": "1.0s", "range": "0~100.0s", "description": "PID積分時間Ki", "io_terminals": [], "related_params": ["08-04", "08-06"], "cross_ref_tag": "pid_ti_1"},
-    {"code": "08-06 (P.174)", "name": "微分時間", "category": "PID 參數組08", "default_value": "0ms", "range": "0~1000ms", "description": "PID微分時間Kd", "io_terminals": [], "related_params": ["08-04", "08-05"], "cross_ref_tag": "pid_td_1"},
-    {"code": "08-07 (P.175)", "name": "異常偏差", "category": "PID 參數組08", "default_value": "0.0%", "range": "0~200.0%", "description": "PID異常偏差檢出準位", "io_terminals": [], "related_params": ["08-08", "08-09"], "cross_ref_tag": "pid_err_dev_level"},
-    {"code": "08-08 (P.176)", "name": "異常持續時間", "category": "PID 參數組08", "default_value": "30.0s", "range": "0~600.0s", "description": "PID異常偏差持續時間", "io_terminals": [], "related_params": ["08-07", "08-09"], "cross_ref_tag": "pid_err_dev_time"},
-    {"code": "08-09 (P.177)", "name": "異常處理方式", "category": "PID 參數組08", "default_value": "0", "range": "0~2", "description": "0:自由停車；1:減速停車；2:警報續行", "io_terminals": [], "related_params": ["08-07", "08-08"], "cross_ref_tag": "pid_err_action"},
-    {"code": "08-10 (P.178)", "name": "睡眠偵測偏差量", "category": "PID 參數組08", "default_value": "0.0%", "range": "0~100.0%", "description": "0:無睡眠；非0:開啟睡眠偵測", "io_terminals": [], "related_params": ["08-11", "08-12", "08-13", "08-15"], "cross_ref_tag": "pid_sleep_dev"},
-    {"code": "08-11 (P.179)", "name": "睡眠偵測持續時間", "category": "PID 參數組08", "default_value": "1.0s", "range": "0~255.0s", "description": "睡眠偵測持續時間", "io_terminals": [], "related_params": ["08-10"], "cross_ref_tag": "pid_sleep_time"},
-    {"code": "08-12 (P.180)", "name": "甦醒準位", "category": "PID 參數組08", "default_value": "90.0%", "range": "0~200.0%", "description": "睡眠後重新啟動回饋甦醒準位", "io_terminals": [], "related_params": ["08-10"], "cross_ref_tag": "pid_wakeup_level"},
-    {"code": "08-13 (P.181)", "name": "停機準位", "category": "PID 參數組08", "default_value": "40.00Hz", "range": "0~120.00Hz", "description": "PID輸出低於此頻率減速停機", "io_terminals": [], "related_params": ["08-10"], "cross_ref_tag": "pid_sleep_stop_freq"},
-    {"code": "08-14 (P.182)", "name": "積分上限", "category": "PID 參數組08", "default_value": "50/60Hz", "range": "0~01-02(P.18)", "description": "積分累積上限頻率", "io_terminals": [], "related_params": ["00-24"], "cross_ref_tag": "pid_i_limit"},
-    {"code": "08-15 (P.183)", "name": "穩定時減速步長", "category": "PID 參數組08", "default_value": "0.50Hz", "range": "0~10.00Hz", "description": "睡眠降頻步長", "io_terminals": [], "related_params": ["08-10", "08-11"], "cross_ref_tag": "pid_sleep_decel_step"},
-    {"code": "08-18 (P.223)", "name": "模擬回饋信號偏置", "category": "PID 參數組08", "default_value": "0.0%", "range": "0~100.0%", "description": "回饋信號偏置校正", "io_terminals": [], "related_params": ["08-19"], "cross_ref_tag": "pid_fb_bias"},
-    {"code": "08-19 (P.224)", "name": "模擬回饋信號增益", "category": "PID 參數組08", "default_value": "100.0%", "range": "0~100.0%", "description": "回饋信號增益校正", "io_terminals": [], "related_params": ["08-18"], "cross_ref_tag": "pid_fb_gain"},
-    {"code": "08-43 (P.251)", "name": "PID 目標回饋量程", "category": "PID 參數組08", "default_value": "100.0", "range": "1.0~100.0", "description": "PID目標與回饋量程最大值", "io_terminals": [], "related_params": ["08-03"], "cross_ref_tag": "pid_max_value"},
-    {"code": "08-45 (P.253)", "name": "回饋斷線偵測時間", "category": "PID 參數組08", "default_value": "0.0s", "range": "0.0~600.0s", "description": "4-5電流回饋斷線偵測時間(0無效)", "io_terminals": ["3", "5"], "related_params": ["08-46"], "cross_ref_tag": "pid_fb_loss_time"},
-    {"code": "08-46 (P.254)", "name": "回饋斷線處理方式", "category": "PID 參數組08", "default_value": "0", "range": "0~2", "description": "0:報AEr自由停車；1:減速停車報AEr；2:警報續行", "io_terminals": [], "related_params": ["08-45"], "cross_ref_tag": "pid_fb_loss_action"},
-    {"code": "10-00 (P.10)", "name": "直流制動動作頻率", "category": "應用參數組10", "default_value": "3.00Hz", "range": "0~120.00Hz", "description": "減速停止直流制動起始頻率", "io_terminals": [], "related_params": ["10-01", "10-02"], "cross_ref_tag": "dc_brake_freq"},
-    {"code": "10-01 (P.11)", "name": "直流制動動作時間", "category": "應用參數組10", "default_value": "0.5s", "range": "0~60.0s", "description": "直流制動持續時間", "io_terminals": [], "related_params": ["10-00", "10-02"], "cross_ref_tag": "dc_brake_time"},
-    {"code": "10-02 (P.12)", "name": "直流制動動作電壓", "category": "應用參數組10", "default_value": "4.0% / 2.0%", "range": "0~30.0%", "description": "直流制動注入電壓百分比", "io_terminals": [], "related_params": ["10-00", "10-01"], "cross_ref_tag": "dc_brake_volt"},
-    {"code": "10-03 (P.151)", "name": "零速控制功能選擇", "category": "應用參數組10", "default_value": "0", "range": "0~1", "description": "0:無輸出；1:直流電壓制動(V/F)", "io_terminals": [], "related_params": ["01-11", "10-04"], "cross_ref_tag": "zero_speed_ctrl_mode"},
-    {"code": "10-04 (P.152)", "name": "零速控制時的電壓", "category": "應用參數組10", "default_value": "5.0% / 2.0%", "range": "0~30.0%", "description": "零速控制輸出電壓百分比", "io_terminals": [], "related_params": ["10-03"], "cross_ref_tag": "zero_speed_volt"},
-    {"code": "10-05 (P.242)", "name": "啟動直流制動功能", "category": "應用參數組10", "default_value": "0", "range": "0~1", "description": "0:無；1:啟動前直流制動", "io_terminals": [], "related_params": ["10-06", "10-07"], "cross_ref_tag": "start_dc_brake_enable"},
-    {"code": "10-06 (P.243)", "name": "啟動直流制動時間", "category": "應用參數組10", "default_value": "0.5s", "range": "0~60.0s", "description": "啟動前直流制動時間", "io_terminals": [], "related_params": ["10-05", "10-07"], "cross_ref_tag": "start_dc_brake_time"},
-    {"code": "10-07 (P.244)", "name": "啟動直流制動電壓", "category": "應用參數組10", "default_value": "4.0% / 2.0%", "range": "0~30.0%", "description": "啟動前直流制動電壓百分比", "io_terminals": [], "related_params": ["10-05", "10-06"], "cross_ref_tag": "start_dc_brake_volt"},
-    {"code": "10-08 (P.150)", "name": "啟動方式選擇", "category": "應用參數組10", "default_value": "0", "range": "X0/X2, 0X~3X", "description": "頻率搜索與再啟動觸發條件", "io_terminals": [], "related_params": ["10-09", "10-10"], "cross_ref_tag": "start_method"},
-    {"code": "10-09 (P.57)", "name": "再啟動空轉時間", "category": "應用參數組10", "default_value": "99999", "range": "0~30.0s, 99999", "description": "瞬停複電空轉等待時間", "io_terminals": [], "related_params": ["10-08", "10-10"], "cross_ref_tag": "restart_coast_time"},
-    {"code": "10-10 (P.58)", "name": "再啟動上升時間", "category": "應用參數組10", "default_value": "5.0s / 10.0s", "range": "0~60.0s", "description": "再啟動電壓上升時間", "io_terminals": [], "related_params": ["10-08", "10-09"], "cross_ref_tag": "restart_volt_ramp_time"},
-    {"code": "10-11 (P.61)", "name": "遙控功能", "category": "應用參數組10", "default_value": "0", "range": "0, X1~X4, 1X", "description": "RH/RM/RL遙控加減速與記憶功能", "io_terminals": [], "related_params": ["01-40"], "cross_ref_tag": "remote_up_down_func"},
-    {"code": "10-12 (P.65)", "name": "複歸功能選擇", "category": "應用參數組10", "default_value": "0", "range": "0~4", "description": "0:無；1:OV；2:OC；3:OV/OC；4:全部異警", "io_terminals": [], "related_params": ["10-13", "10-14", "10-15"], "cross_ref_tag": "auto_reset_select"},
-    {"code": "10-13 (P.67)", "name": "異常時復歸次數", "category": "應用參數組10", "default_value": "0", "range": "0~10", "description": "連續異警自動複歸上限", "io_terminals": [], "related_params": ["10-12", "10-14"], "cross_ref_tag": "auto_reset_count"},
-    {"code": "10-14 (P.68)", "name": "復歸執行等待時間", "category": "應用參數組10", "default_value": "6.0s", "range": "0~360.0s", "description": "異警後自動複歸等待時間", "io_terminals": [], "related_params": ["10-12", "10-13"], "cross_ref_tag": "auto_reset_wait_time"},
-    {"code": "10-15 (P.69)", "name": "異警複歸累計次數", "category": "應用參數組10", "default_value": "0", "range": "唯讀", "description": "自動複歸累計次數(寫0清除)", "io_terminals": [], "related_params": ["10-12"], "cross_ref_tag": "auto_reset_accum_count"},
-    {"code": "10-16 (P.119)", "name": "正反轉死區時間", "category": "應用參數組10", "default_value": "0.0s", "range": "0~3000.0s", "description": "正反轉切換於0Hz等待時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "fwd_rev_dead_time"},
-    {"code": "10-17 (P.159)", "name": "節能控制", "category": "應用參數組10", "default_value": "0", "range": "0~1", "description": "0:正常；1:節能運轉(V/F)", "io_terminals": [], "related_params": [], "cross_ref_tag": "energy_saving_mode"},
-    {"code": "10-18 (P.229)", "name": "Dwell 功能選擇", "category": "應用參數組10", "default_value": "0", "range": "0~2", "description": "0:無；1:齒隙補償；2:加減速中斷等待", "io_terminals": [], "related_params": ["10-19", "10-22"], "cross_ref_tag": "dwell_mode"},
-    {"code": "10-19 (P.230)", "name": "加速時的 Dwell 頻率", "category": "應用參數組10", "default_value": "1.00Hz", "range": "0~599.00Hz", "description": "加速中斷頻率", "io_terminals": [], "related_params": ["10-18", "10-20"], "cross_ref_tag": "dwell_accel_freq"},
-    {"code": "10-20 (P.231)", "name": "加速時的 Dwell 時間", "category": "應用參數組10", "default_value": "0.5s", "range": "0~360.0s", "description": "加速中斷時間", "io_terminals": [], "related_params": ["10-18", "10-19"], "cross_ref_tag": "dwell_accel_time"},
-    {"code": "10-21 (P.232)", "name": "減速時的 Dwell 頻率", "category": "應用參數組10", "default_value": "1.00Hz", "range": "0~599.00Hz", "description": "減速中斷頻率", "io_terminals": [], "related_params": ["10-18", "10-22"], "cross_ref_tag": "dwell_decel_freq"},
-    {"code": "10-22 (P.233)", "name": "減速時的 Dwell 時間", "category": "應用參數組10", "default_value": "0.5s", "range": "0~360.0s", "description": "減速中斷時間", "io_terminals": [], "related_params": ["10-18", "10-21"], "cross_ref_tag": "dwell_decel_time"},
-    {"code": "10-23 (P.234)", "name": "三角波功能選擇", "category": "應用參數組10", "default_value": "0", "range": "0~2", "description": "0:無；1:TRI有效；2:恆有效(擺頻)", "io_terminals": [], "related_params": ["10-24", "10-28"], "cross_ref_tag": "traverse_mode"},
-    {"code": "10-24 (P.235)", "name": "最大振幅量", "category": "應用參數組10", "default_value": "10.0%", "range": "0~25.0%", "description": "三角波最大振幅百分比", "io_terminals": [], "related_params": ["10-23"], "cross_ref_tag": "traverse_amp_max"},
-    {"code": "10-25 (P.236)", "name": "減速時振幅補償量", "category": "應用參數組10", "default_value": "10.0%", "range": "0~50.0%", "description": "加速切減速振幅補償", "io_terminals": [], "related_params": ["10-23"], "cross_ref_tag": "traverse_jump_decel"},
-    {"code": "10-26 (P.237)", "name": "加速時振幅補償量", "category": "應用參數組10", "default_value": "10.0%", "range": "0~50.0%", "description": "減速切加速振幅補償", "io_terminals": [], "related_params": ["10-23"], "cross_ref_tag": "traverse_jump_accel"},
-    {"code": "10-27 (P.238)", "name": "振幅加速時間", "category": "應用參數組10", "default_value": "10.00s", "range": "0~360.00s / 0~3600.0s", "description": "三角波振幅加速時間", "io_terminals": [], "related_params": ["01-08", "10-23"], "cross_ref_tag": "traverse_accel_time"},
-    {"code": "10-28 (P.239)", "name": "振幅減速時間", "category": "應用參數組10", "default_value": "10.00s", "range": "0~360.00s / 0~3600.0s", "description": "三角波振幅減速時間", "io_terminals": [], "related_params": ["01-08", "10-23"], "cross_ref_tag": "traverse_decel_time"},
-    {"code": "10-46 (P.268)", "name": "電壓失速準位", "category": "應用參數組10", "default_value": "380V / 760V", "range": "220V:155~410V; 440V:310~820V", "description": "直流母線電壓失速判別準位", "io_terminals": [], "related_params": [], "cross_ref_tag": "over_voltage_stall_level"},
-    {"code": "10-55 (P.226)", "name": "往復機械功能選擇", "category": "應用參數組10", "default_value": "0", "range": "0~1", "description": "0:無效；1:往復機功能有效", "io_terminals": [], "related_params": ["10-56", "10-57"], "cross_ref_tag": "reciprocating_mode"},
-    {"code": "10-56 (P.227)", "name": "正轉限制時間", "category": "應用參數組10", "default_value": "0.0s", "range": "0~3600.0s", "description": "往復機正轉最長允許時間", "io_terminals": [], "related_params": ["10-55"], "cross_ref_tag": "reciprocating_fwd_limit"},
-    {"code": "10-57 (P.228)", "name": "反轉限制時間", "category": "應用參數組10", "default_value": "0.0s", "range": "0~3600.0s", "description": "往復機反轉最長允許時間", "io_terminals": [], "related_params": ["10-55"], "cross_ref_tag": "reciprocating_rev_limit"},
-    {"code": "10-58 (P.360)", "name": "PM 馬達 Servo-on 功能選擇", "category": "應用參數組10", "default_value": "0", "range": "0~2", "description": "0:直流制動；1:短路制動；2:短路+直流制動", "io_terminals": [], "related_params": ["10-59", "10-60"], "cross_ref_tag": "pm_servo_on_mode"},
-    {"code": "10-59 (P.361)", "name": "PM 馬達啟動前短路制動時間", "category": "應用參數組10", "default_value": "0.0s", "range": "0~60.0s", "description": "啟動前短路制動時間", "io_terminals": [], "related_params": ["10-58"], "cross_ref_tag": "pm_start_short_brake_time"},
-    {"code": "10-60 (P.362)", "name": "PM 馬達啟動前直流制動電壓準位", "category": "應用參數組10", "default_value": "4.0%", "range": "0~30.0%", "description": "啟動前直流制動電壓百分比", "io_terminals": [], "related_params": ["10-58"], "cross_ref_tag": "pm_start_dc_brake_volt"},
-    {"code": "11-00 (P.320)", "name": "滑差補償增益 / PM速度比例增益1", "category": "進階參數組11", "default_value": "85%", "range": "0~200%", "description": "IM為滑差補償增益；PM為速度控制比例增益1", "io_terminals": [], "related_params": [], "cross_ref_tag": "slip_comp_gain"},
-    {"code": "11-01 (P.321)", "name": "轉矩補償濾波係數 / PM速度積分時間1", "category": "進階參數組11", "default_value": "20", "range": "0~2000", "description": "IM為轉矩補償濾波係數；PM為速度控制積分時間1", "io_terminals": [], "related_params": [], "cross_ref_tag": "torque_comp_filter"},
-    {"code": "11-02 (P.322)", "name": "第一組電流濾波時間的截止頻率點", "category": "進階參數組11", "default_value": "4.00Hz", "range": "0~30.00Hz", "description": "電流濾波切換頻率點", "io_terminals": [], "related_params": [], "cross_ref_tag": "curr_filter_freq_1"},
-    {"code": "11-03 (P.323)", "name": "第一組電流濾波時間", "category": "進階參數組11", "default_value": "按機種", "range": "0~400.00ms", "description": "第一組電流濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "curr_filter_time_1"},
-    {"code": "11-04 (P.324)", "name": "低頻第二組電流濾波時間", "category": "進階參數組11", "default_value": "按機種", "range": "0~400.00ms", "description": "低頻第二組電流濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "curr_filter_time_2_low"},
-    {"code": "11-05 (P.325)", "name": "高頻第二組電流濾波時間", "category": "進階參數組11", "default_value": "按機種", "range": "0~400.00ms", "description": "高頻第二組電流濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "curr_filter_time_2_high"},
-    {"code": "11-06 (P.326)", "name": "PM 馬達 d 軸電流給定頻率範圍", "category": "進階參數組11", "default_value": "20%", "range": "0~1000%", "description": "以05-04為100%", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_id_freq_range"},
-    {"code": "11-07 (P.327)", "name": "PM 馬達種類", "category": "進階參數組11", "default_value": "0", "range": "0~1", "description": "0:SPM；1:IPM", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_motor_type"},
-    {"code": "11-08 (P.328)", "name": "PM 馬達啟動方式", "category": "進階參數組11", "default_value": "2", "range": "0~2", "description": "0:拉入；1:高頻；2:直接啟動", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_start_method"},
-    {"code": "11-09 (P.329)", "name": "PM 馬達 d 軸電流給定值", "category": "進階參數組11", "default_value": "10%", "range": "0~200%", "description": "以05-05為100%", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_id_ref"},
-    {"code": "11-10 (P.333)", "name": "PM 馬達 d 軸電流濾波時間", "category": "進階參數組11", "default_value": "0.200s", "range": "0~65.535s", "description": "d軸電流指令濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_id_filter"},
-    {"code": "11-11 (P.366)", "name": "PM 馬達估算轉速觀測器 Kp", "category": "進階參數組11", "default_value": "30", "range": "0~65000", "description": "轉速估算觀測器比例增益", "io_terminals": [], "related_params": ["11-12"], "cross_ref_tag": "pm_observer_kp"},
-    {"code": "11-12 (P.367)", "name": "PM 馬達估算轉速觀測器 Ki", "category": "進階參數組11", "default_value": "10000", "range": "0~65000", "description": "轉速估算觀測器積分增益", "io_terminals": [], "related_params": ["11-11"], "cross_ref_tag": "pm_observer_ki"},
-    {"code": "11-13 (P.368)", "name": "PM 馬達估算轉速濾波時間", "category": "進階參數組11", "default_value": "2.0ms", "range": "0~100.0ms", "description": "估算轉速濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_est_speed_filter"},
-    {"code": "11-14 (P.364)", "name": "PM 馬達弱磁控制 Kp", "category": "進階參數組11", "default_value": "100", "range": "0~65000", "description": "弱磁控制比例增益", "io_terminals": [], "related_params": ["11-15"], "cross_ref_tag": "pm_fw_kp"},
-    {"code": "11-15 (P.365)", "name": "PM 馬達弱磁控制 Ki", "category": "進階參數組11", "default_value": "100", "range": "0~65000", "description": "弱磁控制積分增益", "io_terminals": [], "related_params": ["11-14"], "cross_ref_tag": "pm_fw_ki"},
-    {"code": "11-16 (P.369)", "name": "PM 馬達型號", "category": "進階參數組11", "default_value": "0", "range": "0~3110", "description": "通用(0)或士林伺服馬達編碼", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_motor_model"},
-    {"code": "11-17 (P.370)", "name": "PM 馬達短路制動方式", "category": "進階參數組11", "default_value": "0", "range": "0~1", "description": "0:方式1；1:方式2", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_short_brake_mode"},
-    {"code": "11-18 (P.334)", "name": "PM 馬達輸出電壓濾波時間", "category": "進階參數組11", "default_value": "0ms", "range": "0~10.0ms", "description": "輸出電壓濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_vout_filter"},
-    {"code": "11-19 (P.335)", "name": "PM 馬達輸出轉矩濾波時間", "category": "進階參數組11", "default_value": "0ms", "range": "0~100.0ms", "description": "輸出轉矩濾波時間", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_tout_filter"},
-    {"code": "11-20 (P.336)", "name": "PM 馬達拉入電流準位", "category": "進階參數組11", "default_value": "166.6%", "range": "0~400.0%", "description": "11-08=0時有效", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_pullin_curr"},
-    {"code": "11-21 (P.338)", "name": "PM 馬達磁極位置檢測電壓", "category": "進階參數組11", "default_value": "80", "range": "0~65535", "description": "11-08=1時有效", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_pole_detect_volt"},
-    {"code": "11-22 (P.337)", "name": "PM 馬達 I/F 方式", "category": "進階參數組11", "default_value": "0", "range": "0~1", "description": "0:不使能；1:使能", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_if_mode"},
-    {"code": "11-24 (P.319)", "name": "PM 馬達轉矩限幅", "category": "進階參數組11", "default_value": "200.0%", "range": "0.0~400.0%", "description": "PM無感測向量轉矩限幅", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_torque_limit"},
-    {"code": "11-25 (P.330)", "name": "PM 馬達速度控制比例增益 2", "category": "進階參數組11", "default_value": "0", "range": "0~2000", "description": "PM速度環切換增益2", "io_terminals": [], "related_params": ["11-27"], "cross_ref_tag": "pm_speed_kp_2"},
-    {"code": "11-26 (P.331)", "name": "PM 馬達速度控制積分時間 2", "category": "進階參數組11", "default_value": "0", "range": "0~2000", "description": "PM速度環切換積分2", "io_terminals": [], "related_params": ["11-27"], "cross_ref_tag": "pm_speed_ti_2"},
-    {"code": "11-27 (P.332)", "name": "PM 馬達速度環切換係數", "category": "進階參數組11", "default_value": "0", "range": "0~65000", "description": "0:不切換；非0:切換速度環增益", "io_terminals": [], "related_params": ["11-25", "11-26"], "cross_ref_tag": "pm_speed_switch_factor"},
-    {"code": "11-28 (P.354)", "name": "PM 馬達電流控制係數", "category": "進階參數組11", "default_value": "40", "range": "0~1000", "description": "PM電流控制回應係數", "io_terminals": [], "related_params": [], "cross_ref_tag": "pm_curr_ctrl_factor"},
-    {"code": "13-00 (P.89)", "name": "滑差補償係數", "category": "特殊調整參數組13", "default_value": "0", "range": "0~10", "description": "10對應目標頻率3%補償(僅V/F)", "io_terminals": [], "related_params": [], "cross_ref_tag": "slip_comp_factor"},
-    {"code": "13-03 (P.286)", "name": "高頻振盪抑制因數", "category": "特殊調整參數組13", "default_value": "300 / 509", "range": "0~1515", "description": "抑制高頻運轉電流飄動與振盪", "io_terminals": [], "related_params": [], "cross_ref_tag": "high_freq_osc_suppress"},
-    {"code": "15-00 (P.900)", "name": "用戶登記參數 1", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_1"},
-    {"code": "15-01 (P.901)", "name": "用戶登記參數 2", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_2"},
-    {"code": "15-02 (P.902)", "name": "用戶登記參數 3", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_3"},
-    {"code": "15-03 (P.903)", "name": "用戶登記參數 4", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_4"},
-    {"code": "15-04 (P.904)", "name": "用戶登記參數 5", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_5"},
-    {"code": "15-05 (P.905)", "name": "用戶登記參數 6", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_6"},
-    {"code": "15-06 (P.906)", "name": "用戶登記參數 7", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_7"},
-    {"code": "15-07 (P.907)", "name": "用戶登記參數 8", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_8"},
-    {"code": "15-08 (P.908)", "name": "用戶登記參數 9", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_9"},
-    {"code": "15-09 (P.909)", "name": "用戶登記參數 10", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_10"},
-    {"code": "15-10 (P.910)", "name": "用戶登記參數 11", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_11"},
-    {"code": "15-11 (P.911)", "name": "用戶登記參數 12", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_12"},
-    {"code": "15-12 (P.912)", "name": "用戶登記參數 13", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_13"},
-    {"code": "15-13 (P.913)", "name": "用戶登記參數 14", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_14"},
-    {"code": "15-14 (P.914)", "name": "用戶登記參數 15", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_15"},
-    {"code": "15-15 (P.915)", "name": "用戶登記參數 16", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_16"},
-    {"code": "15-16 (P.916)", "name": "用戶登記參數 17", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_17"},
-    {"code": "15-17 (P.917)", "name": "用戶登記參數 18", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_18"},
-    {"code": "15-18 (P.918)", "name": "用戶登記參數 19", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_19"},
-    {"code": "15-19 (P.919)", "name": "用戶登記參數 20", "category": "用戶參數組15", "default_value": "99999", "range": "P參數模式:0~399; 參數組模式:00-00~13-99", "description": "登記執行00-02=5/6時不恢復出廠值之參數號", "io_terminals": [], "related_params": ["00-02"], "cross_ref_tag": "user_reg_param_20"}
+    {
+      "code": "00-00 (P.90)",
+      "name": "機種型號",
+      "category": "系統參數組00",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "讀取輸入電壓與適用馬達容量代碼",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "model_type"
+    },
+    {
+      "code": "00-01 (P.188)",
+      "name": "變頻器程式版本",
+      "category": "系統參數組00",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "顯示變頻器控制板軟體程式版本",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "firmware_version"
+    },
+    {
+      "code": "00-02 (P.996~P.999)",
+      "name": "參數恢復",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~6",
+      "description": "0:無功能；1:異警記錄清除；2:變頻器重置；3:參數還原預設值；4~6:部分參數還原預設值1~3",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "param_reset"
+    },
+    {
+      "code": "00-03 (P.77)",
+      "name": "參數寫保護選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~3",
+      "description": "0:停止可寫；1:無法寫入；2:運行中可寫；3:密碼保護時無法讀取",
+      "io_terminals": [],
+      "related_params": [
+        "00-04",
+        "00-05"
+      ],
+      "cross_ref_tag": "param_write_protect"
+    },
+    {
+      "code": "00-04 (P.294)",
+      "name": "解密參數",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~65535",
+      "description": "寫入已註冊密碼後解除參數保護",
+      "io_terminals": [],
+      "related_params": [
+        "00-03",
+        "00-05"
+      ],
+      "cross_ref_tag": "password_unlock"
+    },
+    {
+      "code": "00-05 (P.295)",
+      "name": "設定密碼參數",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "2~65535",
+      "description": "註冊密碼用於保護參數設定",
+      "io_terminals": [],
+      "related_params": [
+        "00-03",
+        "00-04"
+      ],
+      "cross_ref_tag": "password_set"
+    },
+    {
+      "code": "00-06 (P.110)",
+      "name": "操作面板監視選擇",
+      "category": "系統參數組00",
+      "default_value": "2",
+      "range": "X0~X5, 4X",
+      "description": "設定啟動時操作面板自動進入之監視模式",
+      "io_terminals": [],
+      "related_params": [
+        "08-43"
+      ],
+      "cross_ref_tag": "keypad_monitor_select"
+    },
+    {
+      "code": "00-07 (P.161)",
+      "name": "多功能顯示",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~21",
+      "description": "設定監視電壓檔顯示內容(輸出電壓/PN電壓/溫升/PID/頻率/電流/I/O狀態等)",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "multi_function_display"
+    },
+    {
+      "code": "00-08 (P.37)",
+      "name": "運轉速度顯示",
+      "category": "系統參數組00",
+      "default_value": "0.0",
+      "range": "0, 0.1~5000.0 / 1~50000",
+      "description": "60Hz時對應機械速度(0為顯示輸出頻率)",
+      "io_terminals": [],
+      "related_params": [
+        "00-09"
+      ],
+      "cross_ref_tag": "speed_display_scale"
+    },
+    {
+      "code": "00-09 (P.259)",
+      "name": "運轉速度單位選擇",
+      "category": "系統參數組00",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:單位1；1:單位0.1",
+      "io_terminals": [],
+      "related_params": [
+        "00-08"
+      ],
+      "cross_ref_tag": "display_decimal_place"
+    },
+    {
+      "code": "00-10 (P.59)",
+      "name": "操作面板頻率設定選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "XXX0~XXX1, X0XX~X2XX, 0XXX~1XXX",
+      "description": "飛梭旋鈕生效源、自動儲存時間與生效方式",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "keypad_knob_lock"
+    },
+    {
+      "code": "00-11 (P.72)",
+      "name": "載波頻率",
+      "category": "系統參數組00",
+      "default_value": "5 kHz",
+      "range": "1~15 kHz (15K/18.5KF及以上輕載:1~10 kHz)",
+      "description": "設定PWM載波頻率",
+      "io_terminals": [],
+      "related_params": [
+        "00-12"
+      ],
+      "cross_ref_tag": "carrier_freq"
+    },
+    {
+      "code": "00-12 (P.31)",
+      "name": "Soft-PWM 動作選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:無動作；1:低載波Soft-PWM；2:高溫自動降載波",
+      "io_terminals": [],
+      "related_params": [
+        "00-11",
+        "00-21"
+      ],
+      "cross_ref_tag": "soft_pwm"
+    },
+    {
+      "code": "00-13 (P.71)",
+      "name": "空轉/直流制動",
+      "category": "系統參數組00",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:空轉制動；1:直流制動",
+      "io_terminals": [],
+      "related_params": [
+        "01-07"
+      ],
+      "cross_ref_tag": "stop_mode"
+    },
+    {
+      "code": "00-14 (P.75)",
+      "name": "停止功能選擇",
+      "category": "系統參數組00",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:僅PU/H2有效；1:所有模式皆可停車",
+      "io_terminals": [],
+      "related_params": [
+        "00-16"
+      ],
+      "cross_ref_tag": "stop_key_enable"
+    },
+    {
+      "code": "00-15 (P.78)",
+      "name": "正反轉防止選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:正反轉皆可；1:不可反轉；2:不可正轉",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "reverse_prevent"
+    },
+    {
+      "code": "00-16 (P.79)",
+      "name": "操作模式選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~8",
+      "description": "0:PU/JOG/外部；1:PU/JOG；2:外部；3:通訊；4~8:混合模式1~5",
+      "io_terminals": [],
+      "related_params": [
+        "00-17",
+        "00-19"
+      ],
+      "cross_ref_tag": "operation_mode"
+    },
+    {
+      "code": "00-17 (P.97)",
+      "name": "第二目標頻率選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:操作面板；1:RS485；2:類比量",
+      "io_terminals": [],
+      "related_params": [
+        "00-16",
+        "03-00"
+      ],
+      "cross_ref_tag": "freq_source_2"
+    },
+    {
+      "code": "00-19 (P.35)",
+      "name": "通訊模式指令權選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:通訊給定；1:外部給定",
+      "io_terminals": [],
+      "related_params": [
+        "00-16"
+      ],
+      "cross_ref_tag": "comm_cmd_priority"
+    },
+    {
+      "code": "00-21 (P.300)",
+      "name": "馬達控制方式選擇",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0, 2, 6",
+      "description": "0:IM V/F；2:IM簡易向量；6:PM無感測向量",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_control_method"
+    },
+    {
+      "code": "00-23 (P.186)",
+      "name": "機種選擇功能",
+      "category": "系統參數組00",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:輕載額定(ND)；1:重載額定(HD)(僅C/D框架有效)",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "duty_mode"
+    },
+    {
+      "code": "00-24 (P.189)",
+      "name": "50Hz/60Hz 切換選擇",
+      "category": "系統參數組00",
+      "default_value": "0 / 1",
+      "range": "0~1",
+      "description": "0:60Hz系統；1:50Hz系統",
+      "io_terminals": [],
+      "related_params": [
+        "00-02",
+        "01-03",
+        "01-09",
+        "02-21",
+        "05-03",
+        "05-04",
+        "05-06",
+        "06-03",
+        "08-14"
+      ],
+      "cross_ref_tag": "freq_base_50_60"
+    },
+    {
+      "code": "00-25 (P.990)",
+      "name": "參數模式設定",
+      "category": "系統參數組00",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:分組模式；1:P參數模式",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "param_display_mode"
+    },
+    {
+      "code": "01-00 (P.1)",
+      "name": "上限頻率",
+      "category": "基本參數組01",
+      "default_value": "120.00Hz",
+      "range": "0.00~01-02(P.18)Hz",
+      "description": "設定輸出頻率上限",
+      "io_terminals": [],
+      "related_params": [
+        "01-01",
+        "01-02"
+      ],
+      "cross_ref_tag": "max_freq"
+    },
+    {
+      "code": "01-01 (P.2)",
+      "name": "下限頻率",
+      "category": "基本參數組01",
+      "default_value": "0.00Hz",
+      "range": "0~120.00Hz",
+      "description": "設定輸出頻率下限",
+      "io_terminals": [],
+      "related_params": [
+        "01-00"
+      ],
+      "cross_ref_tag": "min_freq"
+    },
+    {
+      "code": "01-02 (P.18)",
+      "name": "高速上限頻率",
+      "category": "基本參數組01",
+      "default_value": "120.00Hz",
+      "range": "01-00(P.1)~599.00Hz",
+      "description": "120Hz以上運行上限",
+      "io_terminals": [],
+      "related_params": [
+        "01-00"
+      ],
+      "cross_ref_tag": "high_speed_max_freq"
+    },
+    {
+      "code": "01-03 (P.3)",
+      "name": "基底頻率",
+      "category": "基本參數組01",
+      "default_value": "50/60Hz",
+      "range": "0~599.00Hz",
+      "description": "設定V/F基底頻率",
+      "io_terminals": [],
+      "related_params": [
+        "00-24",
+        "01-04"
+      ],
+      "cross_ref_tag": "base_freq"
+    },
+    {
+      "code": "01-04 (P.19)",
+      "name": "基底電壓",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~1000.0V, 99999",
+      "description": "設定V/F基底電壓(99999隨輸入電壓變動)",
+      "io_terminals": [],
+      "related_params": [
+        "01-03"
+      ],
+      "cross_ref_tag": "base_voltage"
+    },
+    {
+      "code": "01-05 (P.29)",
+      "name": "加減速曲線選擇",
+      "category": "基本參數組01",
+      "default_value": "0",
+      "range": "0~3",
+      "description": "0:線性；1~3:S字加減速曲線1~3",
+      "io_terminals": [],
+      "related_params": [
+        "01-06",
+        "01-07",
+        "01-36"
+      ],
+      "cross_ref_tag": "accel_decel_curve"
+    },
+    {
+      "code": "01-06 (P.7)",
+      "name": "加速時間",
+      "category": "基本參數組01",
+      "default_value": "5.00s/10.00s/20.00s",
+      "range": "0~360.00s / 0~3600.0s",
+      "description": "0Hz加速至01-09所需時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "01-09"
+      ],
+      "cross_ref_tag": "accel_time"
+    },
+    {
+      "code": "01-07 (P.8)",
+      "name": "減速時間",
+      "category": "基本參數組01",
+      "default_value": "5.00s/10.00s/30.00s",
+      "range": "0~360.00s / 0~3600.0s",
+      "description": "01-09減速至0Hz所需時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "01-09"
+      ],
+      "cross_ref_tag": "decel_time"
+    },
+    {
+      "code": "01-08 (P.21)",
+      "name": "加減速時間單位",
+      "category": "基本參數組01",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:0.01s；1:0.1s",
+      "io_terminals": [],
+      "related_params": [
+        "01-06",
+        "01-07"
+      ],
+      "cross_ref_tag": "accel_decel_unit"
+    },
+    {
+      "code": "01-09 (P.20)",
+      "name": "加減速基準頻率",
+      "category": "基本參數組01",
+      "default_value": "50/60Hz",
+      "range": "1.00~599.00Hz",
+      "description": "加減速時間計算基準頻率",
+      "io_terminals": [],
+      "related_params": [
+        "00-24",
+        "01-06",
+        "01-07"
+      ],
+      "cross_ref_tag": "accel_decel_ref_freq"
+    },
+    {
+      "code": "01-10 (P.0)",
+      "name": "轉矩補償",
+      "category": "基本參數組01",
+      "default_value": "2.0%~6.0%",
+      "range": "0~30.0%",
+      "description": "V/F啟動電壓補償",
+      "io_terminals": [],
+      "related_params": [
+        "01-24"
+      ],
+      "cross_ref_tag": "torque_boost"
+    },
+    {
+      "code": "01-11 (P.13)",
+      "name": "啟動頻率",
+      "category": "基本參數組01",
+      "default_value": "0.50Hz",
+      "range": "0~60.00Hz",
+      "description": "啟動信號ON時起始頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "start_freq"
+    },
+    {
+      "code": "01-12 (P.14)",
+      "name": "適用負載選擇",
+      "category": "基本參數組01",
+      "default_value": "0",
+      "range": "0~13",
+      "description": "0:定轉矩；1:變轉矩；2~3:升降；4:多點折線；5~13:特殊折線",
+      "io_terminals": [],
+      "related_params": [
+        "01-26",
+        "01-35"
+      ],
+      "cross_ref_tag": "vf_load_select"
+    },
+    {
+      "code": "01-13 (P.15)",
+      "name": "JOG 頻率",
+      "category": "基本參數組01",
+      "default_value": "5.00Hz",
+      "range": "0~599.00Hz",
+      "description": "點動運行頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-14"
+      ],
+      "cross_ref_tag": "jog_freq"
+    },
+    {
+      "code": "01-14 (P.16)",
+      "name": "JOG 加減速時間",
+      "category": "基本參數組01",
+      "default_value": "0.50s",
+      "range": "0~360.00s / 0~3600.0s",
+      "description": "點動運行加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "01-13"
+      ],
+      "cross_ref_tag": "jog_accel_decel_time"
+    },
+    {
+      "code": "01-15 (P.28)",
+      "name": "輸出頻率濾波時間",
+      "category": "基本參數組01",
+      "default_value": "0",
+      "range": "0~31",
+      "description": "輸出頻率濾波常數",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "output_freq_filter"
+    },
+    {
+      "code": "01-16 (P.91)",
+      "name": "回避頻率 1A",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "第1組回避頻率下限",
+      "io_terminals": [],
+      "related_params": [
+        "01-17"
+      ],
+      "cross_ref_tag": "jump_freq_1a"
+    },
+    {
+      "code": "01-17 (P.92)",
+      "name": "回避頻率 1B",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "第1組回避頻率上限",
+      "io_terminals": [],
+      "related_params": [
+        "01-16"
+      ],
+      "cross_ref_tag": "jump_freq_1b"
+    },
+    {
+      "code": "01-18 (P.93)",
+      "name": "回避頻率 2A",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "第2組回避頻率下限",
+      "io_terminals": [],
+      "related_params": [
+        "01-19"
+      ],
+      "cross_ref_tag": "jump_freq_2a"
+    },
+    {
+      "code": "01-19 (P.94)",
+      "name": "回避頻率 2B",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "第2組回避頻率上限",
+      "io_terminals": [],
+      "related_params": [
+        "01-18"
+      ],
+      "cross_ref_tag": "jump_freq_2b"
+    },
+    {
+      "code": "01-20 (P.95)",
+      "name": "回避頻率 3A",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "第3組回避頻率下限",
+      "io_terminals": [],
+      "related_params": [
+        "01-21"
+      ],
+      "cross_ref_tag": "jump_freq_3a"
+    },
+    {
+      "code": "01-21 (P.96)",
+      "name": "回避頻率 3B",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "第3組回避頻率上限",
+      "io_terminals": [],
+      "related_params": [
+        "01-20"
+      ],
+      "cross_ref_tag": "jump_freq_3b"
+    },
+    {
+      "code": "01-22 (P.44)",
+      "name": "第二加速時間",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~360.00s / 0~3600.0s, 99999",
+      "description": "RT信號ON時第二加速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "01-23"
+      ],
+      "cross_ref_tag": "accel_time_2"
+    },
+    {
+      "code": "01-23 (P.45)",
+      "name": "第二減速時間",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~360.00s / 0~3600.0s, 99999",
+      "description": "RT信號ON時第二減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "01-22"
+      ],
+      "cross_ref_tag": "decel_time_2"
+    },
+    {
+      "code": "01-24 (P.46)",
+      "name": "第二轉矩補償",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~30.0%, 99999",
+      "description": "RT信號ON時第二轉矩補償",
+      "io_terminals": [],
+      "related_params": [
+        "01-10"
+      ],
+      "cross_ref_tag": "torque_boost_2"
+    },
+    {
+      "code": "01-25 (P.47)",
+      "name": "第二基底頻率",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "RT信號ON時第二基底頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-03",
+        "01-22"
+      ],
+      "cross_ref_tag": "base_freq_2"
+    },
+    {
+      "code": "01-26 (P.98)",
+      "name": "中間頻率一",
+      "category": "基本參數組01",
+      "default_value": "3.00Hz",
+      "range": "0~599.00Hz",
+      "description": "多點V/F折線第1點頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-27"
+      ],
+      "cross_ref_tag": "vf_mid_freq_1"
+    },
+    {
+      "code": "01-27 (P.99)",
+      "name": "中間電壓一",
+      "category": "基本參數組01",
+      "default_value": "10.0%",
+      "range": "0~100.0%",
+      "description": "多點V/F折線第1點電壓",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-26"
+      ],
+      "cross_ref_tag": "vf_mid_volt_1"
+    },
+    {
+      "code": "01-28 (P.162)",
+      "name": "中間頻率二",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多點V/F折線第2點頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-29"
+      ],
+      "cross_ref_tag": "vf_mid_freq_2"
+    },
+    {
+      "code": "01-29 (P.163)",
+      "name": "中間電壓二",
+      "category": "基本參數組01",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "多點V/F折線第2點電壓",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-28"
+      ],
+      "cross_ref_tag": "vf_mid_volt_2"
+    },
+    {
+      "code": "01-30 (P.164)",
+      "name": "中間頻率三",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多點V/F折線第3點頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-31"
+      ],
+      "cross_ref_tag": "vf_mid_freq_3"
+    },
+    {
+      "code": "01-31 (P.165)",
+      "name": "中間電壓三",
+      "category": "基本參數組01",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "多點V/F折線第3點電壓",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-30"
+      ],
+      "cross_ref_tag": "vf_mid_volt_3"
+    },
+    {
+      "code": "01-32 (P.166)",
+      "name": "中間頻率四",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多點V/F折線第4點頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-33"
+      ],
+      "cross_ref_tag": "vf_mid_freq_4"
+    },
+    {
+      "code": "01-33 (P.167)",
+      "name": "中間電壓四",
+      "category": "基本參數組01",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "多點V/F折線第4點電壓",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-32"
+      ],
+      "cross_ref_tag": "vf_mid_volt_4"
+    },
+    {
+      "code": "01-34 (P.168)",
+      "name": "中間頻率五",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多點V/F折線第5點頻率",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-35"
+      ],
+      "cross_ref_tag": "vf_mid_freq_5"
+    },
+    {
+      "code": "01-35 (P.169)",
+      "name": "中間電壓五",
+      "category": "基本參數組01",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "多點V/F折線第5點電壓",
+      "io_terminals": [],
+      "related_params": [
+        "01-12",
+        "01-34"
+      ],
+      "cross_ref_tag": "vf_mid_volt_5"
+    },
+    {
+      "code": "01-36 (P.255)",
+      "name": "加速開始S字時間",
+      "category": "基本參數組01",
+      "default_value": "0.20s",
+      "range": "0~25.00s / 0~250.0s",
+      "description": "S字加減速曲線3加速開始時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-05",
+        "01-08",
+        "01-37"
+      ],
+      "cross_ref_tag": "s_curve_accel_start"
+    },
+    {
+      "code": "01-37 (P.256)",
+      "name": "加速結束S字時間",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~25.00s / 0~250.0s, 99999",
+      "description": "S字加減速曲線3加速結束時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-05",
+        "01-08",
+        "01-36"
+      ],
+      "cross_ref_tag": "s_curve_accel_end"
+    },
+    {
+      "code": "01-38 (P.257)",
+      "name": "減速開始S字時間",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~25.00s / 0~250.0s, 99999",
+      "description": "S字加減速曲線3減速開始時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-05",
+        "01-08",
+        "01-39"
+      ],
+      "cross_ref_tag": "s_curve_decel_start"
+    },
+    {
+      "code": "01-39 (P.258)",
+      "name": "減速結束S字時間",
+      "category": "基本參數組01",
+      "default_value": "99999",
+      "range": "0~25.00s / 0~250.0s, 99999",
+      "description": "S字加減速曲線3減速結束時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-05",
+        "01-08",
+        "01-38"
+      ],
+      "cross_ref_tag": "s_curve_decel_end"
+    },
+    {
+      "code": "01-40 (P.219)",
+      "name": "遙控頻率加減速時間選擇",
+      "category": "基本參數組01",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:當前加減速時間；1:第二加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-06",
+        "01-07",
+        "01-22",
+        "01-23"
+      ],
+      "cross_ref_tag": "remote_accel_decel_select"
+    },
+    {
+      "code": "02-06 (P.185)",
+      "name": "比例聯動增益",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "0%",
+      "range": "0~100%",
+      "description": "外部模擬信號對設定頻率倍增益調整",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-07"
+      ],
+      "cross_ref_tag": "ratio_link_gain"
+    },
+    {
+      "code": "02-07 (P.240)",
+      "name": "輔助頻率選擇",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "0",
+      "range": "0, 2, 4, 6",
+      "description": "0:無；2:主頻+輔頻(3-5)；4:主頻-輔頻(3-5)；6:比例聯動",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-06"
+      ],
+      "cross_ref_tag": "aux_freq_select"
+    },
+    {
+      "code": "02-10 (P.60)",
+      "name": "3-5 濾波時間",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "31ms",
+      "range": "0~2000ms",
+      "description": "3-5端子輸入濾波時間",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "ai_3_5_filter"
+    },
+    {
+      "code": "02-20 (P.17)",
+      "name": "3-5 輸入信號選擇",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "1",
+      "range": "0~2",
+      "description": "0:4~20mA；1:0~10V；2:0~5V(配合AVI/ACI開關)",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-21"
+      ],
+      "cross_ref_tag": "ai_3_5_signal_type"
+    },
+    {
+      "code": "02-21 (P.39)",
+      "name": "3-5 最高操作頻率",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "50/60Hz",
+      "range": "1.00~599.00Hz",
+      "description": "3-5最大信號對應最高操作頻率",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "00-24",
+        "02-20"
+      ],
+      "cross_ref_tag": "ai_3_5_max_freq"
+    },
+    {
+      "code": "02-24 (P.184)",
+      "name": "3-5 斷線選擇",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "0",
+      "range": "0~3",
+      "description": "0:無；1:減速報警；2:立即停車報AErr；3:維持頻率報警",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-20"
+      ],
+      "cross_ref_tag": "ai_3_5_loss_action"
+    },
+    {
+      "code": "02-25 (P.198)",
+      "name": "3-5 最小輸入電流/電壓",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "0.00V",
+      "range": "0~20.00 mA/V",
+      "description": "3-5最小輸入值",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-26",
+        "02-27",
+        "02-28"
+      ],
+      "cross_ref_tag": "ai_3_5_min_val"
+    },
+    {
+      "code": "02-26 (P.199)",
+      "name": "3-5 最大輸入電流/電壓",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "10.00V",
+      "range": "0~20.00 mA/V",
+      "description": "3-5最大輸入值",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-25",
+        "02-27",
+        "02-28"
+      ],
+      "cross_ref_tag": "ai_3_5_max_val"
+    },
+    {
+      "code": "02-27 (P.196)",
+      "name": "3-5 最小輸入電流/電壓對應百分比",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "0.0%",
+      "range": "0%~100.0%",
+      "description": "3-5最小輸入對應百分比",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-25",
+        "02-61"
+      ],
+      "cross_ref_tag": "ai_3_5_min_pct"
+    },
+    {
+      "code": "02-28 (P.197)",
+      "name": "3-5 最大輸入電流/電壓對應百分比",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "100.0%",
+      "range": "0%~100.0%",
+      "description": "3-5最大輸入對應百分比",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-26",
+        "02-61"
+      ],
+      "cross_ref_tag": "ai_3_5_max_pct"
+    },
+    {
+      "code": "02-52 (P.56)",
+      "name": "變頻器額定電流顯示基準",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "按機種",
+      "range": "0~500.00A",
+      "description": "輸出電流顯示基準",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "ao_current_ref"
+    },
+    {
+      "code": "02-61 (P.141)",
+      "name": "3-5 電流/電壓輸入對應百分比正負選擇",
+      "category": "模擬輸入輸出參數組02",
+      "default_value": "0",
+      "range": "0~11",
+      "description": "設定02-27與02-28對應百分比正負",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "02-27",
+        "02-28"
+      ],
+      "cross_ref_tag": "ai_3_5_sign_select"
+    },
+    {
+      "code": "03-00 (P.83)",
+      "name": "STF 功能選擇",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "0",
+      "range": "0~93",
+      "description": "STF端子多功能分配",
+      "io_terminals": [
+        "STF"
+      ],
+      "related_params": [
+        "03-14"
+      ],
+      "cross_ref_tag": "di_stf_func"
+    },
+    {
+      "code": "03-01 (P.84)",
+      "name": "STR 功能選擇",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "1",
+      "range": "同03-00(P.83)",
+      "description": "STR端子多功能分配",
+      "io_terminals": [
+        "STR"
+      ],
+      "related_params": [
+        "03-00",
+        "03-14"
+      ],
+      "cross_ref_tag": "di_str_func"
+    },
+    {
+      "code": "03-03 (P.80)",
+      "name": "M0 功能選擇",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "2",
+      "range": "同03-00(P.83)",
+      "description": "M0端子多功能分配",
+      "io_terminals": [
+        "M0"
+      ],
+      "related_params": [
+        "03-00",
+        "03-14"
+      ],
+      "cross_ref_tag": "di_m0_func"
+    },
+    {
+      "code": "03-04 (P.81)",
+      "name": "M1 功能選擇",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "3",
+      "range": "同03-00(P.83)",
+      "description": "M1端子多功能分配",
+      "io_terminals": [
+        "M1"
+      ],
+      "related_params": [
+        "03-00",
+        "03-14"
+      ],
+      "cross_ref_tag": "di_m1_func"
+    },
+    {
+      "code": "03-11 (P.85)",
+      "name": "A-C 功能選擇",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "5",
+      "range": "0~42",
+      "description": "繼電器A-C多功能輸出分配",
+      "io_terminals": [
+        "A",
+        "C"
+      ],
+      "related_params": [
+        "03-15",
+        "03-16"
+      ],
+      "cross_ref_tag": "do_rly1_func"
+    },
+    {
+      "code": "03-14 (P.87)",
+      "name": "多功能數位輸入端子輸入正反邏輯",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "0",
+      "range": "0~15",
+      "description": "STF/STR/M0/M1正反邏輯",
+      "io_terminals": [
+        "STF",
+        "STR",
+        "M0",
+        "M1"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "di_logic"
+    },
+    {
+      "code": "03-15 (P.88)",
+      "name": "多功能數位輸出端子正反邏輯",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "0",
+      "range": "0, 2",
+      "description": "A-C輸出正反邏輯",
+      "io_terminals": [
+        "A",
+        "C"
+      ],
+      "related_params": [
+        "03-11"
+      ],
+      "cross_ref_tag": "do_logic"
+    },
+    {
+      "code": "03-16 (P.120)",
+      "name": "輸出信號延遲時間",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "0.0s",
+      "range": "0~3600.0s",
+      "description": "輸出信號延遲確認時間",
+      "io_terminals": [
+        "A",
+        "C"
+      ],
+      "related_params": [
+        "03-11"
+      ],
+      "cross_ref_tag": "do_delay_time"
+    },
+    {
+      "code": "03-17 (P.157)",
+      "name": "數位輸入端子濾波時間",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "4",
+      "range": "0~2000",
+      "description": "輸入濾波時間(實際延遲=設定值×2ms)",
+      "io_terminals": [
+        "STF",
+        "STR",
+        "M0",
+        "M1"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "di_filter_time"
+    },
+    {
+      "code": "03-18 (P.158)",
+      "name": "數位輸入端子上電使能",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:上電前短接即啟動；1:需重新短接",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "di_power_on_run"
+    },
+    {
+      "code": "03-20 (P.41)",
+      "name": "輸出頻率檢出範圍",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "10.0%",
+      "range": "0~100.0%",
+      "description": "SU到達檢出範圍",
+      "io_terminals": [],
+      "related_params": [
+        "03-11"
+      ],
+      "cross_ref_tag": "freq_reach_band"
+    },
+    {
+      "code": "03-21 (P.42)",
+      "name": "正轉輸出頻率檢出",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "6.00Hz",
+      "range": "0~599.00Hz",
+      "description": "正轉FU檢出頻率",
+      "io_terminals": [],
+      "related_params": [
+        "03-11",
+        "03-22"
+      ],
+      "cross_ref_tag": "freq_detect_fwd"
+    },
+    {
+      "code": "03-22 (P.43)",
+      "name": "反轉輸出頻率檢出",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "反轉FU檢出頻率",
+      "io_terminals": [],
+      "related_params": [
+        "03-21"
+      ],
+      "cross_ref_tag": "freq_detect_rev"
+    },
+    {
+      "code": "03-23 (P.62)",
+      "name": "零電流檢出準位",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "5.0%",
+      "range": "0~200.0%, 99999",
+      "description": "OMD零電流檢出準位",
+      "io_terminals": [],
+      "related_params": [
+        "03-11",
+        "03-24"
+      ],
+      "cross_ref_tag": "zero_current_detect_level"
+    },
+    {
+      "code": "03-24 (P.63)",
+      "name": "零電流檢出時間",
+      "category": "數位輸入輸出參數組03",
+      "default_value": "0.50s",
+      "range": "0.05~100.00s, 99999",
+      "description": "OMD零電流檢出時間",
+      "io_terminals": [],
+      "related_params": [
+        "03-23"
+      ],
+      "cross_ref_tag": "zero_current_detect_time"
+    },
+    {
+      "code": "04-00 (P.4)",
+      "name": "第 1 速（高速）",
+      "category": "多段速參數組04",
+      "default_value": "60.00Hz",
+      "range": "0~599.00Hz",
+      "description": "多段速第1速(RH)",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_1"
+    },
+    {
+      "code": "04-01 (P.5)",
+      "name": "第 2 速（中速）",
+      "category": "多段速參數組04",
+      "default_value": "30.00Hz",
+      "range": "0~599.00Hz",
+      "description": "多段速第2速(RM)",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_2"
+    },
+    {
+      "code": "04-02 (P.6)",
+      "name": "第 3 速（低速）",
+      "category": "多段速參數組04",
+      "default_value": "10.00Hz",
+      "range": "0~599.00Hz",
+      "description": "多段速第3速(RL)",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_3"
+    },
+    {
+      "code": "04-03 (P.24)",
+      "name": "第 4 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第4速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_4"
+    },
+    {
+      "code": "04-04 (P.25)",
+      "name": "第 5 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第5速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_5"
+    },
+    {
+      "code": "04-05 (P.26)",
+      "name": "第 6 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第6速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_6"
+    },
+    {
+      "code": "04-06 (P.27)",
+      "name": "第 7 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第7速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_7"
+    },
+    {
+      "code": "04-07 (P.142)",
+      "name": "第 8 速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第8速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_8"
+    },
+    {
+      "code": "04-08 (P.143)",
+      "name": "第 9 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第9速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_9"
+    },
+    {
+      "code": "04-09 (P.144)",
+      "name": "第 10 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第10速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_10"
+    },
+    {
+      "code": "04-10 (P.145)",
+      "name": "第 11 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第11速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_11"
+    },
+    {
+      "code": "04-11 (P.146)",
+      "name": "第 12 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第12速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_12"
+    },
+    {
+      "code": "04-12 (P.147)",
+      "name": "第 13 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第13速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_13"
+    },
+    {
+      "code": "04-13 (P.148)",
+      "name": "第 14 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第14速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_14"
+    },
+    {
+      "code": "04-14 (P.149)",
+      "name": "第 15 速",
+      "category": "多段速參數組04",
+      "default_value": "99999",
+      "range": "0~599.00Hz, 99999",
+      "description": "多段速第15速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "multi_speed_15"
+    },
+    {
+      "code": "04-15 (P.100)",
+      "name": "分秒選擇",
+      "category": "多段速參數組04",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:分；1:秒",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_time_unit"
+    },
+    {
+      "code": "04-16 (P.121)",
+      "name": "每段速的運轉方向",
+      "category": "多段速參數組04",
+      "default_value": "0",
+      "range": "0~255",
+      "description": "8bit二進位設定第1~8段速方向",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_dir"
+    },
+    {
+      "code": "04-17 (P.122)",
+      "name": "迴圈選擇",
+      "category": "多段速參數組04",
+      "default_value": "0",
+      "range": "0~8",
+      "description": "0:不迴圈；1~8:起始段速",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_loop"
+    },
+    {
+      "code": "04-18 (P.123)",
+      "name": "加減速時間選擇",
+      "category": "多段速參數組04",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:01-06/01-07；1:04-35~04-42",
+      "io_terminals": [],
+      "related_params": [
+        "01-06",
+        "01-07"
+      ],
+      "cross_ref_tag": "prog_run_accel_select"
+    },
+    {
+      "code": "04-19 (P.131)",
+      "name": "程式運行模式第1段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第1段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_1"
+    },
+    {
+      "code": "04-20 (P.132)",
+      "name": "程式運行模式第2段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第2段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_2"
+    },
+    {
+      "code": "04-21 (P.133)",
+      "name": "程式運行模式第3段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第3段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_3"
+    },
+    {
+      "code": "04-22 (P.134)",
+      "name": "程式運行模式第4段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第4段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_4"
+    },
+    {
+      "code": "04-23 (P.135)",
+      "name": "程式運行模式第5段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第5段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_5"
+    },
+    {
+      "code": "04-24 (P.136)",
+      "name": "程式運行模式第6段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第6段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_6"
+    },
+    {
+      "code": "04-25 (P.137)",
+      "name": "程式運行模式第7段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第7段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_7"
+    },
+    {
+      "code": "04-26 (P.138)",
+      "name": "程式運行模式第8段速",
+      "category": "多段速參數組04",
+      "default_value": "0.00Hz",
+      "range": "0~599.00Hz",
+      "description": "程式運行第8段速頻率",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "prog_run_freq_8"
+    },
+    {
+      "code": "04-27 (P.101)",
+      "name": "程式運行模式第1段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第1段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_1"
+    },
+    {
+      "code": "04-28 (P.102)",
+      "name": "程式運行模式第2段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第2段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_2"
+    },
+    {
+      "code": "04-29 (P.103)",
+      "name": "程式運行模式第3段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第3段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_3"
+    },
+    {
+      "code": "04-30 (P.104)",
+      "name": "程式運行模式第4段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第4段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_4"
+    },
+    {
+      "code": "04-31 (P.105)",
+      "name": "程式運行模式第5段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第5段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_5"
+    },
+    {
+      "code": "04-32 (P.106)",
+      "name": "程式運行模式第6段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第6段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_6"
+    },
+    {
+      "code": "04-33 (P.107)",
+      "name": "程式運行模式第7段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第7段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_7"
+    },
+    {
+      "code": "04-34 (P.108)",
+      "name": "程式運行模式第8段速運行時間",
+      "category": "多段速參數組04",
+      "default_value": "0.0s",
+      "range": "0~6000.0s",
+      "description": "程式運行第8段速運行時間",
+      "io_terminals": [],
+      "related_params": [
+        "04-15"
+      ],
+      "cross_ref_tag": "prog_run_time_8"
+    },
+    {
+      "code": "04-35 (P.111)",
+      "name": "程式運行模式第1段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第1段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_1"
+    },
+    {
+      "code": "04-36 (P.112)",
+      "name": "程式運行模式第2段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第2段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_2"
+    },
+    {
+      "code": "04-37 (P.113)",
+      "name": "程式運行模式第3段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第3段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_3"
+    },
+    {
+      "code": "04-38 (P.114)",
+      "name": "程式運行模式第4段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第4段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_4"
+    },
+    {
+      "code": "04-39 (P.115)",
+      "name": "程式運行模式第5段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第5段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_5"
+    },
+    {
+      "code": "04-40 (P.116)",
+      "name": "程式運行模式第6段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第6段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_6"
+    },
+    {
+      "code": "04-41 (P.117)",
+      "name": "程式運行模式第7段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第7段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_7"
+    },
+    {
+      "code": "04-42 (P.118)",
+      "name": "程式運行模式第8段速加減速時間",
+      "category": "多段速參數組04",
+      "default_value": "0.00s",
+      "range": "0~600.00s / 0~6000.0s",
+      "description": "程式運行第8段速加減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "04-18"
+      ],
+      "cross_ref_tag": "prog_run_accel_8"
+    },
+    {
+      "code": "05-00 (P.301)",
+      "name": "馬達參數自動量測",
+      "category": "馬達參數組05",
+      "default_value": "0",
+      "range": "0~3, 8",
+      "description": "0:無；1:IM動態；2:IM靜態；3:IM線上；8:PM量測",
+      "io_terminals": [],
+      "related_params": [
+        "00-21",
+        "05-01",
+        "05-06"
+      ],
+      "cross_ref_tag": "motor_autotune"
+    },
+    {
+      "code": "05-01 (P.302)",
+      "name": "馬達額定功率",
+      "category": "馬達參數組05",
+      "default_value": "0.00kW",
+      "range": "0~160.00kW",
+      "description": "馬達銘牌額定功率",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_rated_power"
+    },
+    {
+      "code": "05-02 (P.303)",
+      "name": "馬達極數",
+      "category": "馬達參數組05",
+      "default_value": "4",
+      "range": "0~256",
+      "description": "馬達極數",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_poles"
+    },
+    {
+      "code": "05-03 (P.304)",
+      "name": "馬達額定電壓",
+      "category": "馬達參數組05",
+      "default_value": "380V/440V; 220V",
+      "range": "0~510V",
+      "description": "馬達銘牌額定電壓",
+      "io_terminals": [],
+      "related_params": [
+        "00-24",
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_rated_voltage"
+    },
+    {
+      "code": "05-04 (P.305)",
+      "name": "馬達額定頻率",
+      "category": "馬達參數組05",
+      "default_value": "50/60Hz",
+      "range": "0~599.00Hz",
+      "description": "馬達銘牌額定頻率",
+      "io_terminals": [],
+      "related_params": [
+        "00-24",
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_rated_freq"
+    },
+    {
+      "code": "05-05 (P.306)",
+      "name": "馬達額定電流",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~500.00A",
+      "description": "馬達銘牌額定電流",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_rated_current"
+    },
+    {
+      "code": "05-06 (P.307)",
+      "name": "馬達額定轉速",
+      "category": "馬達參數組05",
+      "default_value": "1410/1710r/min",
+      "range": "0~65000r/min",
+      "description": "馬達銘牌額定轉速",
+      "io_terminals": [],
+      "related_params": [
+        "00-24",
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_rated_rpm"
+    },
+    {
+      "code": "05-07 (P.308)",
+      "name": "IM 馬達勵磁電流",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~500.00A",
+      "description": "IM空載勵磁電流",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "motor_excitation_current"
+    },
+    {
+      "code": "05-08 (P.309)",
+      "name": "IM 馬達定子電阻",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~99.98Ω",
+      "description": "IM定子電阻",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "im_stator_res"
+    },
+    {
+      "code": "05-12 (P.313)",
+      "name": "PM 馬達定子電阻",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~65000mΩ",
+      "description": "PM定子電阻",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "pm_stator_res"
+    },
+    {
+      "code": "05-13 (P.314)",
+      "name": "PM 馬達 d 軸電感",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~650.00mH",
+      "description": "PM d軸電感",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "pm_d_inductance"
+    },
+    {
+      "code": "05-14 (P.315)",
+      "name": "PM 馬達 q 軸電感",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~650.00mH",
+      "description": "PM q軸電感",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "pm_q_inductance"
+    },
+    {
+      "code": "05-15 (P.316)",
+      "name": "PM 馬達反電勢係數",
+      "category": "馬達參數組05",
+      "default_value": "按機種",
+      "range": "0~6500.0V/krpm",
+      "description": "PM反電勢係數",
+      "io_terminals": [],
+      "related_params": [
+        "05-00"
+      ],
+      "cross_ref_tag": "pm_back_emf"
+    },
+    {
+      "code": "06-00 (P.9)",
+      "name": "電子熱動電驛容量",
+      "category": "保護參數組06",
+      "default_value": "0.00A",
+      "range": "0~500.00A",
+      "description": "馬達過熱保護電流設定(0為無效)",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "electronic_thermal_relay"
+    },
+    {
+      "code": "06-01 (P.22)",
+      "name": "失速防止動作準位",
+      "category": "保護參數組06",
+      "default_value": "150.0%",
+      "range": "0~250.0%",
+      "description": "電流失速防止準位",
+      "io_terminals": [],
+      "related_params": [
+        "06-02",
+        "06-03"
+      ],
+      "cross_ref_tag": "stall_prevent_level"
+    },
+    {
+      "code": "06-02 (P.23)",
+      "name": "準位降低補正係數",
+      "category": "保護參數組06",
+      "default_value": "99999",
+      "range": "0~200.0%, 99999",
+      "description": "失速防止準位補正",
+      "io_terminals": [],
+      "related_params": [
+        "06-01",
+        "06-03"
+      ],
+      "cross_ref_tag": "stall_prevent_corr_factor"
+    },
+    {
+      "code": "06-03 (P.66)",
+      "name": "失速防止遞減頻率",
+      "category": "保護參數組06",
+      "default_value": "50/60Hz",
+      "range": "0~599.00Hz",
+      "description": "失速防止準位遞減基準頻率",
+      "io_terminals": [],
+      "related_params": [
+        "00-24",
+        "06-01",
+        "06-02"
+      ],
+      "cross_ref_tag": "stall_prevent_reduce_freq"
+    },
+    {
+      "code": "06-05 (P.30)",
+      "name": "回生制動功能選擇",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:固定3%；1:依06-06",
+      "io_terminals": [],
+      "related_params": [
+        "06-06"
+      ],
+      "cross_ref_tag": "regen_brake_select"
+    },
+    {
+      "code": "06-06 (P.70)",
+      "name": "特殊回生制動率",
+      "category": "保護參數組06",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "回生制動使用率",
+      "io_terminals": [],
+      "related_params": [
+        "06-05"
+      ],
+      "cross_ref_tag": "regen_brake_duty"
+    },
+    {
+      "code": "06-08 (P.155)",
+      "name": "過轉矩檢出準位",
+      "category": "保護參數組06",
+      "default_value": "0.0%",
+      "range": "0~200.0%",
+      "description": "過轉矩檢出準位",
+      "io_terminals": [],
+      "related_params": [
+        "06-09",
+        "06-10"
+      ],
+      "cross_ref_tag": "over_torque_level"
+    },
+    {
+      "code": "06-09 (P.156)",
+      "name": "過轉矩檢出時間",
+      "category": "保護參數組06",
+      "default_value": "1.0s",
+      "range": "0~60.0s",
+      "description": "過轉矩檢出確認時間",
+      "io_terminals": [],
+      "related_params": [
+        "06-08",
+        "06-10"
+      ],
+      "cross_ref_tag": "over_torque_time"
+    },
+    {
+      "code": "06-10 (P.260)",
+      "name": "過轉矩檢出動作選擇",
+      "category": "保護參數組06",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:不報OL2續行；1:報OL2停車",
+      "io_terminals": [],
+      "related_params": [
+        "06-08",
+        "06-09"
+      ],
+      "cross_ref_tag": "over_torque_action"
+    },
+    {
+      "code": "06-12 (P.245)",
+      "name": "冷卻風扇工作方式",
+      "category": "保護參數組06",
+      "default_value": "1",
+      "range": "0~3",
+      "description": "0:RUN ON停30s OFF；1:送電ON；2~3:溫控",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "cooling_fan_mode"
+    },
+    {
+      "code": "06-13 (P.281)",
+      "name": "輸入欠相保護選擇",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:無；1:輸入缺相報IPF",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "input_phase_loss_protect"
+    },
+    {
+      "code": "06-17 (P.261)",
+      "name": "維護提醒功能",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "0~9998day",
+      "description": "維護提醒天數",
+      "io_terminals": [],
+      "related_params": [
+        "03-11"
+      ],
+      "cross_ref_tag": "maintenance_reminder_days"
+    },
+    {
+      "code": "06-18 (P.280)",
+      "name": "啟動時對地漏電流檢測",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "XX0~XX1, 0X1~1X1",
+      "description": "啟動GF檢測設定",
+      "io_terminals": [],
+      "related_params": [
+        "06-19"
+      ],
+      "cross_ref_tag": "ground_fault_start_check"
+    },
+    {
+      "code": "06-19 (P.282)",
+      "name": "運行中 GF 檢測準位",
+      "category": "保護參數組06",
+      "default_value": "50%",
+      "range": "0~100%",
+      "description": "GF檢測準位",
+      "io_terminals": [],
+      "related_params": [
+        "06-18"
+      ],
+      "cross_ref_tag": "ground_fault_run_level"
+    },
+    {
+      "code": "06-20 (P.262)",
+      "name": "輸出欠相保護選擇",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:無；1:輸出缺相報LF",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "output_phase_loss_protect"
+    },
+    {
+      "code": "06-27 (P.292)",
+      "name": "變頻器運行時間（分鐘）",
+      "category": "保護參數組06",
+      "default_value": "0min",
+      "range": "0~1439min",
+      "description": "累計運行分鐘",
+      "io_terminals": [],
+      "related_params": [
+        "06-28"
+      ],
+      "cross_ref_tag": "run_time_min"
+    },
+    {
+      "code": "06-28 (P.293)",
+      "name": "變頻器運行時間（天）",
+      "category": "保護參數組06",
+      "default_value": "0day",
+      "range": "0~9999day",
+      "description": "累計運行天數",
+      "io_terminals": [],
+      "related_params": [
+        "06-27"
+      ],
+      "cross_ref_tag": "run_time_days"
+    },
+    {
+      "code": "06-29 (P.296)",
+      "name": "變頻器上電時間（分鐘）",
+      "category": "保護參數組06",
+      "default_value": "0min",
+      "range": "0~1439min",
+      "description": "累計上電分鐘",
+      "io_terminals": [],
+      "related_params": [
+        "06-30"
+      ],
+      "cross_ref_tag": "power_on_time_min"
+    },
+    {
+      "code": "06-30 (P.297)",
+      "name": "變頻器上電時間（天）",
+      "category": "保護參數組06",
+      "default_value": "0day",
+      "range": "0~9999day",
+      "description": "累計上電天數",
+      "io_terminals": [],
+      "related_params": [
+        "06-29"
+      ],
+      "cross_ref_tag": "power_on_time_days"
+    },
+    {
+      "code": "06-40 (P.288)",
+      "name": "異警代碼查詢",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "0~12",
+      "description": "查詢異警記錄編號E1~E12",
+      "io_terminals": [],
+      "related_params": [
+        "06-41"
+      ],
+      "cross_ref_tag": "alarm_query_index"
+    },
+    {
+      "code": "06-41 (P.289)",
+      "name": "異警代碼顯示",
+      "category": "保護參數組06",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "顯示異警異常碼",
+      "io_terminals": [],
+      "related_params": [
+        "06-40"
+      ],
+      "cross_ref_tag": "alarm_query_code"
+    },
+    {
+      "code": "06-42 (P.290)",
+      "name": "異警資訊查詢",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "0~12",
+      "description": "查詢當前/前次異警狀態資訊",
+      "io_terminals": [],
+      "related_params": [
+        "06-43"
+      ],
+      "cross_ref_tag": "alarm_info_query_type"
+    },
+    {
+      "code": "06-43 (P.291)",
+      "name": "異警資訊顯示",
+      "category": "保護參數組06",
+      "default_value": "唯讀",
+      "range": "唯讀",
+      "description": "顯示異警發生時狀態資訊",
+      "io_terminals": [],
+      "related_params": [
+        "06-42"
+      ],
+      "cross_ref_tag": "alarm_info_display"
+    },
+    {
+      "code": "06-84 (P.207)",
+      "name": "火災模式",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "XXX0~XXX2, 0XXX~2XXX",
+      "description": "火災模式轉向與退出方式",
+      "io_terminals": [],
+      "related_params": [
+        "06-85",
+        "06-88"
+      ],
+      "cross_ref_tag": "fire_mode_config"
+    },
+    {
+      "code": "06-85 (P.208)",
+      "name": "火災模式設定頻率",
+      "category": "保護參數組06",
+      "default_value": "60.00Hz",
+      "range": "0~599.00Hz",
+      "description": "火災模式目標頻率",
+      "io_terminals": [],
+      "related_params": [
+        "06-84"
+      ],
+      "cross_ref_tag": "fire_mode_freq"
+    },
+    {
+      "code": "06-88 (P.209)",
+      "name": "火災模式累計次數",
+      "category": "保護參數組06",
+      "default_value": "0",
+      "range": "唯讀",
+      "description": "進入火災模式累計次數",
+      "io_terminals": [],
+      "related_params": [
+        "06-84"
+      ],
+      "cross_ref_tag": "fire_mode_count"
+    },
+    {
+      "code": "07-00 (P.33)",
+      "name": "通訊協議選擇",
+      "category": "通訊參數組07",
+      "default_value": "1",
+      "range": "0~1",
+      "description": "0:Modbus協議；1:士林協議",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "comm_protocol"
+    },
+    {
+      "code": "07-01 (P.36)",
+      "name": "變頻器通訊站號",
+      "category": "通訊參數組07",
+      "default_value": "0",
+      "range": "0~254",
+      "description": "RS485站號(Modbus請設非0)",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "modbus_addr"
+    },
+    {
+      "code": "07-02 (P.32)",
+      "name": "串行通訊串列傳輸速率",
+      "category": "通訊參數組07",
+      "default_value": "1",
+      "range": "0~5",
+      "description": "0:4800~5:115200bps",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "comm_baudrate"
+    },
+    {
+      "code": "07-03 (P.48)",
+      "name": "數據長度",
+      "category": "通訊參數組07",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:8bit；1:7bit(士林協議)",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "comm_data_len"
+    },
+    {
+      "code": "07-04 (P.49)",
+      "name": "停止位長度",
+      "category": "通訊參數組07",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:1bit；1:2bit(士林協議)",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "comm_stop_bits"
+    },
+    {
+      "code": "07-05 (P.50)",
+      "name": "奇偶檢驗選擇",
+      "category": "通訊參數組07",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:無；1:奇；2:偶(士林協議)",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "comm_parity"
+    },
+    {
+      "code": "07-06 (P.51)",
+      "name": "CR/LF 選擇",
+      "category": "通訊參數組07",
+      "default_value": "1",
+      "range": "1~2",
+      "description": "1:僅CR；2:CR,LF(士林協議)",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "comm_crlf"
+    },
+    {
+      "code": "07-07 (P.154)",
+      "name": "Modbus 通訊格式",
+      "category": "通訊參數組07",
+      "default_value": "4",
+      "range": "0~6",
+      "description": "0~2:ASCII；3~6:RTU",
+      "io_terminals": [
+        "RJ45",
+        "DA+",
+        "DB-"
+      ],
+      "related_params": [],
+      "cross_ref_tag": "modbus_format"
+    },
+    {
+      "code": "07-08 (P.52)",
+      "name": "通訊異常容許次數",
+      "category": "通訊參數組07",
+      "default_value": "5",
+      "range": "0~1000",
+      "description": "超過且07-10=0時報OPT異警",
+      "io_terminals": [],
+      "related_params": [
+        "07-10"
+      ],
+      "cross_ref_tag": "comm_retry_count"
+    },
+    {
+      "code": "07-09 (P.53)",
+      "name": "通訊間隔容許時間",
+      "category": "通訊參數組07",
+      "default_value": "99999",
+      "range": "0~999.8s, 99999",
+      "description": "通訊超時檢驗時間",
+      "io_terminals": [],
+      "related_params": [
+        "07-10"
+      ],
+      "cross_ref_tag": "comm_timeout"
+    },
+    {
+      "code": "07-10 (P.153)",
+      "name": "通訊錯誤處理",
+      "category": "通訊參數組07",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:報警並空轉停車；1:不報警續行",
+      "io_terminals": [],
+      "related_params": [
+        "07-08",
+        "07-09"
+      ],
+      "cross_ref_tag": "comm_err_action"
+    },
+    {
+      "code": "07-11 (P.34)",
+      "name": "通訊 EEPROM 寫入選擇",
+      "category": "通訊參數組07",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:寫入RAM與EEPROM；1:僅寫入RAM",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "comm_eeprom_write"
+    },
+    {
+      "code": "08-00 (P.170)",
+      "name": "PID 功能選擇",
+      "category": "PID 參數組08",
+      "default_value": "0",
+      "range": "0, 2, 3",
+      "description": "0:無；2:目標08-03/回饋3-5；3:多段速目標/回饋3-5",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "08-03",
+        "08-43"
+      ],
+      "cross_ref_tag": "pid_mode_source"
+    },
+    {
+      "code": "08-01 (P.171)",
+      "name": "PID 回饋控制方式",
+      "category": "PID 參數組08",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:負作用；1:正作用",
+      "io_terminals": [],
+      "related_params": [
+        "08-00"
+      ],
+      "cross_ref_tag": "pid_action_dir"
+    },
+    {
+      "code": "08-03 (P.225)",
+      "name": "PID 目標值面板給定量",
+      "category": "PID 參數組08",
+      "default_value": "20.0%",
+      "range": "0~08-43(P.251)",
+      "description": "面板設定PID目標值",
+      "io_terminals": [],
+      "related_params": [
+        "08-00",
+        "08-43"
+      ],
+      "cross_ref_tag": "pid_target_panel"
+    },
+    {
+      "code": "08-04 (P.172)",
+      "name": "比例增益",
+      "category": "PID 參數組08",
+      "default_value": "20",
+      "range": "1~100",
+      "description": "PID比例增益Kp",
+      "io_terminals": [],
+      "related_params": [
+        "08-05",
+        "08-06"
+      ],
+      "cross_ref_tag": "pid_kp_1"
+    },
+    {
+      "code": "08-05 (P.173)",
+      "name": "積分時間",
+      "category": "PID 參數組08",
+      "default_value": "1.0s",
+      "range": "0~100.0s",
+      "description": "PID積分時間Ki",
+      "io_terminals": [],
+      "related_params": [
+        "08-04",
+        "08-06"
+      ],
+      "cross_ref_tag": "pid_ti_1"
+    },
+    {
+      "code": "08-06 (P.174)",
+      "name": "微分時間",
+      "category": "PID 參數組08",
+      "default_value": "0ms",
+      "range": "0~1000ms",
+      "description": "PID微分時間Kd",
+      "io_terminals": [],
+      "related_params": [
+        "08-04",
+        "08-05"
+      ],
+      "cross_ref_tag": "pid_td_1"
+    },
+    {
+      "code": "08-07 (P.175)",
+      "name": "異常偏差",
+      "category": "PID 參數組08",
+      "default_value": "0.0%",
+      "range": "0~200.0%",
+      "description": "PID異常偏差檢出準位",
+      "io_terminals": [],
+      "related_params": [
+        "08-08",
+        "08-09"
+      ],
+      "cross_ref_tag": "pid_err_dev_level"
+    },
+    {
+      "code": "08-08 (P.176)",
+      "name": "異常持續時間",
+      "category": "PID 參數組08",
+      "default_value": "30.0s",
+      "range": "0~600.0s",
+      "description": "PID異常偏差持續時間",
+      "io_terminals": [],
+      "related_params": [
+        "08-07",
+        "08-09"
+      ],
+      "cross_ref_tag": "pid_err_dev_time"
+    },
+    {
+      "code": "08-09 (P.177)",
+      "name": "異常處理方式",
+      "category": "PID 參數組08",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:自由停車；1:減速停車；2:警報續行",
+      "io_terminals": [],
+      "related_params": [
+        "08-07",
+        "08-08"
+      ],
+      "cross_ref_tag": "pid_err_action"
+    },
+    {
+      "code": "08-10 (P.178)",
+      "name": "睡眠偵測偏差量",
+      "category": "PID 參數組08",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "0:無睡眠；非0:開啟睡眠偵測",
+      "io_terminals": [],
+      "related_params": [
+        "08-11",
+        "08-12",
+        "08-13",
+        "08-15"
+      ],
+      "cross_ref_tag": "pid_sleep_dev"
+    },
+    {
+      "code": "08-11 (P.179)",
+      "name": "睡眠偵測持續時間",
+      "category": "PID 參數組08",
+      "default_value": "1.0s",
+      "range": "0~255.0s",
+      "description": "睡眠偵測持續時間",
+      "io_terminals": [],
+      "related_params": [
+        "08-10"
+      ],
+      "cross_ref_tag": "pid_sleep_time"
+    },
+    {
+      "code": "08-12 (P.180)",
+      "name": "甦醒準位",
+      "category": "PID 參數組08",
+      "default_value": "90.0%",
+      "range": "0~200.0%",
+      "description": "睡眠後重新啟動回饋甦醒準位",
+      "io_terminals": [],
+      "related_params": [
+        "08-10"
+      ],
+      "cross_ref_tag": "pid_wakeup_level"
+    },
+    {
+      "code": "08-13 (P.181)",
+      "name": "停機準位",
+      "category": "PID 參數組08",
+      "default_value": "40.00Hz",
+      "range": "0~120.00Hz",
+      "description": "PID輸出低於此頻率減速停機",
+      "io_terminals": [],
+      "related_params": [
+        "08-10"
+      ],
+      "cross_ref_tag": "pid_sleep_stop_freq"
+    },
+    {
+      "code": "08-14 (P.182)",
+      "name": "積分上限",
+      "category": "PID 參數組08",
+      "default_value": "50/60Hz",
+      "range": "0~01-02(P.18)",
+      "description": "積分累積上限頻率",
+      "io_terminals": [],
+      "related_params": [
+        "00-24"
+      ],
+      "cross_ref_tag": "pid_i_limit"
+    },
+    {
+      "code": "08-15 (P.183)",
+      "name": "穩定時減速步長",
+      "category": "PID 參數組08",
+      "default_value": "0.50Hz",
+      "range": "0~10.00Hz",
+      "description": "睡眠降頻步長",
+      "io_terminals": [],
+      "related_params": [
+        "08-10",
+        "08-11"
+      ],
+      "cross_ref_tag": "pid_sleep_decel_step"
+    },
+    {
+      "code": "08-18 (P.223)",
+      "name": "模擬回饋信號偏置",
+      "category": "PID 參數組08",
+      "default_value": "0.0%",
+      "range": "0~100.0%",
+      "description": "回饋信號偏置校正",
+      "io_terminals": [],
+      "related_params": [
+        "08-19"
+      ],
+      "cross_ref_tag": "pid_fb_bias"
+    },
+    {
+      "code": "08-19 (P.224)",
+      "name": "模擬回饋信號增益",
+      "category": "PID 參數組08",
+      "default_value": "100.0%",
+      "range": "0~100.0%",
+      "description": "回饋信號增益校正",
+      "io_terminals": [],
+      "related_params": [
+        "08-18"
+      ],
+      "cross_ref_tag": "pid_fb_gain"
+    },
+    {
+      "code": "08-43 (P.251)",
+      "name": "PID 目標回饋量程",
+      "category": "PID 參數組08",
+      "default_value": "100.0",
+      "range": "1.0~100.0",
+      "description": "PID目標與回饋量程最大值",
+      "io_terminals": [],
+      "related_params": [
+        "08-03"
+      ],
+      "cross_ref_tag": "pid_max_value"
+    },
+    {
+      "code": "08-45 (P.253)",
+      "name": "回饋斷線偵測時間",
+      "category": "PID 參數組08",
+      "default_value": "0.0s",
+      "range": "0.0~600.0s",
+      "description": "4-5電流回饋斷線偵測時間(0無效)",
+      "io_terminals": [
+        "3",
+        "5"
+      ],
+      "related_params": [
+        "08-46"
+      ],
+      "cross_ref_tag": "pid_fb_loss_time"
+    },
+    {
+      "code": "08-46 (P.254)",
+      "name": "回饋斷線處理方式",
+      "category": "PID 參數組08",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:報AEr自由停車；1:減速停車報AEr；2:警報續行",
+      "io_terminals": [],
+      "related_params": [
+        "08-45"
+      ],
+      "cross_ref_tag": "pid_fb_loss_action"
+    },
+    {
+      "code": "10-00 (P.10)",
+      "name": "直流制動動作頻率",
+      "category": "應用參數組10",
+      "default_value": "3.00Hz",
+      "range": "0~120.00Hz",
+      "description": "減速停止直流制動起始頻率",
+      "io_terminals": [],
+      "related_params": [
+        "10-01",
+        "10-02"
+      ],
+      "cross_ref_tag": "dc_brake_freq"
+    },
+    {
+      "code": "10-01 (P.11)",
+      "name": "直流制動動作時間",
+      "category": "應用參數組10",
+      "default_value": "0.5s",
+      "range": "0~60.0s",
+      "description": "直流制動持續時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-00",
+        "10-02"
+      ],
+      "cross_ref_tag": "dc_brake_time"
+    },
+    {
+      "code": "10-02 (P.12)",
+      "name": "直流制動動作電壓",
+      "category": "應用參數組10",
+      "default_value": "4.0% / 2.0%",
+      "range": "0~30.0%",
+      "description": "直流制動注入電壓百分比",
+      "io_terminals": [],
+      "related_params": [
+        "10-00",
+        "10-01"
+      ],
+      "cross_ref_tag": "dc_brake_volt"
+    },
+    {
+      "code": "10-03 (P.151)",
+      "name": "零速控制功能選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:無輸出；1:直流電壓制動(V/F)",
+      "io_terminals": [],
+      "related_params": [
+        "01-11",
+        "10-04"
+      ],
+      "cross_ref_tag": "zero_speed_ctrl_mode"
+    },
+    {
+      "code": "10-04 (P.152)",
+      "name": "零速控制時的電壓",
+      "category": "應用參數組10",
+      "default_value": "5.0% / 2.0%",
+      "range": "0~30.0%",
+      "description": "零速控制輸出電壓百分比",
+      "io_terminals": [],
+      "related_params": [
+        "10-03"
+      ],
+      "cross_ref_tag": "zero_speed_volt"
+    },
+    {
+      "code": "10-05 (P.242)",
+      "name": "啟動直流制動功能",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:無；1:啟動前直流制動",
+      "io_terminals": [],
+      "related_params": [
+        "10-06",
+        "10-07"
+      ],
+      "cross_ref_tag": "start_dc_brake_enable"
+    },
+    {
+      "code": "10-06 (P.243)",
+      "name": "啟動直流制動時間",
+      "category": "應用參數組10",
+      "default_value": "0.5s",
+      "range": "0~60.0s",
+      "description": "啟動前直流制動時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-05",
+        "10-07"
+      ],
+      "cross_ref_tag": "start_dc_brake_time"
+    },
+    {
+      "code": "10-07 (P.244)",
+      "name": "啟動直流制動電壓",
+      "category": "應用參數組10",
+      "default_value": "4.0% / 2.0%",
+      "range": "0~30.0%",
+      "description": "啟動前直流制動電壓百分比",
+      "io_terminals": [],
+      "related_params": [
+        "10-05",
+        "10-06"
+      ],
+      "cross_ref_tag": "start_dc_brake_volt"
+    },
+    {
+      "code": "10-08 (P.150)",
+      "name": "啟動方式選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "X0/X2, 0X~3X",
+      "description": "頻率搜索與再啟動觸發條件",
+      "io_terminals": [],
+      "related_params": [
+        "10-09",
+        "10-10"
+      ],
+      "cross_ref_tag": "start_method"
+    },
+    {
+      "code": "10-09 (P.57)",
+      "name": "再啟動空轉時間",
+      "category": "應用參數組10",
+      "default_value": "99999",
+      "range": "0~30.0s, 99999",
+      "description": "瞬停複電空轉等待時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-08",
+        "10-10"
+      ],
+      "cross_ref_tag": "restart_coast_time"
+    },
+    {
+      "code": "10-10 (P.58)",
+      "name": "再啟動上升時間",
+      "category": "應用參數組10",
+      "default_value": "5.0s / 10.0s",
+      "range": "0~60.0s",
+      "description": "再啟動電壓上升時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-08",
+        "10-09"
+      ],
+      "cross_ref_tag": "restart_volt_ramp_time"
+    },
+    {
+      "code": "10-11 (P.61)",
+      "name": "遙控功能",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0, X1~X4, 1X",
+      "description": "RH/RM/RL遙控加減速與記憶功能",
+      "io_terminals": [],
+      "related_params": [
+        "01-40"
+      ],
+      "cross_ref_tag": "remote_up_down_func"
+    },
+    {
+      "code": "10-12 (P.65)",
+      "name": "複歸功能選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~4",
+      "description": "0:無；1:OV；2:OC；3:OV/OC；4:全部異警",
+      "io_terminals": [],
+      "related_params": [
+        "10-13",
+        "10-14",
+        "10-15"
+      ],
+      "cross_ref_tag": "auto_reset_select"
+    },
+    {
+      "code": "10-13 (P.67)",
+      "name": "異常時復歸次數",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~10",
+      "description": "連續異警自動複歸上限",
+      "io_terminals": [],
+      "related_params": [
+        "10-12",
+        "10-14"
+      ],
+      "cross_ref_tag": "auto_reset_count"
+    },
+    {
+      "code": "10-14 (P.68)",
+      "name": "復歸執行等待時間",
+      "category": "應用參數組10",
+      "default_value": "6.0s",
+      "range": "0~360.0s",
+      "description": "異警後自動複歸等待時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-12",
+        "10-13"
+      ],
+      "cross_ref_tag": "auto_reset_wait_time"
+    },
+    {
+      "code": "10-15 (P.69)",
+      "name": "異警複歸累計次數",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "唯讀",
+      "description": "自動複歸累計次數(寫0清除)",
+      "io_terminals": [],
+      "related_params": [
+        "10-12"
+      ],
+      "cross_ref_tag": "auto_reset_accum_count"
+    },
+    {
+      "code": "10-16 (P.119)",
+      "name": "正反轉死區時間",
+      "category": "應用參數組10",
+      "default_value": "0.0s",
+      "range": "0~3000.0s",
+      "description": "正反轉切換於0Hz等待時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "fwd_rev_dead_time"
+    },
+    {
+      "code": "10-17 (P.159)",
+      "name": "節能控制",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:正常；1:節能運轉(V/F)",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "energy_saving_mode"
+    },
+    {
+      "code": "10-18 (P.229)",
+      "name": "Dwell 功能選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:無；1:齒隙補償；2:加減速中斷等待",
+      "io_terminals": [],
+      "related_params": [
+        "10-19",
+        "10-22"
+      ],
+      "cross_ref_tag": "dwell_mode"
+    },
+    {
+      "code": "10-19 (P.230)",
+      "name": "加速時的 Dwell 頻率",
+      "category": "應用參數組10",
+      "default_value": "1.00Hz",
+      "range": "0~599.00Hz",
+      "description": "加速中斷頻率",
+      "io_terminals": [],
+      "related_params": [
+        "10-18",
+        "10-20"
+      ],
+      "cross_ref_tag": "dwell_accel_freq"
+    },
+    {
+      "code": "10-20 (P.231)",
+      "name": "加速時的 Dwell 時間",
+      "category": "應用參數組10",
+      "default_value": "0.5s",
+      "range": "0~360.0s",
+      "description": "加速中斷時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-18",
+        "10-19"
+      ],
+      "cross_ref_tag": "dwell_accel_time"
+    },
+    {
+      "code": "10-21 (P.232)",
+      "name": "減速時的 Dwell 頻率",
+      "category": "應用參數組10",
+      "default_value": "1.00Hz",
+      "range": "0~599.00Hz",
+      "description": "減速中斷頻率",
+      "io_terminals": [],
+      "related_params": [
+        "10-18",
+        "10-22"
+      ],
+      "cross_ref_tag": "dwell_decel_freq"
+    },
+    {
+      "code": "10-22 (P.233)",
+      "name": "減速時的 Dwell 時間",
+      "category": "應用參數組10",
+      "default_value": "0.5s",
+      "range": "0~360.0s",
+      "description": "減速中斷時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-18",
+        "10-21"
+      ],
+      "cross_ref_tag": "dwell_decel_time"
+    },
+    {
+      "code": "10-23 (P.234)",
+      "name": "三角波功能選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:無；1:TRI有效；2:恆有效(擺頻)",
+      "io_terminals": [],
+      "related_params": [
+        "10-24",
+        "10-28"
+      ],
+      "cross_ref_tag": "traverse_mode"
+    },
+    {
+      "code": "10-24 (P.235)",
+      "name": "最大振幅量",
+      "category": "應用參數組10",
+      "default_value": "10.0%",
+      "range": "0~25.0%",
+      "description": "三角波最大振幅百分比",
+      "io_terminals": [],
+      "related_params": [
+        "10-23"
+      ],
+      "cross_ref_tag": "traverse_amp_max"
+    },
+    {
+      "code": "10-25 (P.236)",
+      "name": "減速時振幅補償量",
+      "category": "應用參數組10",
+      "default_value": "10.0%",
+      "range": "0~50.0%",
+      "description": "加速切減速振幅補償",
+      "io_terminals": [],
+      "related_params": [
+        "10-23"
+      ],
+      "cross_ref_tag": "traverse_jump_decel"
+    },
+    {
+      "code": "10-26 (P.237)",
+      "name": "加速時振幅補償量",
+      "category": "應用參數組10",
+      "default_value": "10.0%",
+      "range": "0~50.0%",
+      "description": "減速切加速振幅補償",
+      "io_terminals": [],
+      "related_params": [
+        "10-23"
+      ],
+      "cross_ref_tag": "traverse_jump_accel"
+    },
+    {
+      "code": "10-27 (P.238)",
+      "name": "振幅加速時間",
+      "category": "應用參數組10",
+      "default_value": "10.00s",
+      "range": "0~360.00s / 0~3600.0s",
+      "description": "三角波振幅加速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "10-23"
+      ],
+      "cross_ref_tag": "traverse_accel_time"
+    },
+    {
+      "code": "10-28 (P.239)",
+      "name": "振幅減速時間",
+      "category": "應用參數組10",
+      "default_value": "10.00s",
+      "range": "0~360.00s / 0~3600.0s",
+      "description": "三角波振幅減速時間",
+      "io_terminals": [],
+      "related_params": [
+        "01-08",
+        "10-23"
+      ],
+      "cross_ref_tag": "traverse_decel_time"
+    },
+    {
+      "code": "10-46 (P.268)",
+      "name": "電壓失速準位",
+      "category": "應用參數組10",
+      "default_value": "380V / 760V",
+      "range": "220V:155~410V; 440V:310~820V",
+      "description": "直流母線電壓失速判別準位",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "over_voltage_stall_level"
+    },
+    {
+      "code": "10-55 (P.226)",
+      "name": "往復機械功能選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:無效；1:往復機功能有效",
+      "io_terminals": [],
+      "related_params": [
+        "10-56",
+        "10-57"
+      ],
+      "cross_ref_tag": "reciprocating_mode"
+    },
+    {
+      "code": "10-56 (P.227)",
+      "name": "正轉限制時間",
+      "category": "應用參數組10",
+      "default_value": "0.0s",
+      "range": "0~3600.0s",
+      "description": "往復機正轉最長允許時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-55"
+      ],
+      "cross_ref_tag": "reciprocating_fwd_limit"
+    },
+    {
+      "code": "10-57 (P.228)",
+      "name": "反轉限制時間",
+      "category": "應用參數組10",
+      "default_value": "0.0s",
+      "range": "0~3600.0s",
+      "description": "往復機反轉最長允許時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-55"
+      ],
+      "cross_ref_tag": "reciprocating_rev_limit"
+    },
+    {
+      "code": "10-58 (P.360)",
+      "name": "PM 馬達 Servo-on 功能選擇",
+      "category": "應用參數組10",
+      "default_value": "0",
+      "range": "0~2",
+      "description": "0:直流制動；1:短路制動；2:短路+直流制動",
+      "io_terminals": [],
+      "related_params": [
+        "10-59",
+        "10-60"
+      ],
+      "cross_ref_tag": "pm_servo_on_mode"
+    },
+    {
+      "code": "10-59 (P.361)",
+      "name": "PM 馬達啟動前短路制動時間",
+      "category": "應用參數組10",
+      "default_value": "0.0s",
+      "range": "0~60.0s",
+      "description": "啟動前短路制動時間",
+      "io_terminals": [],
+      "related_params": [
+        "10-58"
+      ],
+      "cross_ref_tag": "pm_start_short_brake_time"
+    },
+    {
+      "code": "10-60 (P.362)",
+      "name": "PM 馬達啟動前直流制動電壓準位",
+      "category": "應用參數組10",
+      "default_value": "4.0%",
+      "range": "0~30.0%",
+      "description": "啟動前直流制動電壓百分比",
+      "io_terminals": [],
+      "related_params": [
+        "10-58"
+      ],
+      "cross_ref_tag": "pm_start_dc_brake_volt"
+    },
+    {
+      "code": "11-00 (P.320)",
+      "name": "滑差補償增益 / PM速度比例增益1",
+      "category": "進階參數組11",
+      "default_value": "85%",
+      "range": "0~200%",
+      "description": "IM為滑差補償增益；PM為速度控制比例增益1",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "slip_comp_gain"
+    },
+    {
+      "code": "11-01 (P.321)",
+      "name": "轉矩補償濾波係數 / PM速度積分時間1",
+      "category": "進階參數組11",
+      "default_value": "20",
+      "range": "0~2000",
+      "description": "IM為轉矩補償濾波係數；PM為速度控制積分時間1",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "torque_comp_filter"
+    },
+    {
+      "code": "11-02 (P.322)",
+      "name": "第一組電流濾波時間的截止頻率點",
+      "category": "進階參數組11",
+      "default_value": "4.00Hz",
+      "range": "0~30.00Hz",
+      "description": "電流濾波切換頻率點",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "curr_filter_freq_1"
+    },
+    {
+      "code": "11-03 (P.323)",
+      "name": "第一組電流濾波時間",
+      "category": "進階參數組11",
+      "default_value": "按機種",
+      "range": "0~400.00ms",
+      "description": "第一組電流濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "curr_filter_time_1"
+    },
+    {
+      "code": "11-04 (P.324)",
+      "name": "低頻第二組電流濾波時間",
+      "category": "進階參數組11",
+      "default_value": "按機種",
+      "range": "0~400.00ms",
+      "description": "低頻第二組電流濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "curr_filter_time_2_low"
+    },
+    {
+      "code": "11-05 (P.325)",
+      "name": "高頻第二組電流濾波時間",
+      "category": "進階參數組11",
+      "default_value": "按機種",
+      "range": "0~400.00ms",
+      "description": "高頻第二組電流濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "curr_filter_time_2_high"
+    },
+    {
+      "code": "11-06 (P.326)",
+      "name": "PM 馬達 d 軸電流給定頻率範圍",
+      "category": "進階參數組11",
+      "default_value": "20%",
+      "range": "0~1000%",
+      "description": "以05-04為100%",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_id_freq_range"
+    },
+    {
+      "code": "11-07 (P.327)",
+      "name": "PM 馬達種類",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:SPM；1:IPM",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_motor_type"
+    },
+    {
+      "code": "11-08 (P.328)",
+      "name": "PM 馬達啟動方式",
+      "category": "進階參數組11",
+      "default_value": "2",
+      "range": "0~2",
+      "description": "0:拉入；1:高頻；2:直接啟動",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_start_method"
+    },
+    {
+      "code": "11-09 (P.329)",
+      "name": "PM 馬達 d 軸電流給定值",
+      "category": "進階參數組11",
+      "default_value": "10%",
+      "range": "0~200%",
+      "description": "以05-05為100%",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_id_ref"
+    },
+    {
+      "code": "11-10 (P.333)",
+      "name": "PM 馬達 d 軸電流濾波時間",
+      "category": "進階參數組11",
+      "default_value": "0.200s",
+      "range": "0~65.535s",
+      "description": "d軸電流指令濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_id_filter"
+    },
+    {
+      "code": "11-11 (P.366)",
+      "name": "PM 馬達估算轉速觀測器 Kp",
+      "category": "進階參數組11",
+      "default_value": "30",
+      "range": "0~65000",
+      "description": "轉速估算觀測器比例增益",
+      "io_terminals": [],
+      "related_params": [
+        "11-12"
+      ],
+      "cross_ref_tag": "pm_observer_kp"
+    },
+    {
+      "code": "11-12 (P.367)",
+      "name": "PM 馬達估算轉速觀測器 Ki",
+      "category": "進階參數組11",
+      "default_value": "10000",
+      "range": "0~65000",
+      "description": "轉速估算觀測器積分增益",
+      "io_terminals": [],
+      "related_params": [
+        "11-11"
+      ],
+      "cross_ref_tag": "pm_observer_ki"
+    },
+    {
+      "code": "11-13 (P.368)",
+      "name": "PM 馬達估算轉速濾波時間",
+      "category": "進階參數組11",
+      "default_value": "2.0ms",
+      "range": "0~100.0ms",
+      "description": "估算轉速濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_est_speed_filter"
+    },
+    {
+      "code": "11-14 (P.364)",
+      "name": "PM 馬達弱磁控制 Kp",
+      "category": "進階參數組11",
+      "default_value": "100",
+      "range": "0~65000",
+      "description": "弱磁控制比例增益",
+      "io_terminals": [],
+      "related_params": [
+        "11-15"
+      ],
+      "cross_ref_tag": "pm_fw_kp"
+    },
+    {
+      "code": "11-15 (P.365)",
+      "name": "PM 馬達弱磁控制 Ki",
+      "category": "進階參數組11",
+      "default_value": "100",
+      "range": "0~65000",
+      "description": "弱磁控制積分增益",
+      "io_terminals": [],
+      "related_params": [
+        "11-14"
+      ],
+      "cross_ref_tag": "pm_fw_ki"
+    },
+    {
+      "code": "11-16 (P.369)",
+      "name": "PM 馬達型號",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~3110",
+      "description": "通用(0)或士林伺服馬達編碼",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_motor_model"
+    },
+    {
+      "code": "11-17 (P.370)",
+      "name": "PM 馬達短路制動方式",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:方式1；1:方式2",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_short_brake_mode"
+    },
+    {
+      "code": "11-18 (P.334)",
+      "name": "PM 馬達輸出電壓濾波時間",
+      "category": "進階參數組11",
+      "default_value": "0ms",
+      "range": "0~10.0ms",
+      "description": "輸出電壓濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_vout_filter"
+    },
+    {
+      "code": "11-19 (P.335)",
+      "name": "PM 馬達輸出轉矩濾波時間",
+      "category": "進階參數組11",
+      "default_value": "0ms",
+      "range": "0~100.0ms",
+      "description": "輸出轉矩濾波時間",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_tout_filter"
+    },
+    {
+      "code": "11-20 (P.336)",
+      "name": "PM 馬達拉入電流準位",
+      "category": "進階參數組11",
+      "default_value": "166.6%",
+      "range": "0~400.0%",
+      "description": "11-08=0時有效",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_pullin_curr"
+    },
+    {
+      "code": "11-21 (P.338)",
+      "name": "PM 馬達磁極位置檢測電壓",
+      "category": "進階參數組11",
+      "default_value": "80",
+      "range": "0~65535",
+      "description": "11-08=1時有效",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_pole_detect_volt"
+    },
+    {
+      "code": "11-22 (P.337)",
+      "name": "PM 馬達 I/F 方式",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~1",
+      "description": "0:不使能；1:使能",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_if_mode"
+    },
+    {
+      "code": "11-24 (P.319)",
+      "name": "PM 馬達轉矩限幅",
+      "category": "進階參數組11",
+      "default_value": "200.0%",
+      "range": "0.0~400.0%",
+      "description": "PM無感測向量轉矩限幅",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_torque_limit"
+    },
+    {
+      "code": "11-25 (P.330)",
+      "name": "PM 馬達速度控制比例增益 2",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~2000",
+      "description": "PM速度環切換增益2",
+      "io_terminals": [],
+      "related_params": [
+        "11-27"
+      ],
+      "cross_ref_tag": "pm_speed_kp_2"
+    },
+    {
+      "code": "11-26 (P.331)",
+      "name": "PM 馬達速度控制積分時間 2",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~2000",
+      "description": "PM速度環切換積分2",
+      "io_terminals": [],
+      "related_params": [
+        "11-27"
+      ],
+      "cross_ref_tag": "pm_speed_ti_2"
+    },
+    {
+      "code": "11-27 (P.332)",
+      "name": "PM 馬達速度環切換係數",
+      "category": "進階參數組11",
+      "default_value": "0",
+      "range": "0~65000",
+      "description": "0:不切換；非0:切換速度環增益",
+      "io_terminals": [],
+      "related_params": [
+        "11-25",
+        "11-26"
+      ],
+      "cross_ref_tag": "pm_speed_switch_factor"
+    },
+    {
+      "code": "11-28 (P.354)",
+      "name": "PM 馬達電流控制係數",
+      "category": "進階參數組11",
+      "default_value": "40",
+      "range": "0~1000",
+      "description": "PM電流控制回應係數",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "pm_curr_ctrl_factor"
+    },
+    {
+      "code": "13-00 (P.89)",
+      "name": "滑差補償係數",
+      "category": "特殊調整參數組13",
+      "default_value": "0",
+      "range": "0~10",
+      "description": "10對應目標頻率3%補償(僅V/F)",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "slip_comp_factor"
+    },
+    {
+      "code": "13-03 (P.286)",
+      "name": "高頻振盪抑制因數",
+      "category": "特殊調整參數組13",
+      "default_value": "300 / 509",
+      "range": "0~1515",
+      "description": "抑制高頻運轉電流飄動與振盪",
+      "io_terminals": [],
+      "related_params": [],
+      "cross_ref_tag": "high_freq_osc_suppress"
+    },
+    {
+      "code": "15-00 (P.900)",
+      "name": "用戶登記參數 1",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_1"
+    },
+    {
+      "code": "15-01 (P.901)",
+      "name": "用戶登記參數 2",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_2"
+    },
+    {
+      "code": "15-02 (P.902)",
+      "name": "用戶登記參數 3",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_3"
+    },
+    {
+      "code": "15-03 (P.903)",
+      "name": "用戶登記參數 4",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_4"
+    },
+    {
+      "code": "15-04 (P.904)",
+      "name": "用戶登記參數 5",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_5"
+    },
+    {
+      "code": "15-05 (P.905)",
+      "name": "用戶登記參數 6",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_6"
+    },
+    {
+      "code": "15-06 (P.906)",
+      "name": "用戶登記參數 7",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_7"
+    },
+    {
+      "code": "15-07 (P.907)",
+      "name": "用戶登記參數 8",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_8"
+    },
+    {
+      "code": "15-08 (P.908)",
+      "name": "用戶登記參數 9",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_9"
+    },
+    {
+      "code": "15-09 (P.909)",
+      "name": "用戶登記參數 10",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_10"
+    },
+    {
+      "code": "15-10 (P.910)",
+      "name": "用戶登記參數 11",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_11"
+    },
+    {
+      "code": "15-11 (P.911)",
+      "name": "用戶登記參數 12",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_12"
+    },
+    {
+      "code": "15-12 (P.912)",
+      "name": "用戶登記參數 13",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_13"
+    },
+    {
+      "code": "15-13 (P.913)",
+      "name": "用戶登記參數 14",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_14"
+    },
+    {
+      "code": "15-14 (P.914)",
+      "name": "用戶登記參數 15",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_15"
+    },
+    {
+      "code": "15-15 (P.915)",
+      "name": "用戶登記參數 16",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_16"
+    },
+    {
+      "code": "15-16 (P.916)",
+      "name": "用戶登記參數 17",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_17"
+    },
+    {
+      "code": "15-17 (P.917)",
+      "name": "用戶登記參數 18",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_18"
+    },
+    {
+      "code": "15-18 (P.918)",
+      "name": "用戶登記參數 19",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_19"
+    },
+    {
+      "code": "15-19 (P.919)",
+      "name": "用戶登記參數 20",
+      "category": "用戶參數組15",
+      "default_value": "99999",
+      "range": "P參數模式:0~399; 參數組模式:00-00~13-99",
+      "description": "登記執行00-02=5/6時不恢復出廠值之參數號",
+      "io_terminals": [],
+      "related_params": [
+        "00-02"
+      ],
+      "cross_ref_tag": "user_reg_param_20"
+    }
   ],
   "alarms": [
-    {"code": "OC0", "name": "啟動時過電流", "cause": "輸出電流超過額定電流兩倍或負載短路/干擾", "solution": "檢查動力線絕緣、避免輸出串聯MC、加裝磁環；空載仍報需送廠檢修"},
-    {"code": "OC1", "name": "加速時過電流", "cause": "加速過快、短路或基底頻率不符", "solution": "增大 01-06(P.7)、檢查絕緣與 01-03(P.3)"},
-    {"code": "OC2", "name": "定速時過電流", "cause": "負載過重、堵轉或容量偏小", "solution": "減輕負載、排除卡死、檢查絕緣與選型"},
-    {"code": "OC3", "name": "減速時過電流", "cause": "減速過快或回生能量過大", "solution": "增大 01-07(P.8)、確認基底電壓、加裝制動電阻/單元"},
-    {"code": "OV0", "name": "啟動時過電壓", "cause": "P-N 電壓過高或漏電/突波", "solution": "檢查電源電壓與馬達絕緣/接地"},
-    {"code": "OV1", "name": "加速時過電壓", "cause": "P-N 電壓過高或漏電/突波", "solution": "檢查電源電壓與馬達絕緣/接地"},
-    {"code": "OV2", "name": "定速時過電壓", "cause": "P-N 電壓過高或電網突波", "solution": "檢查電源、加裝交流電抗器、檢查絕緣"},
-    {"code": "OV3", "name": "減速時過電壓", "cause": "減速回生導致 P-N 電壓過高", "solution": "增大 01-07(P.8)、加裝制動電阻/單元、檢查絕緣"},
-    {"code": "THT", "name": "IGBT 模組過熱", "cause": "IGBT 積熱電驛動作", "solution": "核對容量匹配、負載、接線(△/Y)、06-00(P.9)與01-03(P.3)"},
-    {"code": "THN", "name": "馬達過熱", "cause": "電子熱動電驛動作", "solution": "同 THT 處理方法"},
-    {"code": "OHT", "name": "外部馬達熱繼電器動作", "cause": "OH 端子輸入外部熱繼電器跳脫", "solution": "檢查外部熱繼電器容量與負載"},
-    {"code": "OPT", "name": "RS485 通訊異常", "cause": "超過重試次數或通訊超時", "solution": "核對 07-00~07-07、DA+/DB- 接線、遮罩接地與上位機程式"},
-    {"code": "EEP", "name": "記憶體異常", "cause": "ROM 故障或頻繁寫入 EEPROM", "solution": "避免頻繁寫入 EEPROM(可設 07-11=1)；反覆發生請送廠"},
-    {"code": "PIDE", "name": "PID 異常", "cause": "偏差超限持續超時或回饋異常", "solution": "檢查容量、PID 增益、感測器與 08-07~08-09"},
-    {"code": "CPU", "name": "CPU 異常", "cause": "電磁干擾嚴重", "solution": "改善接地與遮罩、降低周邊干擾"},
-    {"code": "OLS", "name": "失速防止保護", "cause": "負載過重", "solution": "減輕負載或調整 06-01(P.22)"},
-    {"code": "SCP", "name": "短路過電流", "cause": "輸出側短路", "solution": "排查 UVW 與馬達短路後再送電"},
-    {"code": "NTC", "name": "模組過熱", "cause": "散熱片溫度過高", "solution": "改善通風、檢查風扇與載波頻率 00-11(P.72)"},
-    {"code": "OL2", "name": "過轉矩異常", "cause": "負載過重或 06-08/06-09 設定不當", "solution": "減輕負載或調整過轉矩參數"},
-    {"code": "IPF", "name": "電源輸入異常", "cause": "輸入缺相", "solution": "檢查輸入電源與配線"},
-    {"code": "CPR", "name": "CPU 異常", "cause": "CPU 程式異常", "solution": "檢查配線、參數與干擾"},
-    {"code": "AErr", "name": "3-5 端子異常", "cause": "4~20mA 斷線", "solution": "檢查 3-5 配線與 02-24/08-46"},
-    {"code": "GF", "name": "輸出對地短路", "cause": "對地漏電流超標", "solution": "檢查馬達與動力線對地絕緣"},
-    {"code": "LF", "name": "輸出缺相", "cause": "UVW 輸出異常", "solution": "檢查三相輸出與馬達繞組"},
-    {"code": "C.ERR", "name": "通訊/操作器異常", "cause": "操作器接觸不良、雜訊或重複連接", "solution": "檢查連線與遮罩、斷開重複上位機(V1.15-01追加)"}
+    {
+      "code": "OC0",
+      "name": "啟動時過電流",
+      "cause": "輸出電流超過額定電流兩倍或負載短路/干擾",
+      "solution": "檢查動力線絕緣、避免輸出串聯MC、加裝磁環；空載仍報需送廠檢修"
+    },
+    {
+      "code": "OC1",
+      "name": "加速時過電流",
+      "cause": "加速過快、短路或基底頻率不符",
+      "solution": "增大 01-06(P.7)、檢查絕緣與 01-03(P.3)"
+    },
+    {
+      "code": "OC2",
+      "name": "定速時過電流",
+      "cause": "負載過重、堵轉或容量偏小",
+      "solution": "減輕負載、排除卡死、檢查絕緣與選型"
+    },
+    {
+      "code": "OC3",
+      "name": "減速時過電流",
+      "cause": "減速過快或回生能量過大",
+      "solution": "增大 01-07(P.8)、確認基底電壓、加裝制動電阻/單元"
+    },
+    {
+      "code": "OV0",
+      "name": "啟動時過電壓",
+      "cause": "P-N 電壓過高或漏電/突波",
+      "solution": "檢查電源電壓與馬達絕緣/接地"
+    },
+    {
+      "code": "OV1",
+      "name": "加速時過電壓",
+      "cause": "P-N 電壓過高或漏電/突波",
+      "solution": "檢查電源電壓與馬達絕緣/接地"
+    },
+    {
+      "code": "OV2",
+      "name": "定速時過電壓",
+      "cause": "P-N 電壓過高或電網突波",
+      "solution": "檢查電源、加裝交流電抗器、檢查絕緣"
+    },
+    {
+      "code": "OV3",
+      "name": "減速時過電壓",
+      "cause": "減速回生導致 P-N 電壓過高",
+      "solution": "增大 01-07(P.8)、加裝制動電阻/單元、檢查絕緣"
+    },
+    {
+      "code": "THT",
+      "name": "IGBT 模組過熱",
+      "cause": "IGBT 積熱電驛動作",
+      "solution": "核對容量匹配、負載、接線(△/Y)、06-00(P.9)與01-03(P.3)"
+    },
+    {
+      "code": "THN",
+      "name": "馬達過熱",
+      "cause": "電子熱動電驛動作",
+      "solution": "同 THT 處理方法"
+    },
+    {
+      "code": "OHT",
+      "name": "外部馬達熱繼電器動作",
+      "cause": "OH 端子輸入外部熱繼電器跳脫",
+      "solution": "檢查外部熱繼電器容量與負載"
+    },
+    {
+      "code": "OPT",
+      "name": "RS485 通訊異常",
+      "cause": "超過重試次數或通訊超時",
+      "solution": "核對 07-00~07-07、DA+/DB- 接線、遮罩接地與上位機程式"
+    },
+    {
+      "code": "EEP",
+      "name": "記憶體異常",
+      "cause": "ROM 故障或頻繁寫入 EEPROM",
+      "solution": "避免頻繁寫入 EEPROM(可設 07-11=1)；反覆發生請送廠"
+    },
+    {
+      "code": "PIDE",
+      "name": "PID 異常",
+      "cause": "偏差超限持續超時或回饋異常",
+      "solution": "檢查容量、PID 增益、感測器與 08-07~08-09"
+    },
+    {
+      "code": "CPU",
+      "name": "CPU 異常",
+      "cause": "電磁干擾嚴重",
+      "solution": "改善接地與遮罩、降低周邊干擾"
+    },
+    {
+      "code": "OLS",
+      "name": "失速防止保護",
+      "cause": "負載過重",
+      "solution": "減輕負載或調整 06-01(P.22)"
+    },
+    {
+      "code": "SCP",
+      "name": "短路過電流",
+      "cause": "輸出側短路",
+      "solution": "排查 UVW 與馬達短路後再送電"
+    },
+    {
+      "code": "NTC",
+      "name": "模組過熱",
+      "cause": "散熱片溫度過高",
+      "solution": "改善通風、檢查風扇與載波頻率 00-11(P.72)"
+    },
+    {
+      "code": "OL2",
+      "name": "過轉矩異常",
+      "cause": "負載過重或 06-08/06-09 設定不當",
+      "solution": "減輕負載或調整過轉矩參數"
+    },
+    {
+      "code": "IPF",
+      "name": "電源輸入異常",
+      "cause": "輸入缺相",
+      "solution": "檢查輸入電源與配線"
+    },
+    {
+      "code": "CPR",
+      "name": "CPU 異常",
+      "cause": "CPU 程式異常",
+      "solution": "檢查配線、參數與干擾"
+    },
+    {
+      "code": "AErr",
+      "name": "3-5 端子異常",
+      "cause": "4~20mA 斷線",
+      "solution": "檢查 3-5 配線與 02-24/08-46"
+    },
+    {
+      "code": "GF",
+      "name": "輸出對地短路",
+      "cause": "對地漏電流超標",
+      "solution": "檢查馬達與動力線對地絕緣"
+    },
+    {
+      "code": "LF",
+      "name": "輸出缺相",
+      "cause": "UVW 輸出異常",
+      "solution": "檢查三相輸出與馬達繞組"
+    },
+    {
+      "code": "C.ERR",
+      "name": "通訊/操作器異常",
+      "cause": "操作器接觸不良、雜訊或重複連接",
+      "solution": "檢查連線與遮罩、斷開重複上位機(V1.15-01追加)"
+    }
   ],
   "warnings": [
-    {"code": "電流失速", "name": "電流失速警告", "cause": "輸出電流超過失速防止準位", "solution": "檢查 06-01~06-03、01-06/01-07 與負載"},
-    {"code": "電壓失速", "name": "電壓失速警告", "cause": "P-N 電壓高於 10-46(P.268)", "solution": "加裝制動電阻或延長減速時間"},
-    {"code": "LV", "name": "欠電壓", "cause": "輸入電壓過低", "solution": "確認輸入電源電壓"},
-    {"code": "LT 動作", "name": "LT 動作警告", "cause": "電流高於額定兩倍但未達過電流跳脫", "solution": "延長加減速、避免負載突增、檢查短路"}
+    {
+      "code": "電流失速",
+      "name": "電流失速警告",
+      "cause": "輸出電流超過失速防止準位",
+      "solution": "檢查 06-01~06-03、01-06/01-07 與負載"
+    },
+    {
+      "code": "電壓失速",
+      "name": "電壓失速警告",
+      "cause": "P-N 電壓高於 10-46(P.268)",
+      "solution": "加裝制動電阻或延長減速時間"
+    },
+    {
+      "code": "LV",
+      "name": "欠電壓",
+      "cause": "輸入電壓過低",
+      "solution": "確認輸入電源電壓"
+    },
+    {
+      "code": "LT 動作",
+      "name": "LT 動作警告",
+      "cause": "電流高於額定兩倍但未達過電流跳脫",
+      "solution": "延長加減速、避免負載突增、檢查短路"
+    }
   ],
   "io_terminals": {
     "digital_inputs": [
-      {"terminal": "STF", "default_function": "正轉指令 (03-00=0 / P.83=0)", "specs": "輸入阻抗 4.7kΩ，動作電流 5mA (24VDC)，電壓 10~28VDC，最大頻率 1kHz，可透過 SINK/SOURCE 開關切換"},
-      {"terminal": "STR", "default_function": "反轉指令 (03-01=1 / P.84=1)", "specs": "同 STF"},
-      {"terminal": "M0", "default_function": "多段速低速 RL (03-03=2 / P.80=2)", "specs": "同 STF"},
-      {"terminal": "M1", "default_function": "多段速中速 RM (03-04=3 / P.81=3)", "specs": "同 STF"}
+      {
+        "terminal": "STF",
+        "default_function": "正轉指令 (03-00=0 / P.83=0)",
+        "specs": "輸入阻抗 4.7kΩ，動作電流 5mA (24VDC)，電壓 10~28VDC，最大頻率 1kHz，可透過 SINK/SOURCE 開關切換"
+      },
+      {
+        "terminal": "STR",
+        "default_function": "反轉指令 (03-01=1 / P.84=1)",
+        "specs": "同 STF"
+      },
+      {
+        "terminal": "M0",
+        "default_function": "多段速低速 RL (03-03=2 / P.80=2)",
+        "specs": "同 STF"
+      },
+      {
+        "terminal": "M1",
+        "default_function": "多段速中速 RM (03-04=3 / P.81=3)",
+        "specs": "同 STF"
+      }
     ],
     "analog_inputs": [
-      {"terminal": "10", "description": "頻率設定用電源 (+10V)", "specs": "+10.5±0.5V，最大電流 10mA"},
-      {"terminal": "3", "description": "類比電流/電壓輸入 (3-5)", "specs": "0~10V / 4~20mA，輸入阻抗 10kΩ，由 AVI/ACI 開關切換"}
+      {
+        "terminal": "10",
+        "description": "頻率設定用電源 (+10V)",
+        "specs": "+10.5±0.5V，最大電流 10mA"
+      },
+      {
+        "terminal": "3",
+        "description": "類比電流/電壓輸入 (3-5)",
+        "specs": "0~10V / 4~20mA，輸入阻抗 10kΩ，由 AVI/ACI 開關切換"
+      }
     ],
     "relay_outputs": [
-      {"terminal": "A-C", "default_function": "異警檢出 ALARM (03-11=5 / P.85=5)", "specs": "A-C 常開接點 (NO)，C 公共端；最大 30VDC 或 250VAC；電阻負載 5A NO / 3A NC，電感負載 2A NO / 1.2A NC"}
+      {
+        "terminal": "A-C",
+        "default_function": "異警檢出 ALARM (03-11=5 / P.85=5)",
+        "specs": "A-C 常開接點 (NO)，C 公共端；最大 30VDC 或 250VAC；電阻負載 5A NO / 3A NC，電感負載 2A NO / 1.2A NC"
+      }
     ],
     "communication": [
-      {"terminal": "DA+、DB-、RJ45", "description": "RS-485 通訊端口 (光耦隔離)", "specs": "最高 115200bps，最長 500m；RJ45 與 DA+/DB- 不可同時接兩個上位機；腳位 4:DB-、5:DA+、7:+5V、8:GND"}
+      {
+        "terminal": "DA+、DB-、RJ45",
+        "description": "RS-485 通訊端口 (光耦隔離)",
+        "specs": "最高 115200bps，最長 500m；RJ45 與 DA+/DB- 不可同時接兩個上位機；腳位 4:DB-、5:DA+、7:+5V、8:GND"
+      }
     ],
     "commons": [
-      {"terminal": "5/SD", "description": "STF、STR、M0、M1 與 3 端子的公共端 (SINK)"},
-      {"terminal": "PC", "description": "STF、STR、M0、M1 端子的公共端 (SOURCE)"}
+      {
+        "terminal": "5/SD",
+        "description": "STF、STR、M0、M1 與 3 端子的公共端 (SINK)"
+      },
+      {
+        "terminal": "PC",
+        "description": "STF、STR、M0、M1 端子的公共端 (SOURCE)"
+      }
     ]
   },
   "dip_switches": [
-    {"switch": "SINK / SOURCE", "description": "多功能數位輸入控制邏輯切換 (預設 SINK)", "options": ["SINK Input 方式 (預設)", "SOURCE Input 方式"]},
-    {"switch": "AVI / ACI", "description": "3-5 類比輸入信號切換 (需配合參數 02-20 / P.17)", "options": ["AVI 0~10V 電壓信號", "ACI 4~20mA 電流信號"]},
-    {"switch": "RFI SWITCH", "description": "內置 RFI 濾波器開關 (螺絲鎖緊為 ON，擰出為 OFF)", "options": ["ON (預設)", "OFF"]}
+    {
+      "switch": "SINK / SOURCE",
+      "description": "多功能數位輸入控制邏輯切換 (預設 SINK)",
+      "options": [
+        "SINK Input 方式 (預設)",
+        "SOURCE Input 方式"
+      ]
+    },
+    {
+      "switch": "AVI / ACI",
+      "description": "3-5 類比輸入信號切換 (需配合參數 02-20 / P.17)",
+      "options": [
+        "AVI 0~10V 電壓信號",
+        "ACI 4~20mA 電流信號"
+      ]
+    },
+    {
+      "switch": "RFI SWITCH",
+      "description": "內置 RFI 濾波器開關 (螺絲鎖緊為 ON，擰出為 OFF)",
+      "options": [
+        "ON (預設)",
+        "OFF"
+      ]
+    }
   ]
 }
