@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeftRight,
   BookOpen,
+  ChevronDown,
   Cpu,
   Loader2,
   Moon,
@@ -67,6 +68,7 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<OfflineTab>('params');
   const [searchQuery, setSearchQuery] = useState('');
+  const [seriesOpen, setSeriesOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [selectedAlarmCode, setSelectedAlarmCode] = useState<string>('ALL');
   const [showAllParams, setShowAllParams] = useState(false);
@@ -181,6 +183,39 @@ export function App() {
     setApiKey(newKey);
   };
 
+  // 搜尋中的精簡版面；載入失敗時保留完整系列按鈕方便切換
+  const compact =
+    mode === 'offline' && activeTab !== 'compare' && searchQuery.trim() !== '' && !loadError;
+
+  const seriesGrid = (
+    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+      {SERIES_LIST.map((code) => {
+        const active = series === code;
+        const meta = SERIES_META[code];
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => {
+                setSeries(code);
+                setSeriesOpen(false);
+              }}
+            className={`flex min-h-[52px] flex-col items-center justify-center rounded-xl border px-2 py-2 text-center transition active:scale-95 ${
+              active
+                ? 'border-amber-500 bg-amber-500/15 text-amber-700 ring-2 ring-amber-500/40 dark:border-amber-400 dark:bg-amber-400/15 dark:text-amber-300'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+            }`}
+          >
+            <span className="font-mono text-base font-black leading-none">{code}</span>
+            <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+              {meta.subtitle}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
       {/* Top Industrial Header */}
@@ -280,32 +315,8 @@ export function App() {
           </button>
         </div>
 
-        {/* Series Selector (Big Glove-friendly Buttons) */}
-        <section aria-label="選擇變頻器系列">
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-            {SERIES_LIST.map((code) => {
-              const active = series === code;
-              const meta = SERIES_META[code];
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setSeries(code)}
-                  className={`flex min-h-[52px] flex-col items-center justify-center rounded-xl border px-2 py-2 text-center transition active:scale-95 ${
-                    active
-                      ? 'border-amber-500 bg-amber-500/15 text-amber-700 ring-2 ring-amber-500/40 dark:border-amber-400 dark:bg-amber-400/15 dark:text-amber-300'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  <span className="font-mono text-base font-black leading-none">{code}</span>
-                  <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                    {meta.subtitle}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+        {/* Series Selector：搜尋中收合到搜尋列左側，讓結果盡量往上 */}
+        {!compact && <section aria-label="選擇變頻器系列">{seriesGrid}</section>}
 
         {/* Loading / Error State */}
         {loading && (
@@ -339,31 +350,35 @@ export function App() {
                 {/* Offline 4 Tabs */}
                 <nav
                   aria-label="查詢功能頁籤"
-                  className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+                  className="grid grid-cols-4 gap-2"
                 >
                   {(
                     [
                       {
                         id: 'params',
                         label: '參數功能分類查詢',
+                        shortLabel: '參數',
                         icon: SlidersHorizontal,
                         count: manualData.parameters.length,
                       },
                       {
                         id: 'io',
                         label: 'I/O 端子查詢',
+                        shortLabel: '端子',
                         icon: Cpu,
                         count: manualData.terminals.length,
                       },
                       {
                         id: 'alarms',
                         label: '異常代碼',
+                        shortLabel: '異常',
                         icon: AlertTriangle,
                         count: manualData.alarms.length,
                       },
                       {
                         id: 'compare',
                         label: '跨系列比對',
+                        shortLabel: '比對',
                         icon: ArrowLeftRight,
                         count: null,
                       },
@@ -376,16 +391,17 @@ export function App() {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-bold transition active:scale-95 ${
+                        className={`flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border px-1.5 text-sm font-bold transition active:scale-95 sm:px-3 ${
                           isActive
                             ? 'border-sky-500 bg-sky-500/15 text-sky-700 dark:border-sky-400 dark:text-sky-300'
                             : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
                         }`}
                       >
                         <Icon className="h-4 w-4 shrink-0" />
-                        <span className="truncate">{tab.label}</span>
+                        <span className="sm:hidden">{tab.shortLabel}</span>
+                        <span className="hidden truncate sm:inline">{tab.label}</span>
                         {tab.count !== null && (
-                          <span className="rounded-md bg-slate-200/80 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="hidden rounded-md bg-slate-200/80 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800 dark:text-slate-300 sm:inline">
                             {tab.count}
                           </span>
                         )}
@@ -396,31 +412,50 @@ export function App() {
 
                 {/* Search Input (for params, io, alarms) */}
                 {activeTab !== 'compare' && (
-                  <div className="relative">
-                    <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-                    <input
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder={
-                        activeTab === 'params'
-                          ? `搜尋 ${series} 參數編號、名稱或說明 (例: P.79、01-00、通訊)...`
-                          : activeTab === 'io'
-                          ? `搜尋 ${series} 端子名稱或腳位 (例: STF、M0、4-20mA、RJ45)...`
-                          : `搜尋 ${series} 異常代碼或原因 (例: OC0、OV、通訊)...`
-                      }
-                      className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white pl-11 pr-11 text-base text-slate-900 shadow-sm placeholder:text-sm placeholder:text-slate-400 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
-                    />
-                    {searchQuery && (
-                      <button
-                        type="button"
-                        onClick={() => setSearchQuery('')}
-                        aria-label="清除搜尋"
-                        className="absolute right-1.5 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-                      >
-                        <X className="h-5 w-5" />
-                      </button>
-                    )}
+                  <div className="sticky top-[65px] z-20 -mx-3 space-y-2 bg-slate-100 px-3 py-2 dark:bg-slate-950 sm:-mx-4 sm:px-4">
+                    <div className="flex gap-2">
+                      {compact && (
+                        <button
+                          type="button"
+                          onClick={() => setSeriesOpen((v) => !v)}
+                          aria-expanded={seriesOpen}
+                          aria-label={`目前系列 ${series}，切換系列`}
+                          className="flex min-h-[48px] shrink-0 items-center gap-1 rounded-xl border border-amber-500 bg-amber-500/15 px-3 font-mono text-base font-black text-amber-700 dark:border-amber-400 dark:text-amber-300"
+                        >
+                          {series}
+                          <ChevronDown
+                            className={`h-4 w-4 transition ${seriesOpen ? 'rotate-180' : ''}`}
+                          />
+                        </button>
+                      )}
+                      <div className="relative min-w-0 flex-1">
+                        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                        <input
+                          type="text"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder={
+                            activeTab === 'params'
+                              ? `搜尋 ${series} 參數編號、名稱或說明 (例: P.79、01-00、通訊)...`
+                              : activeTab === 'io'
+                              ? `搜尋 ${series} 端子名稱或腳位 (例: STF、M0、4-20mA、RJ45)...`
+                              : `搜尋 ${series} 異常代碼或原因 (例: OC0、OV、通訊)...`
+                          }
+                          className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white pl-11 pr-11 text-base text-slate-900 shadow-sm placeholder:text-sm placeholder:text-slate-400 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                        />
+                        {searchQuery && (
+                          <button
+                            type="button"
+                            onClick={() => setSearchQuery('')}
+                            aria-label="清除搜尋"
+                            className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                          >
+                            <X className="h-5 w-5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    {compact && seriesOpen && seriesGrid}
                   </div>
                 )}
 
@@ -428,10 +463,16 @@ export function App() {
                 {activeTab === 'params' && (
                   <div className="space-y-4">
                     {/* Category Filter Dropdown */}
-                    <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700/80 dark:bg-slate-900">
+                    <div
+                      className={
+                        compact
+                          ? ''
+                          : 'rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-700/80 dark:bg-slate-900'
+                      }
+                    >
                       <label
                         htmlFor="param-category-select"
-                        className="mb-1.5 block text-xs font-bold text-slate-500 dark:text-slate-400"
+                        className={compact ? 'sr-only' : 'mb-1.5 block text-xs font-bold text-slate-500 dark:text-slate-400'}
                       >
                         選擇參數功能分類
                       </label>
