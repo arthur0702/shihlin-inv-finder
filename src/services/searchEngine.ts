@@ -16,7 +16,29 @@ function splitTokens(query: string): string[] {
 }
 
 /**
+ * 將 p.9 / p.09 / p9 / pr9 / pr.9 / pr.09 正規化為統一格式 "p9"
+ */
+function normalizePCodeToken(token: string): string | null {
+  const m = token.trim().match(/^pr?\.?0*(\d+)$/i);
+  if (!m) return null;
+  return `p${parseInt(m[1], 10)}`;
+}
+
+/**
+ * 從文字中擷取所有 P 參數代碼並正規化為 "p<數字>"
+ */
+function extractNormalizedPCodes(text: string): string[] {
+  const matches = text.matchAll(/(?<![a-z0-9])pr?\.?0*(\d+)(?![a-z0-9])/gi);
+  const set = new Set<string>();
+  for (const m of matches) {
+    set.add(`p${parseInt(m[1], 10)}`);
+  }
+  return Array.from(set);
+}
+
+/**
  * 模糊搜尋參數：支援同時比對參數編號、名稱、分類、說明、I/O端子與 cross_ref_tag
+ * 並支援 p.9 / p.09 / p9 / pr9 / pr.9 / pr.09 等多種寫法，完全符合的參數編號排在最上方
  */
 export function searchParameters(
   parameters: ParameterItem[],
@@ -40,19 +62,39 @@ export function searchParameters(
     const tagNorm = normalizeText(p.cross_ref_tag || '');
     const ioNorm = normalizeText(p.io_terminals.join(' '));
     const catNorm = normalizeText(p.category);
+    const codePCodes = extractNormalizedPCodes(p.code);
+    const descPCodes = extractNormalizedPCodes(p.description);
     const fullText = `${codeNorm} ${nameNorm} ${descNorm} ${tagNorm} ${ioNorm} ${catNorm}`;
 
-    const allMatch = tokens.every((t) => fullText.includes(t));
+    const allMatch = tokens.every((t) => {
+      if (fullText.includes(t)) return true;
+      const canonicalP = normalizePCodeToken(t);
+      if (canonicalP && (codePCodes.includes(canonicalP) || descPCodes.includes(canonicalP))) {
+        return true;
+      }
+      return false;
+    });
     if (!allMatch) continue;
 
     let score = 0;
     for (const t of tokens) {
-      if (codeNorm === t || codeNorm.startsWith(t)) score += 100;
-      else if (codeNorm.includes(t)) score += 60;
+      const canonicalP = normalizePCodeToken(t);
+      if (canonicalP && codePCodes.includes(canonicalP)) {
+        score += 1000;
+      } else if (codeNorm === t) {
+        score += 900;
+      } else if (codeNorm.startsWith(t)) {
+        score += 500;
+      } else if (codeNorm.includes(t)) {
+        score += 100;
+      }
+
       if (nameNorm.includes(t)) score += 40;
       if (tagNorm.includes(t)) score += 25;
       if (ioNorm.includes(t)) score += 20;
-      if (descNorm.includes(t)) score += 10;
+      if (descNorm.includes(t) || (canonicalP && descPCodes.includes(canonicalP))) {
+        score += 10;
+      }
     }
     scored.push({ item: p, score });
   }

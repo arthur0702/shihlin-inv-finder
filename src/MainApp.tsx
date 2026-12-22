@@ -338,7 +338,7 @@ export function App() {
                     [
                       {
                         id: 'params',
-                        label: '功能分類查詢',
+                        label: '參數功能分類查詢',
                         icon: SlidersHorizontal,
                         count: manualData.parameters.length,
                       },
