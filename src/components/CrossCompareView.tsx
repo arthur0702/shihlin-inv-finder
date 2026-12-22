@@ -7,6 +7,8 @@ import {
   CROSS_COMPARE_PRESETS,
 } from '../services/searchEngine';
 
+const PAGE_SIZE = 120;
+
 interface CrossCompareViewProps {
   currentSeries: SeriesCode;
 }
@@ -56,6 +58,10 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
       preset?.keywords || []
     );
   }, [sourceData, targetData, query, presetIdx]);
+
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  useEffect(() => setVisibleCount(PAGE_SIZE), [rows]);
+  const visibleRows = rows.slice(0, visibleCount);
 
   const handleSwap = () => {
     setSourceSeries(targetSeries);
@@ -172,7 +178,8 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
         <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700/80 dark:bg-slate-900">
           <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-600 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-300">
             <span>
-              比對結果：共 {rows.length} 項 ({sourceSeries} vs {targetSeries})
+              比對結果：共 {rows.length} 筆
+              {rows.length > visibleRows.length && `，目前顯示 ${visibleRows.length} 筆`} ({sourceSeries} vs {targetSeries})
             </span>
             {sourceData && targetData && (
               <span className="hidden font-mono sm:inline">
@@ -201,7 +208,7 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {rows.map((r) => (
+                  {visibleRows.map((r) => (
                     <tr
                       key={r.key}
                       className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40"
@@ -213,6 +220,14 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
                         {r.tag && (
                           <div className="mt-1 inline-block rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                             {r.tag}
+                          </div>
+                        )}
+                        {r.matchedBy === 'code' && (
+                          <div
+                            title="兩系列標籤不同，依群組代碼、P 編號與名稱相同推定，請核對手冊"
+                            className="mt-1 block w-fit rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700 dark:text-amber-300"
+                          >
+                            依編號推定
                           </div>
                         )}
                       </td>
@@ -237,7 +252,7 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs italic text-slate-400">無對應標籤</span>
+                          <span className="text-xs italic text-slate-400">無對應參數</span>
                         )}
                       </td>
                       <td className="px-4 py-3 align-top">
@@ -261,7 +276,7 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
                             </div>
                           </div>
                         ) : (
-                          <span className="text-xs italic text-slate-400">無對應標籤</span>
+                          <span className="text-xs italic text-slate-400">無對應參數</span>
                         )}
                       </td>
                     </tr>
@@ -269,6 +284,16 @@ export function CrossCompareView({ currentSeries }: CrossCompareViewProps) {
                 </tbody>
               </table>
             </div>
+          )}
+
+          {rows.length > visibleRows.length && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
+              className="min-h-[48px] w-full border-t border-slate-200 text-sm font-bold text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800"
+            >
+              顯示更多（還有 {rows.length - visibleRows.length} 筆）
+            </button>
           )}
         </div>
       )}

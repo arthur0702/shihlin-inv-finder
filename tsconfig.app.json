@@ -18,5 +18,5 @@
     "types": ["vite/client", "vite-plugin-pwa/client"]
   },
   "include": ["src"],
-  "exclude": ["src/App.tsx", "src/components/IoTerminalView.tsx"]
+  "exclude": ["src/App.tsx", "src/components/IoTerminalView.tsx", "src/**/*.test.ts"]
 }

@@ -83,7 +83,7 @@
       "category": "系統參數組00",
       "default_value": "2",
       "range": "X0~X5, 4X",
-      "description": "設定啟動時操作面板自動進入之監視模式",
+      "description": "X0:啟動時自動進入監視模式，顯示當前輸出頻率(滑差補償後的值)；X1:啟動時顯示當前目標頻率；X2:啟動時自動進入監視模式，顯示當前穩定輸出頻率；X3:啟動時自動進入監視模式，顯示恆壓系統目標壓力百分比和回饋壓力百分比；X4:啟動時不自動進入監視模式，顯示啟動前的模式；X5:啟動時自動進入監視模式，顯示恆壓系統目標壓力和回饋壓力；4X:待機時自動進入目標頻率檔且數值閃爍",
       "io_terminals": [],
       "related_params": [
         "08-43"
@@ -123,7 +123,7 @@
       "category": "系統參數組00",
       "default_value": "1",
       "range": "0~1",
-      "description": "0:單位1；1:單位0.1",
+      "description": "0:運轉速度顯示單位為1；1:運轉速度顯示單位為0.1",
       "io_terminals": [],
       "related_params": [
         "00-08"
@@ -136,7 +136,7 @@
       "category": "系統參數組00",
       "default_value": "0",
       "range": "XXX0~XXX1, X0XX~X2XX, 0XXX~1XXX",
-      "description": "飛梭旋鈕生效源、自動儲存時間與生效方式",
+      "description": "XXX0:操作面板飛梭旋鈕和外拉操作器設定頻率有效；XXX1:外拉操作器VR旋鈕設定頻率有效；X0XX:更改頻率完畢30s內自動儲存；X1XX:更改頻率完畢10s內自動儲存；X2XX:更改頻率完畢不會自動儲存；0XXX:飛梭設定頻率後立即生效；1XXX:飛梭設定頻率後需按SET鍵才會生效。百位僅針對操作面板的飛梭旋鈕有效",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "keypad_knob_lock"
@@ -187,7 +187,7 @@
       "category": "系統參數組00",
       "default_value": "1",
       "range": "0~1",
-      "description": "0:僅PU/H2有效；1:所有模式皆可停車",
+      "description": "0:僅在PU、H2(混合模式2)模式，運行中按STOP/RESET鍵為停車；1:運行中按STOP/RESET鍵為停車(非PU、H2模式下停車會顯示E0，需取消數位輸入啟動信號後按該鍵1.0秒以上解除)",
       "io_terminals": [],
       "related_params": [
         "00-16"
@@ -200,7 +200,7 @@
       "category": "系統參數組00",
       "default_value": "0",
       "range": "0~2",
-      "description": "0:正反轉皆可；1:不可反轉；2:不可正轉",
+      "description": "0:正轉、反轉皆可；1:不可反轉(下反轉命令時馬達會減速停止)；2:不可正轉(下正轉命令時馬達會減速停止)。對所有啟動信號都有效",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "reverse_prevent"
@@ -225,7 +225,7 @@
       "category": "系統參數組00",
       "default_value": "0",
       "range": "0~2",
-      "description": "0:操作面板；1:RS485；2:類比量",
+      "description": "0:操作面板給頻率；1:通訊RS485給頻率；2:類比量給頻率",
       "io_terminals": [],
       "related_params": [
         "00-16",
@@ -239,7 +239,7 @@
       "category": "系統參數組00",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:通訊給定；1:外部給定",
+      "description": "0:通訊模式時，運轉指令和設定頻率都由通訊給定；1:通訊模式時，運轉指令和設定頻率都由外部給定",
       "io_terminals": [],
       "related_params": [
         "00-16"
@@ -278,7 +278,7 @@
       "category": "系統參數組00",
       "default_value": "0 / 1",
       "range": "0~1",
-      "description": "0:60Hz系統；1:50Hz系統",
+      "description": "0:頻率相關參數預設值為60Hz系統；1:頻率相關參數預設值為50Hz系統。設定後需執行00-02=3(P.998=1)恢復出廠預設值，頻率相關參數才會改變",
       "io_terminals": [],
       "related_params": [
         "00-02",
@@ -299,7 +299,7 @@
       "category": "系統參數組00",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:分組模式；1:P參數模式",
+      "description": "0:參數以「分組模式」顯示；1:參數以「P參數模式」顯示。設定完成後需復歸變頻器或斷電再上電才有效",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "param_display_mode"
@@ -377,7 +377,7 @@
       "category": "基本參數組01",
       "default_value": "0",
       "range": "0~3",
-      "description": "0:線性；1~3:S字加減速曲線1~3",
+      "description": "0:線性加減速曲線；1:S字加減速曲線1；2:S字加減速曲線2；3:S字加減速曲線3",
       "io_terminals": [],
       "related_params": [
         "01-06",
@@ -858,7 +858,7 @@
       "category": "基本參數組01",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:當前加減速時間；1:第二加減速時間",
+      "description": "0:使用當前加減速時間(同輸出頻率的加減速時間)；1:使用第二加減速時間",
       "io_terminals": [],
       "related_params": [
         "01-06",
@@ -1050,7 +1050,7 @@
       "category": "模擬輸入輸出參數組02",
       "default_value": "0",
       "range": "0~11",
-      "description": "設定02-27與02-28對應百分比正負",
+      "description": "X0:02-27(P.196)的設定值為正；X1:02-27(P.196)的設定值為負；0X:02-28(P.197)的設定值為正；1X:02-28(P.197)的設定值為負。輸入百分比為負時，變頻器按給定運轉方向的反向運轉",
       "io_terminals": [
         "3",
         "5"
@@ -1067,7 +1067,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "0",
       "range": "0~93",
-      "description": "STF端子多功能分配",
+      "description": "0:STF(變頻器正轉)；1:STR(變頻器反轉)；2:RL(多段速低速)；3:RM(多段速中速)；4:RH(多段速高速)；5:保留；6:OH(外部熱繼電器動作)；7:MRS(變頻器輸出立即停止)；8:RT(變頻器第二機能)；9:EXJ(外部點動)；10:STF+EXJ；11:STR+EXJ；12:STF+RT；13:STR+RT；14:STF+RL；15:STR+RL；16:STF+RM；17:STR+RM；18:STF+RH；19:STR+RH；20:STF+RL+RM；21:STR+RL+RM；22:STF+RT+RL；23:STR+RT+RL；24:STF+RT+RM；25:STR+RT+RM；26:STF+RT+RL+RM；27:STR+RT+RL+RM；28:RUN(馬達正轉)；29:STF/STR(結合RUN信號，ON時反轉、OFF時正轉)；30:RES(外部Reset功能)；31:STOP(結合RUN信號與STF/STR端子組成三線功能)；32:REX(多段速組合為十六段速)；33:PO(外部模式下選擇程式運行模式)；34:RES_E(外部Reset只在異警時有效)；35:MPO(外部模式下手動迴圈功能)；36:TRI(三角波功能)；37~38:保留；39:STF/STR+STOP(結合RUN信號，ON時反轉；OFF時先停車再RUN正轉)；40:P_MRS(變頻器輸出立即停止，MRS為脈衝信號輸入)；41:保留；42:PM馬達Servo-on；43:RUN_EN(數位輸入運轉使能)；44:PID_OFF(數位輸入端子關閉PID使能)；45:第二頻率設定來源選擇；46~91:保留；92:火災模式命令1(含RUN命令)；93:火災模式命令2(無RUN命令)",
       "io_terminals": [
         "STF"
       ],
@@ -1082,7 +1082,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "1",
       "range": "同03-00(P.83)",
-      "description": "STR端子多功能分配",
+      "description": "0:STF(變頻器正轉)；1:STR(變頻器反轉)；2:RL(多段速低速)；3:RM(多段速中速)；4:RH(多段速高速)；5:保留；6:OH(外部熱繼電器動作)；7:MRS(變頻器輸出立即停止)；8:RT(變頻器第二機能)；9:EXJ(外部點動)；10:STF+EXJ；11:STR+EXJ；12:STF+RT；13:STR+RT；14:STF+RL；15:STR+RL；16:STF+RM；17:STR+RM；18:STF+RH；19:STR+RH；20:STF+RL+RM；21:STR+RL+RM；22:STF+RT+RL；23:STR+RT+RL；24:STF+RT+RM；25:STR+RT+RM；26:STF+RT+RL+RM；27:STR+RT+RL+RM；28:RUN(馬達正轉)；29:STF/STR(結合RUN信號，ON時反轉、OFF時正轉)；30:RES(外部Reset功能)；31:STOP(結合RUN信號與STF/STR端子組成三線功能)；32:REX(多段速組合為十六段速)；33:PO(外部模式下選擇程式運行模式)；34:RES_E(外部Reset只在異警時有效)；35:MPO(外部模式下手動迴圈功能)；36:TRI(三角波功能)；37~38:保留；39:STF/STR+STOP(結合RUN信號，ON時反轉；OFF時先停車再RUN正轉)；40:P_MRS(變頻器輸出立即停止，MRS為脈衝信號輸入)；41:保留；42:PM馬達Servo-on；43:RUN_EN(數位輸入運轉使能)；44:PID_OFF(數位輸入端子關閉PID使能)；45:第二頻率設定來源選擇；46~91:保留；92:火災模式命令1(含RUN命令)；93:火災模式命令2(無RUN命令)",
       "io_terminals": [
         "STR"
       ],
@@ -1098,7 +1098,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "2",
       "range": "同03-00(P.83)",
-      "description": "M0端子多功能分配",
+      "description": "0:STF(變頻器正轉)；1:STR(變頻器反轉)；2:RL(多段速低速)；3:RM(多段速中速)；4:RH(多段速高速)；5:保留；6:OH(外部熱繼電器動作)；7:MRS(變頻器輸出立即停止)；8:RT(變頻器第二機能)；9:EXJ(外部點動)；10:STF+EXJ；11:STR+EXJ；12:STF+RT；13:STR+RT；14:STF+RL；15:STR+RL；16:STF+RM；17:STR+RM；18:STF+RH；19:STR+RH；20:STF+RL+RM；21:STR+RL+RM；22:STF+RT+RL；23:STR+RT+RL；24:STF+RT+RM；25:STR+RT+RM；26:STF+RT+RL+RM；27:STR+RT+RL+RM；28:RUN(馬達正轉)；29:STF/STR(結合RUN信號，ON時反轉、OFF時正轉)；30:RES(外部Reset功能)；31:STOP(結合RUN信號與STF/STR端子組成三線功能)；32:REX(多段速組合為十六段速)；33:PO(外部模式下選擇程式運行模式)；34:RES_E(外部Reset只在異警時有效)；35:MPO(外部模式下手動迴圈功能)；36:TRI(三角波功能)；37~38:保留；39:STF/STR+STOP(結合RUN信號，ON時反轉；OFF時先停車再RUN正轉)；40:P_MRS(變頻器輸出立即停止，MRS為脈衝信號輸入)；41:保留；42:PM馬達Servo-on；43:RUN_EN(數位輸入運轉使能)；44:PID_OFF(數位輸入端子關閉PID使能)；45:第二頻率設定來源選擇；46~91:保留；92:火災模式命令1(含RUN命令)；93:火災模式命令2(無RUN命令)",
       "io_terminals": [
         "M0"
       ],
@@ -1114,7 +1114,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "3",
       "range": "同03-00(P.83)",
-      "description": "M1端子多功能分配",
+      "description": "0:STF(變頻器正轉)；1:STR(變頻器反轉)；2:RL(多段速低速)；3:RM(多段速中速)；4:RH(多段速高速)；5:保留；6:OH(外部熱繼電器動作)；7:MRS(變頻器輸出立即停止)；8:RT(變頻器第二機能)；9:EXJ(外部點動)；10:STF+EXJ；11:STR+EXJ；12:STF+RT；13:STR+RT；14:STF+RL；15:STR+RL；16:STF+RM；17:STR+RM；18:STF+RH；19:STR+RH；20:STF+RL+RM；21:STR+RL+RM；22:STF+RT+RL；23:STR+RT+RL；24:STF+RT+RM；25:STR+RT+RM；26:STF+RT+RL+RM；27:STR+RT+RL+RM；28:RUN(馬達正轉)；29:STF/STR(結合RUN信號，ON時反轉、OFF時正轉)；30:RES(外部Reset功能)；31:STOP(結合RUN信號與STF/STR端子組成三線功能)；32:REX(多段速組合為十六段速)；33:PO(外部模式下選擇程式運行模式)；34:RES_E(外部Reset只在異警時有效)；35:MPO(外部模式下手動迴圈功能)；36:TRI(三角波功能)；37~38:保留；39:STF/STR+STOP(結合RUN信號，ON時反轉；OFF時先停車再RUN正轉)；40:P_MRS(變頻器輸出立即停止，MRS為脈衝信號輸入)；41:保留；42:PM馬達Servo-on；43:RUN_EN(數位輸入運轉使能)；44:PID_OFF(數位輸入端子關閉PID使能)；45:第二頻率設定來源選擇；46~91:保留；92:火災模式命令1(含RUN命令)；93:火災模式命令2(無RUN命令)",
       "io_terminals": [
         "M1"
       ],
@@ -1130,7 +1130,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "5",
       "range": "0~42",
-      "description": "繼電器A-C多功能輸出分配",
+      "description": "0:RUN(變頻器運轉中)；1:SU(輸出頻率到達)；2:FU(輸出頻率檢出)；3:OL(過負載警報)；4:OMD(零電流檢出，依03-23與03-24)；5:ALARM(異警檢出)；6:PO1(程式運行段檢出信號)；7:PO2(程式運行週期檢出信號)；8:PO3(程式運行暫停信號檢出)；9~10:保留；11:OMD1(輸出頻率達到目標頻率後的零電流檢出)；12:OL2(過轉矩警報輸出)；13~16:保留；17:RY(變頻器運轉準備完成)；18:維護提醒功能檢出；19~40:保留；41:PID回饋斷線(AErr)警報；42:火災模式指示",
       "io_terminals": [
         "A",
         "C"
@@ -1147,7 +1147,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "0",
       "range": "0~15",
-      "description": "STF/STR/M0/M1正反邏輯",
+      "description": "位設定，各位為0:正邏輯；為1:反邏輯。設定值為加權和：STF=1、STR=2、M0=4、M1=8(例:僅M0反邏輯設4)。注意:STF/STR設為反邏輯時，若信號未與SD短接，上電後變頻器就會有輸出並驅動馬達運轉，存在危險",
       "io_terminals": [
         "STF",
         "STR",
@@ -1163,7 +1163,7 @@
       "category": "數位輸入輸出參數組03",
       "default_value": "0",
       "range": "0, 2",
-      "description": "A-C輸出正反邏輯",
+      "description": "0:A-C端子輸出正邏輯；2:A-C端子輸出反邏輯",
       "io_terminals": [
         "A",
         "C"
@@ -1454,7 +1454,7 @@
       "category": "多段速參數組04",
       "default_value": "1",
       "range": "0~1",
-      "description": "0:分；1:秒",
+      "description": "0:選擇時間單位為分；1:選擇時間單位為秒",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "prog_run_time_unit"
@@ -1476,7 +1476,7 @@
       "category": "多段速參數組04",
       "default_value": "0",
       "range": "0~8",
-      "description": "0:不迴圈；1~8:起始段速",
+      "description": "0:不迴圈；1~8:從設定的段數開始迴圈(例:設3時，第一至八段速運行完後從第三段速開始迴圈運行)",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "prog_run_loop"
@@ -2087,7 +2087,7 @@
       "category": "保護參數組06",
       "default_value": "1",
       "range": "0~1",
-      "description": "0:不報OL2續行；1:報OL2停車",
+      "description": "0:過轉矩檢出後不報OL2異警，繼續運行；1:過轉矩檢出後報OL2異警，並停止運轉",
       "io_terminals": [],
       "related_params": [
         "06-08",
@@ -2112,7 +2112,7 @@
       "category": "保護參數組06",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:無；1:輸入缺相報IPF",
+      "description": "0:無輸入欠相保護功能；1:輸入欠相時操作面板顯示IPF異警，變頻器停止輸出",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "input_phase_loss_protect"
@@ -2123,7 +2123,7 @@
       "category": "保護參數組06",
       "default_value": "0",
       "range": "0~9998day",
-      "description": "維護提醒天數",
+      "description": "0:無維護提醒功能；1~9998day:變頻器運行天數達到設定值時輸出維護提醒信號，需將03-11(P.85)設為18",
       "io_terminals": [],
       "related_params": [
         "03-11"
@@ -2162,7 +2162,7 @@
       "category": "保護參數組06",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:無；1:輸出缺相報LF",
+      "description": "0:無輸出欠相保護功能；1:輸出欠相時操作面板顯示LF異警，變頻器停止輸出",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "output_phase_loss_protect"
@@ -2277,7 +2277,7 @@
       "category": "保護參數組06",
       "default_value": "0",
       "range": "XXX0~XXX2, 0XXX~2XXX",
-      "description": "火災模式轉向與退出方式",
+      "description": "XXX0:無效，火災模式被禁用(一般模式)；XXX1:火災模式下正向運轉；XXX2:火災模式下反向運轉；0XXX:手動退出1，火災模式端子OFF後需手動復歸才能恢復一般模式；1XXX:自動退出，端子OFF後自動恢復一般模式；2XXX:手動退出2，端子OFF後繼續保持運轉，需手動復歸才能恢復一般模式",
       "io_terminals": [],
       "related_params": [
         "06-85",
@@ -2392,7 +2392,7 @@
       "category": "通訊參數組07",
       "default_value": "0",
       "range": "0~2",
-      "description": "0:無；1:奇；2:偶(士林協議)",
+      "description": "0:無奇偶校驗；1:奇校驗；2:偶校驗。僅適用於士林協議",
       "io_terminals": [
         "RJ45",
         "DA+",
@@ -2407,7 +2407,7 @@
       "category": "通訊參數組07",
       "default_value": "1",
       "range": "1~2",
-      "description": "1:僅CR；2:CR,LF(士林協議)",
+      "description": "1:僅有CR；2:CR、LF皆有。僅適用於士林協議",
       "io_terminals": [
         "RJ45",
         "DA+",
@@ -2477,7 +2477,7 @@
       "category": "通訊參數組07",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:寫入RAM與EEPROM；1:僅寫入RAM",
+      "description": "0:通訊寫入參數時，寫入EEPROM和RAM；1:通訊寫入參數時，只寫入RAM(斷電後變更內容消失)。頻繁變更參數時請設為1，以免縮短EEPROM壽命",
       "io_terminals": [],
       "related_params": [],
       "cross_ref_tag": "comm_eeprom_write"
@@ -2808,7 +2808,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:無輸出；1:直流電壓制動(V/F)",
+      "description": "0:零速時無輸出；1:直流電壓制動。只在V/F控制下有效，使用時請務必將01-11(P.13)啟動頻率設為0",
       "io_terminals": [],
       "related_params": [
         "01-11",
@@ -2835,7 +2835,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:無；1:啟動前直流制動",
+      "description": "0:無啟動前直流制動功能；1:有啟動前直流制動功能。只在V/F控制下(00-21(P.300)=0)有效",
       "io_terminals": [],
       "related_params": [
         "10-06",
@@ -2877,7 +2877,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "X0/X2, 0X~3X",
-      "description": "頻率搜索與再啟動觸發條件",
+      "description": "X0:無頻率搜索；X1:保留；X2:減電壓方式；0X:上電1次；1X:每次啟動；2X:僅瞬停再啟；3X:僅火災模式復歸時有效。需要瞬停再啟動功能時必須設定；只在V/F控制下(00-21(P.300)=0)有效",
       "io_terminals": [],
       "related_params": [
         "10-09",
@@ -2919,7 +2919,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0, X1~X4, 1X",
-      "description": "RH/RM/RL遙控加減速與記憶功能",
+      "description": "0:無遙控功能；X1:遙控功能，頻率可記憶；X2:遙控功能，頻率不可記憶；X3:遙控功能，頻率不可記憶，STF/STR OFF時清除遙控設定頻率；X4:遙控功能，頻率記憶，兩次頻率記憶的時間間隔不低於5s；1X:目標頻率範圍為01-01(P.2)~01-00(P.1)，來源為RH、RM操作時設定的頻率。RH為加速、RM為減速、RL為清除",
       "io_terminals": [],
       "related_params": [
         "01-40"
@@ -3010,7 +3010,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0~2",
-      "description": "0:無；1:齒隙補償；2:加減速中斷等待",
+      "description": "0:無功能；1:齒隙補償功能；2:加減速中斷等待功能",
       "io_terminals": [],
       "related_params": [
         "10-19",
@@ -3080,7 +3080,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0~2",
-      "description": "0:無；1:TRI有效；2:恆有效(擺頻)",
+      "description": "0:無功能；1:外部TRI信號接通時三角波功能有效；2:在任何時候三角波功能都有效。只在V/F控制下(00-21(P.300)=0)有效",
       "io_terminals": [],
       "related_params": [
         "10-24",
@@ -3172,7 +3172,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0~1",
-      "description": "0:無效；1:往復機功能有效",
+      "description": "0:往復機械功能無效；1:往復機械功能有效",
       "io_terminals": [],
       "related_params": [
         "10-56",
@@ -3212,7 +3212,7 @@
       "category": "應用參數組10",
       "default_value": "0",
       "range": "0~2",
-      "description": "0:直流制動；1:短路制動；2:短路+直流制動",
+      "description": "0:直流制動；1:短路制動；2:短路制動+直流制動。適用PM馬達無感測向量控制(00-21(P.300)=6)，端子功能設為42時有效",
       "io_terminals": [],
       "related_params": [
         "10-59",
